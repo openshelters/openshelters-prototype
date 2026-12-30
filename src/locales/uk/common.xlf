@@ -76,7 +76,7 @@
       </trans-unit>
       <trans-unit id="demo.title">
         <source>Demo</source>
-        <target state="needs-review-translation">Демо</target>
+        <target state="final">Demo</target>
       </trans-unit>
       <trans-unit id="demo.description">
         <source>These settings are only for the demo. They are saved on this device.</source>
@@ -89,6 +89,14 @@
       <trans-unit id="demo.latestVersionFailed">
         <source>The app was not updated. Check the internet connection and try again.</source>
         <target state="needs-review-translation">Застосунок не оновлено. Перевірте з’єднання з інтернетом і спробуйте ще раз.</target>
+      </trans-unit>
+      <trans-unit id="demo.resetSettings">
+        <source>Reset all settings to English</source>
+        <target state="final">Reset all settings to English</target>
+      </trans-unit>
+      <trans-unit id="demo.settingsReset">
+        <source>Settings reset</source>
+        <target state="needs-review-translation">Налаштування скинуто</target>
       </trans-unit>
       <trans-unit id="draft.deleted">
         <source>Text removed</source>

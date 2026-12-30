@@ -76,7 +76,7 @@
       </trans-unit>
       <trans-unit id="demo.title">
         <source>Demo</source>
-        <note>Name of the panel with the settings of the demo (role, language, colors), and of the menu item that opens it.</note>
+        <note>Do not translate: copy the English text, so that everyone can find this panel in any language. Name of the panel with the settings of the demo (role, language, colors), and of the menu item that opens it.</note>
       </trans-unit>
       <trans-unit id="demo.description">
         <source>These settings are only for the demo. They are saved on this device.</source>
@@ -89,6 +89,14 @@
       <trans-unit id="demo.latestVersionFailed">
         <source>The app was not updated. Check the internet connection and try again.</source>
         <note>Message above the button "Load the latest version", when there is no internet connection.</note>
+      </trans-unit>
+      <trans-unit id="demo.resetSettings">
+        <source>Reset all settings to English</source>
+        <note>Do not translate: copy the English text. Button in the "Demo" panel for a person who opened the app in a language that they cannot read. It sets the role, the language and the colors to their first values.</note>
+      </trans-unit>
+      <trans-unit id="demo.settingsReset">
+        <source>Settings reset</source>
+        <note>Short message after the user presses "Reset all settings to English". The button "Undo" is next to it.</note>
       </trans-unit>
       <trans-unit id="draft.deleted">
         <source>Text removed</source>
