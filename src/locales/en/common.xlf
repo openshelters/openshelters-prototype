@@ -138,10 +138,6 @@
         <source>In shelter</source>
         <note>Status of an animal: it lives in the shelter.</note>
       </trans-unit>
-      <trans-unit id="animals.clear">
-        <source>Clear search and filters</source>
-        <note>Button under "No animals found": removes the search text and all filters.</note>
-      </trans-unit>
       <trans-unit id="animals.count">
         <source>{count, plural, one {# animal} other {# animals}}</source>
         <note>Line above the list of all animals.</note>
@@ -149,10 +145,6 @@
       <trans-unit id="animals.notFound">
         <source>No animals found</source>
         <note>Title in place of the list when no animal matches the search text and the filters.</note>
-      </trans-unit>
-      <trans-unit id="animals.notFoundDescription">
-        <source>Check the search text and the filters.</source>
-        <note>Text under "No animals found".</note>
       </trans-unit>
       <trans-unit id="animals.search">
         <source>Name or cage</source>
@@ -165,14 +157,6 @@
       <trans-unit id="animals.selectDescription">
         <source>Its details will be here.</source>
         <note>Text under "Select an animal".</note>
-      </trans-unit>
-      <trans-unit id="animals.showing">
-        <source>Showing {shown, number} of {total, number}</source>
-        <note>Line above the list when the user searches: how many animals match, and how many there are.</note>
-      </trans-unit>
-      <trans-unit id="animals.showingFiltered">
-        <source>Showing {shown, number} of {total, number} · {filters}</source>
-        <note>The same line when filters are active. {filters} is a list of their names, for example "Dog, Main shelter".</note>
       </trans-unit>
       <trans-unit id="colorMode.label">
         <source>Color mode</source>
@@ -242,13 +226,41 @@
         <source>Branch</source>
         <note>A group of filters: the names of the places that the shelter has.</note>
       </trans-unit>
+      <trans-unit id="filter.clear">
+        <source>Clear search and filters</source>
+        <note>Button in place of an empty list: removes the search text and all filters.</note>
+      </trans-unit>
+      <trans-unit id="filter.notFoundDescription">
+        <source>Check the search text and the filters.</source>
+        <note>Text under a title such as "No animals found".</note>
+      </trans-unit>
       <trans-unit id="filter.option">
         <source>{name} · {count, number}</source>
         <note>A filter: its name and how many items it shows, for example "Dog · 6".</note>
       </trans-unit>
+      <trans-unit id="filter.owner">
+        <source>Who does it</source>
+        <note>A group of filters for tasks: the tasks of the user and the tasks that nobody took.</note>
+      </trans-unit>
+      <trans-unit id="filter.owner.free">
+        <source>Free tasks</source>
+        <note>A filter: the tasks that nobody has taken yet.</note>
+      </trans-unit>
+      <trans-unit id="filter.owner.mine">
+        <source>Your tasks</source>
+        <note>A filter: the tasks that the user took.</note>
+      </trans-unit>
       <trans-unit id="filter.show">
         <source>Show {count, number}</source>
         <note>Main button of the filter panel: closes it and shows the list. {count} is the number of items in the list.</note>
+      </trans-unit>
+      <trans-unit id="filter.showing">
+        <source>Showing {shown, number} of {total, number}</source>
+        <note>Line above the list when the user searches: how many items match, and how many there are.</note>
+      </trans-unit>
+      <trans-unit id="filter.showingFiltered">
+        <source>Showing {shown, number} of {total, number} · {filters}</source>
+        <note>The same line when filters are active. {filters} is a list of their names, for example "Dog, Main shelter".</note>
       </trans-unit>
       <trans-unit id="filter.species">
         <source>Species</source>
@@ -257,6 +269,10 @@
       <trans-unit id="filter.status">
         <source>Status</source>
         <note>A group of filters: where the animal is now.</note>
+      </trans-unit>
+      <trans-unit id="filter.time">
+        <source>Time</source>
+        <note>A group of filters for tasks. It has the filter "Overdue".</note>
       </trans-unit>
       <trans-unit id="filter.title">
         <source>Filter</source>
@@ -602,6 +618,10 @@
         <source>Cannot be done: {count, number}</source>
         <note>Under the progress of the tasks: the number of tasks that were impossible to do.</note>
       </trans-unit>
+      <trans-unit id="tasks.notFound">
+        <source>No tasks found</source>
+        <note>Title in place of the list when no task matches the search text and the filters.</note>
+      </trans-unit>
       <trans-unit id="tasks.notNeeded">
         <source>Not needed: {count, number}</source>
         <note>Under the progress of the tasks: the number of tasks that nobody had to do.</note>
@@ -613,6 +633,10 @@
       <trans-unit id="tasks.progress">
         <source>{finished, number} of {total, number} tasks finished</source>
         <note>Line above the tasks. A finished task has any result: done, not needed or cannot be done.</note>
+      </trans-unit>
+      <trans-unit id="tasks.search">
+        <source>Task, animal, person</source>
+        <note>Text in the empty search field of the task list: the user can search by the name of a task, of an animal or of the person who took the task. Keep it short.</note>
       </trans-unit>
     </body>
   </file>

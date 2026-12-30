@@ -259,3 +259,82 @@ test('a dose that another person gave is recorded as done', async ({
   await button(page, 'Undo').click()
   await expect(button(medicine, 'Release task')).toBeVisible()
 })
+
+const tasks = (page: Page) => page.getByRole('main').getByRole('listitem')
+const filter = (page: Page, name: RegExp) =>
+  panel(page).getByRole('button', { name })
+
+test('the filters and the search work together', async ({ page }) => {
+  await openAsStaff(page)
+  await button(page, 'Filter').click()
+  await filter(page, /Free tasks/).click()
+  await expect(filter(page, /Free tasks.? · .5.$/)).toBeVisible()
+  await button(panel(page), 'Reset').click()
+  await filter(page, /Your tasks/).click()
+  await filter(page, /Overdue/).click()
+  await panel(page).getByRole('button', { name: /^Show/ }).click()
+  await expect(panel(page)).toBeHidden()
+  await expect(tasks(page)).toHaveCount(1)
+  await expect(walk(page)).toBeVisible()
+  await expect(
+    page.getByText(/^Showing .1. of .10. · .+Your tasks.+Overdue/),
+  ).toBeVisible()
+  // The important count is about all tasks.
+  await expect(page.getByText(/^.2. tasks are overdue$/)).toBeVisible()
+
+  await page.getByRole('searchbox').fill('Tom')
+  await expect(page.getByText('No tasks found')).toBeVisible()
+  await button(page, 'Clear search and filters').click()
+  await expect(tasks(page)).toHaveCount(10)
+  for (const [text, count] of [
+    ['tom', 1],
+    ['medicine', 2],
+    ['Daisy', 1],
+  ] as const) {
+    await page.getByRole('searchbox').fill(text)
+    await expect(tasks(page)).toHaveCount(count)
+  }
+})
+
+test('the filters stay when the user opens an animal and comes back', async ({
+  page,
+}) => {
+  await openAsStaff(page)
+  await page.getByRole('searchbox').fill('Max')
+  await button(page, 'Filter').click()
+  await filter(page, /Your tasks/).click()
+  await button(panel(page), 'Close').click()
+  await expect(panel(page)).toBeHidden()
+  await walk(page).getByRole('link', { name: 'Max' }).click()
+  await expect(page).toHaveURL('/animals/max')
+  await button(page, 'Back').click()
+  await expect(page).toHaveURL('/tasks')
+  await expect(tasks(page)).toHaveCount(1)
+  await expect(page.getByRole('searchbox')).toHaveValue('Max')
+})
+
+test('a result that removes a task from the filter can be saved and can fail', async ({
+  page,
+  context,
+}) => {
+  await openAsStaff(page)
+  await button(page, 'Filter').click()
+  await filter(page, /Overdue/).click()
+  await button(panel(page), 'Close').click()
+  await expect(panel(page)).toBeHidden()
+  await expect(tasks(page)).toHaveCount(2)
+
+  await context.setOffline(true)
+  await button(walk(page), 'Not done').click()
+  await choose(page, 'Not needed')
+  await button(panel(page), 'Save').click()
+  await expect(panel(page).getByText('The result was not sent')).toBeVisible()
+  await context.setOffline(false)
+  await button(panel(page), 'Save').click()
+  await expect(panel(page)).toBeHidden()
+  await expect(tasks(page)).toHaveCount(1)
+  await expect(page).toHaveURL('/tasks')
+  // The page is not blocked by the sheet that has disappeared.
+  await button(page, 'Undo').click()
+  await expect(tasks(page)).toHaveCount(2)
+})
