@@ -193,7 +193,7 @@ for (const { code } of languages) {
         : page.getByRole('button', { name: 'Demo' })
     await demo.click()
     const reset = page.getByRole('button', {
-      name: 'Reset all settings to English',
+      name: 'Reset settings and switch to English',
     })
     await expect(reset).toBeInViewport({ ratio: 1 })
     await reset.click()

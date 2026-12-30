@@ -91,12 +91,12 @@
         <note>Message above the button "Load the latest version", when there is no internet connection.</note>
       </trans-unit>
       <trans-unit id="demo.resetSettings">
-        <source>Reset all settings to English</source>
+        <source>Reset settings and switch to English</source>
         <note>Do not translate: copy the English text. Button in the "Demo" panel for a person who opened the app in a language that they cannot read. It sets the role, the language and the colors to their first values.</note>
       </trans-unit>
       <trans-unit id="demo.settingsReset">
         <source>Settings reset</source>
-        <note>Short message after the user presses "Reset all settings to English". The button "Undo" is next to it.</note>
+        <note>Short message after the user presses "Reset settings and switch to English". The button "Undo" is next to it.</note>
       </trans-unit>
       <trans-unit id="draft.deleted">
         <source>Text removed</source>

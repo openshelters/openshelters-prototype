@@ -91,8 +91,8 @@
         <target state="needs-review-translation">Застосунок не оновлено. Перевірте з’єднання з інтернетом і спробуйте ще раз.</target>
       </trans-unit>
       <trans-unit id="demo.resetSettings">
-        <source>Reset all settings to English</source>
-        <target state="final">Reset all settings to English</target>
+        <source>Reset settings and switch to English</source>
+        <target state="final">Reset settings and switch to English</target>
       </trans-unit>
       <trans-unit id="demo.settingsReset">
         <source>Settings reset</source>
