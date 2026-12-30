@@ -8,6 +8,10 @@
     // Direct links such as /settings open the app.
     "not_found_handling": "single-page-application",
   },
+  // Keep both kinds of workers.dev addresses, for `main` and for branches, also
+  // after a custom domain is added: with a domain, they are off by default.
+  "workers_dev": true,
+  "preview_urls": true,
   // Branches get their own preview address. The block is required for
   // `wrangler preview`, but it can be empty.
   "previews": {},
