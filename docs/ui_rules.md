@@ -22,6 +22,7 @@ The rules that every screen and component follows. This file is the only place f
   - A navigation rail with icons and labels at the start side; the items are centred vertically. Menu at the end of the rail opens a panel with all sections.
   - Tabs, search and filters at the top, as on the desktop.
   - Dialogs are centred and have a limited width. They close by the same rules as phone sheets.
+  - On nested screens, Back, the main action and More are in the header: Back at the start side, the actions at the end side.
   - The list uses the full width; details open as a separate page, because two panels do not fit below 1280 px.
   - Toasts at the bottom centre, with a limited width. Targets about 48 px (wet hands, gloves).
 - **Desktop (`xl`):**
@@ -47,16 +48,16 @@ People hold the phone in one hand and tap with the thumb. The thumb reaches the 
   - Important counts (for example "2 doses overdue") stay visible as a banner at the top of the content.
 - **Sections of one record** (for example the medical record: Overview, Medications, Vaccines, Visits): a row of section chips directly above the action bar, so there are two rows at the bottom here. If the sections do not fit, a "…" chip opens a sheet with all sections.
 - **Dialogs are bottom sheets with a fixed height:**
-  - they slide up and stay at half or full height; the user cannot drag them or change their size;
+  - they slide up and stay at one of two heights, about 60% or full; the user cannot drag them or change their size;
   - a sheet never opens on top of another sheet: a second level replaces the content of the same sheet;
-  - there is always a Close or Cancel button at the bottom. Light sheets (menus, pickers, information, filters) also close with a tap outside. **Sheets with a decision or a form close only with their buttons** (not with a tap outside, not with Escape). Closing with a swipe down is an experiment and is off by default.
+  - there is always a Close or Cancel button at the bottom. Light sheets (menus, pickers, information, filters) also close with a tap outside. **Sheets with a decision or a form close only with their buttons** (not with a tap outside, not with Escape). The Back button or gesture of Android also closes them, so that the user does not leave the page by accident; a form keeps the typed text. Closing with a swipe down is an experiment and is off by default.
 - **Toasts appear at the bottom, above the bottom bar and above the buttons of a sheet.** They never cover a control. Keep them short.
 - **A button in a toast (for example Undo) is inactive for the first 500–700 ms,** so that a tap meant for the screen below does not press it. The change from inactive to active is visible and smooth, for example a circle that fills next to the action word or an animation of the button; the exact effect is chosen in tests. A touch that started before the toast appeared never presses the button. The time to press Undo starts after this delay.
 - **Undo instead of "Are you sure?":** a reversible action happens at once and shows "Dose recorded · Undo" for a few seconds. Confirmation dialogs are only for actions that cannot be undone.
 - **Important states are banners in the page,** not toasts that disappear (for example an overdue dose).
 - **A swipe on a list row** (for example to mark a task as done) is only a shortcut: the same action always has a visible button. In RTL, the swipe direction is mirrored.
 - **Touch targets are at least 44×44 px,** with enough space between them. When the keyboard is open, the form buttons stay visible above it.
-- **Forms keep the typed text on the device until the server confirms that it is saved.** If sending fails (for example, without a network), the form says that the data was not sent, and the text is still there when the user opens the form again.
+- **Forms keep the typed text on the device until the server confirms that it is saved.** If sending fails (for example, without a network), the form says that the data was not sent, and the text is still there when the user opens the form again. Every form that keeps its text has a **Reset** button that empties it, away from the main button; it acts at once and offers Undo.
 
 ## Colours
 
