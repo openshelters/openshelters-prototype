@@ -31,7 +31,7 @@ export function QueryBar({
   /** The number of active filters. */
   filterCount: number
   onOpenFilters: () => void
-  /** On a desktop, it is next to the title, and the header sets its place. */
+  /** On a larger screen, it is next to the title: the header sets its place. */
   isInHeader?: boolean
 }) {
   const { t } = useTranslation()
@@ -41,12 +41,12 @@ export function QueryBar({
       role="search"
       // The last on a phone, also when the list is long or empty.
       order={{ base: '1', md: '0' }}
-      position={{ base: 'sticky', xl: isInHeader ? 'static' : 'sticky' }}
+      position={{ base: 'sticky', md: isInHeader ? 'static' : 'sticky' }}
       top={{ md: '0' }}
       bottom={{ base: 'var(--bottom-bar-height, 0px)', md: 'auto' }}
       zIndex="docked"
-      px={{ base: '4', xl: isInHeader ? '0' : '4' }}
-      py={{ base: '2', md: '3', xl: isInHeader ? '0' : '3' }}
+      px={{ base: '4', md: isInHeader ? '0' : '4' }}
+      py={{ base: '2', md: isInHeader ? '0' : '3' }}
       bg="bg"
       borderTopWidth={{ base: '1px', md: '0' }}
     >
@@ -56,7 +56,7 @@ export function QueryBar({
       <Flex gap="2">
         <InputGroup
           flex="1"
-          maxW={{ md: 'md', xl: isInHeader ? 'none' : 'md' }}
+          maxW={{ md: isInHeader ? 'none' : 'md' }}
           startElement={<Search size="18" />}
           endElementProps={{ px: '0' }}
           endElement={

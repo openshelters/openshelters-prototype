@@ -6,6 +6,7 @@ import {
   Flex,
   Grid,
   Heading,
+  SimpleGrid,
   Spinner,
   Stack,
   Text,
@@ -43,8 +44,8 @@ import { useRole } from '@/shell/role'
 
 /**
  * Two desktop layouts of the task list, to choose one of them. Only the rows are
- * different: lines of one table, or higher separate cards. A smaller screen shows
- * the cards of the real page in groups.
+ * different: lines of one table, or higher separate cards. A tablet and a phone
+ * show the cards of the real page in groups.
  */
 export function TaskVariantPage({ rows }: { rows: 'lines' | 'cards' }) {
   const { t } = useTranslation()
@@ -57,6 +58,7 @@ export function TaskVariantPage({ rows }: { rows: 'lines' | 'cards' }) {
   const [search, setSearch] = useState('')
   const [filters, setFilters] = useState(noFilters)
   const [selectedId, setSelectedId] = useState<string | null>(null)
+  const isPhone = useBreakpointValue({ base: true, md: false }, { ssr: false })
   const isDesktop = useBreakpointValue(
     { base: false, xl: true },
     { ssr: false },
@@ -155,6 +157,41 @@ export function TaskVariantPage({ rows }: { rows: 'lines' | 'cards' }) {
       }}
     />
   )
+  // The search stays visible during the scroll.
+  const header = (
+    <Flex
+      position="sticky"
+      top="0"
+      zIndex="docked"
+      align="center"
+      justify="space-between"
+      gap="6"
+      px="6"
+      pt="5"
+      pb="4"
+      bg="bg"
+    >
+      {title}
+      <Box flex="1" maxW="lg">
+        {queryBar}
+      </Box>
+    </Flex>
+  )
+  // All blocks have the same width and height.
+  const blocks = (
+    <Grid
+      autoFlow="column"
+      autoColumns="minmax(0, 1fr)"
+      alignItems="stretch"
+      gap="4"
+    >
+      <Box px="4" py="3" bg="bg.muted" rounded="l3">
+        {progress}
+      </Box>
+      {overdueAlert}
+      {urgentAlert}
+    </Grid>
+  )
   const renderGroups = (renderTasks: (tasks: Task[]) => ReactNode) =>
     taskGroups
       .filter((group) => groups[group].length > 0)
@@ -185,38 +222,9 @@ export function TaskVariantPage({ rows }: { rows: 'lines' | 'cards' }) {
             height="100dvh"
             overflowY="auto"
           >
-            {/* The search stays visible during the scroll. */}
-            <Flex
-              position="sticky"
-              top="0"
-              zIndex="docked"
-              align="center"
-              justify="space-between"
-              gap="6"
-              px="6"
-              pt="5"
-              pb="4"
-              bg="bg"
-            >
-              {title}
-              <Box flex="1" maxW="lg">
-                {queryBar}
-              </Box>
-            </Flex>
+            {header}
             <Stack gap="6" px="6" pb="8">
-              {/* All blocks have the same width and height. */}
-              <Grid
-                autoFlow="column"
-                autoColumns="minmax(0, 1fr)"
-                alignItems="stretch"
-                gap="4"
-              >
-                <Box px="4" py="3" bg="bg.muted" rounded="l3">
-                  {progress}
-                </Box>
-                {overdueAlert}
-                {urgentAlert}
-              </Grid>
+              {blocks}
               {summary}
               {nothingFound}
               {renderGroups((groupTasks) => (
@@ -271,18 +279,41 @@ export function TaskVariantPage({ rows }: { rows: 'lines' | 'cards' }) {
         </>
       ) : (
         <Flex direction="column" flex="1" minW="0">
-          <Box px="4" pt="4">
-            {title}
-          </Box>
-          {queryBar}
-          <Stack flex="1" maxW="3xl" gap="4" px="4" py="4">
-            {overdueAlert}
-            {urgentAlert}
-            {progress}
+          {isPhone ? (
+            <>
+              <Box px="4" pt="4">
+                {title}
+              </Box>
+              {queryBar}
+            </>
+          ) : (
+            header
+          )}
+          <Stack
+            flex="1"
+            gap={{ base: '4', md: '6' }}
+            px={{ base: '4', md: '6' }}
+            pt={{ base: '4', md: '0' }}
+            pb={{ base: '4', md: '8' }}
+          >
+            {isPhone ? (
+              <>
+                {overdueAlert}
+                {urgentAlert}
+                {progress}
+              </>
+            ) : (
+              blocks
+            )}
             {summary}
             {nothingFound}
             {renderGroups((groupTasks) => (
-              <Stack as="ul" gap="3" listStyleType="none">
+              <SimpleGrid
+                as="ul"
+                columns={{ base: 1, lg: 2 }}
+                gap={{ base: '3', md: '4' }}
+                listStyleType="none"
+              >
                 {groupTasks.map((task) => (
                   <TaskCard
                     key={task.id}
@@ -292,7 +323,7 @@ export function TaskVariantPage({ rows }: { rows: 'lines' | 'cards' }) {
                     isLinked={false}
                   />
                 ))}
-              </Stack>
+              </SimpleGrid>
             ))}
           </Stack>
         </Flex>
