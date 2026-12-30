@@ -4,6 +4,23 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>OpenShelters</title>
+    <script>
+      // Sets the colour mode before the first paint, so that the dark mode
+      // does not start with a white flash. After that, next-themes controls it
+      // (src/theme/AppThemeProvider.tsx, the same storage key).
+      let colorMode
+      try {
+        colorMode = localStorage.getItem('colorMode')
+      } catch {
+        // The browser blocks localStorage: use the mode of the device.
+      }
+      if (colorMode !== 'light' && colorMode !== 'dark') {
+        const isDark = matchMedia('(prefers-color-scheme: dark)').matches
+        colorMode = isDark ? 'dark' : 'light'
+      }
+      document.documentElement.classList.add(colorMode)
+      document.documentElement.style.colorScheme = colorMode
+    </script>
   </head>
   <body>
     <div id="root"></div>
