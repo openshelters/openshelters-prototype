@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- One Tasks screen for volunteers and staff, in place of the volunteer shift: take, return and release a task. Releasing a medication task needs a check that the dose was not given.
+- One Tasks screen for volunteers and staff, in place of the volunteer shift: take, return and release a task. Before a medication task is released, the user says whether the dose was given.
 
 ## Milestone 1: 2026-12-30
 

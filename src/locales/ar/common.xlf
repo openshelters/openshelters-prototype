@@ -471,16 +471,24 @@
         <target state="needs-review-translation">إتاحة المهمة</target>
       </trans-unit>
       <trans-unit id="task.releaseDoseGiven">
-        <source>The dose was given</source>
-        <target state="needs-review-translation">تم إعطاء الجرعة</target>
+        <source>Yes, it was given</source>
+        <target state="needs-review-translation">نعم، تم إعطاؤها</target>
       </trans-unit>
       <trans-unit id="task.releaseDoseGivenDescription">
-        <source>Save the task as done, so that nobody gives the dose again.</source>
-        <target state="needs-review-translation">احفظ المهمة كمكتملة حتى لا يعطي أحد الجرعة مرة أخرى.</target>
+        <source>The task is saved as done.</source>
+        <target state="needs-review-translation">يتم حفظ المهمة كمكتملة.</target>
       </trans-unit>
       <trans-unit id="task.releaseDoseNotGiven">
-        <source>I asked, the dose was not given</source>
-        <target state="needs-review-translation">سألت، ولم يتم إعطاء الجرعة</target>
+        <source>No, I asked and it was not given</source>
+        <target state="needs-review-translation">لا، سألت ولم يتم إعطاؤها</target>
+      </trans-unit>
+      <trans-unit id="task.releaseDoseNotGivenDescription">
+        <source>The task becomes free for others.</source>
+        <target state="needs-review-translation">تصبح المهمة متاحة للآخرين.</target>
+      </trans-unit>
+      <trans-unit id="task.releaseDoseQuestion">
+        <source>Was the dose given?</source>
+        <target state="needs-review-translation">هل تم إعطاء الجرعة؟</target>
       </trans-unit>
       <trans-unit id="task.releaseDoseWarning">
         <source>Ask {name} first. A second dose can be dangerous. You are responsible if you release this task.</source>

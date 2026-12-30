@@ -108,8 +108,8 @@ test('after a section is opened from Menu, Back returns to the page before', asy
 test('a light sheet closes with a tap outside, also on its second level', async ({
   page,
 }, testInfo) => {
-  await page.goto('/tasks')
-  await button(page, 'Not done').first().click()
+  await page.goto('/animals')
+  await button(page, 'Filter').click()
   await waitForAnimation(panel(page))
   await page.mouse.click(10, 10)
   await expect(panel(page)).toBeHidden()
@@ -153,15 +153,16 @@ test.describe('a swipe down', () => {
   test('closes a light sheet on a phone', async ({ page }, testInfo) => {
     const isPhone = testInfo.project.name === 'phone'
     const handle = page.locator('[data-swipe-handle]')
-    await page.goto('/tasks')
-    await button(page, 'Not done').first().click()
+    await page.goto('/animals')
+    // Menu is a sheet only on a phone.
+    await button(page, isPhone ? 'Menu' : 'Filter').click()
     await waitForAnimation(panel(page))
     await expect(handle).toHaveCount(isPhone ? 1 : 0)
     await swipeDown(page, 40)
     await expect(panel(page)).toBeVisible()
     await swipeDown(page, 400)
     await expect(panel(page)).toBeVisible({ visible: !isPhone })
-    await expect(page).toHaveURL('/tasks')
+    await expect(page).toHaveURL('/animals')
   })
 
   test('does not close a form or a sheet with a scroll', async ({ page }) => {

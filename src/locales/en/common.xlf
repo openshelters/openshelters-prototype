@@ -471,16 +471,24 @@
         <note>Button on a task that another person took, and the title of the panel that it opens. The task becomes free, and everyone who can do it can take it.</note>
       </trans-unit>
       <trans-unit id="task.releaseDoseGiven">
-        <source>The dose was given</source>
-        <note>Action in the panel "Release task" for a medicine: the other person has given it.</note>
+        <source>Yes, it was given</source>
+        <note>Answer to "Was the dose given?".</note>
       </trans-unit>
       <trans-unit id="task.releaseDoseGivenDescription">
-        <source>Save the task as done, so that nobody gives the dose again.</source>
-        <note>Explains the action "The dose was given".</note>
+        <source>The task is saved as done.</source>
+        <note>Explains the answer "Yes, it was given".</note>
       </trans-unit>
       <trans-unit id="task.releaseDoseNotGiven">
-        <source>I asked, the dose was not given</source>
-        <note>Checkbox in the panel "Release task" for a medicine. The user must select it before the task can be released. A dose: the amount of a medicine for one time.</note>
+        <source>No, I asked and it was not given</source>
+        <note>Answer to "Was the dose given?". The user has asked the person who took the task.</note>
+      </trans-unit>
+      <trans-unit id="task.releaseDoseNotGivenDescription">
+        <source>The task becomes free for others.</source>
+        <note>Explains the answer "No, I asked and it was not given".</note>
+      </trans-unit>
+      <trans-unit id="task.releaseDoseQuestion">
+        <source>Was the dose given?</source>
+        <note>In the panel "Release task" for a medicine: a question with two answers. A dose: the amount of a medicine for one time.</note>
       </trans-unit>
       <trans-unit id="task.releaseDoseWarning">
         <source>Ask {name} first. A second dose can be dangerous. You are responsible if you release this task.</source>

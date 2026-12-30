@@ -28,7 +28,13 @@ import {
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { useSetTaskResult } from '@/api/queries'
-import type { Animal, NewTaskResult, Person, Task } from '@/api/types'
+import {
+  taskResultTypes,
+  type Animal,
+  type NewTaskResult,
+  type Person,
+  type Task,
+} from '@/api/types'
 import { SafetyWarnings } from '@/components/SafetyWarnings'
 import { showToast, toaster } from '@/components/toast'
 import { useDraft } from '@/components/useDraft'
@@ -38,7 +44,7 @@ import { AnimalPhoto } from '@/pages/AnimalPhoto'
 import { taskButtonStyle } from '@/pages/taskButtonStyle'
 import { TaskReleaseSheet } from '@/pages/TaskReleaseSheet'
 import { TaskResultLabel } from '@/pages/TaskResultLabel'
-import { TaskResultSheet } from '@/pages/TaskResultSheet'
+import { TaskResultSheet, type ResultChoice } from '@/pages/TaskResultSheet'
 import { useChangeTaskOwner } from '@/pages/useChangeTaskOwner'
 import { useRole } from '@/shell/role'
 
@@ -51,6 +57,8 @@ const icons = {
   play: Volleyball,
   walk: Footprints,
 }
+
+const resultChoices: ResultChoice[] = [...taskResultTypes, 'removed']
 
 /**
  * One task: free, taken or finished. Only the person who took it records its
@@ -74,8 +82,7 @@ export function TaskCard({
   const canRelease = role === 'staff' && takenBy && !isMine && !result
   const sheet = useSheet(
     `result:${id}`,
-    `notNeeded:${id}`,
-    `cannotBeDone:${id}`,
+    ...resultChoices.map((choice) => `${choice}:${id}` as const),
   )
   const draft = useDraft(`result:${id}`)
   const setResult = useSetTaskResult(id, user)
@@ -112,7 +119,9 @@ export function TaskCard({
     toaster.dismiss()
     // An error of an earlier attempt.
     setResult.reset()
-    sheet.open(`result:${id}`)
+    // The saved comment is there to be changed.
+    if (!draft.text && result?.comment) draft.setText(result.comment)
+    sheet.open(`${result?.type ?? 'result'}:${id}`)
   }
 
   const openReleaseSheet = () => {
@@ -133,10 +142,63 @@ export function TaskCard({
   return (
     <Card.Root
       as="li"
+      overflow="hidden"
       aria-labelledby={titleId}
       bg={result ? 'bg.subtle' : undefined}
       borderColor={isOverdue ? 'border.error' : undefined}
     >
+      {/* Away from the results, so that nobody returns a task by accident. */}
+      {takenBy && (
+        <HStack
+          gap="2"
+          justify="space-between"
+          minH="11"
+          px="4"
+          py="2"
+          bg="bg.muted"
+          borderBottomWidth="1px"
+        >
+          <Stack gap="0" minW="0">
+            <HStack gap="2" fontWeight={isMine ? 'semibold' : undefined}>
+              <Box asChild flexShrink="0">
+                <UserRound size="16" />
+              </Box>
+              <Text overflowWrap="anywhere">
+                {isMine
+                  ? t('task.ownerIsYou')
+                  : t('task.owner', { name: takenBy.name })}
+              </Text>
+            </HStack>
+            {result && result.author.id !== takenBy.id && (
+              <Text color="fg.muted" textStyle="sm">
+                {t('task.author', { name: result.author.name })}
+              </Text>
+            )}
+          </Stack>
+          {isMine && !result && (
+            <Button
+              {...taskButtonStyle}
+              variant="outline"
+              bg="bg"
+              loading={owner.isSaving}
+              onClick={() => void owner.changeAtOnce(null, 'returned')}
+            >
+              {t('task.return')}
+            </Button>
+          )}
+          {canRelease && (
+            <Button
+              {...taskButtonStyle}
+              variant="outline"
+              bg="bg"
+              aria-haspopup="dialog"
+              onClick={openReleaseSheet}
+            >
+              {t('task.release')}
+            </Button>
+          )}
+        </HStack>
+      )}
       <Card.Body gap="3" p="4">
         <Stack gap="1">
           <HStack gap="2" minH="7" wrap="wrap">
@@ -173,47 +235,6 @@ export function TaskCard({
           </HStack>
           {instructions && <Text dir="auto">{instructions}</Text>}
         </Stack>
-        {takenBy && (
-          <HStack gap="2" justify="space-between">
-            <Stack gap="0" minW="0">
-              <HStack gap="2" fontWeight={isMine ? 'semibold' : undefined}>
-                <Box asChild flexShrink="0">
-                  <UserRound size="16" />
-                </Box>
-                <Text overflowWrap="anywhere">
-                  {isMine
-                    ? t('task.ownerIsYou')
-                    : t('task.owner', { name: takenBy.name })}
-                </Text>
-              </HStack>
-              {result && result.author.id !== takenBy.id && (
-                <Text color="fg.muted" textStyle="sm">
-                  {t('task.author', { name: result.author.name })}
-                </Text>
-              )}
-            </Stack>
-            {isMine && !result && (
-              <Button
-                {...taskButtonStyle}
-                variant="subtle"
-                loading={owner.isSaving}
-                onClick={() => void owner.changeAtOnce(null, 'returned')}
-              >
-                {t('task.return')}
-              </Button>
-            )}
-            {canRelease && (
-              <Button
-                {...taskButtonStyle}
-                variant="subtle"
-                aria-haspopup="dialog"
-                onClick={openReleaseSheet}
-              >
-                {t('task.release')}
-              </Button>
-            )}
-          </HStack>
-        )}
         {result?.comment && (
           <Text
             dir="auto"
@@ -274,12 +295,17 @@ export function TaskCard({
       </Card.Body>
       <TaskResultSheet
         task={task}
-        sheet={sheet}
+        isOpen={sheet.isOpen}
+        onClose={sheet.close}
+        choice={
+          resultChoices.find((choice) => sheet.content === `${choice}:${id}`) ??
+          null
+        }
+        onChoose={(choice) => sheet.open(`${choice}:${id}`)}
         draft={draft}
         isSaving={setResult.isPending}
         hasError={setResult.isError}
         onSave={saveResult}
-        onSaveAtOnce={saveAtOnce}
       />
       <TaskReleaseSheet
         task={task}

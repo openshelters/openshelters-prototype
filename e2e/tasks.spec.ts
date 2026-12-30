@@ -9,6 +9,11 @@ const task = (page: Page, name: string, text = '') =>
 const walk = (page: Page) => task(page, 'Walk')
 const button = (from: Page | ReturnType<typeof walk>, name: string) =>
   from.getByRole('button', { name, exact: true })
+/** Chooses an answer in a sheet. The whole card of the answer can be tapped. */
+const choose = (page: Page, name: string) =>
+  panel(page).getByText(name, { exact: true }).click()
+const answer = (page: Page, name: string) =>
+  panel(page).getByRole('radio', { name })
 
 test('each result can be set, changed and undone', async ({ page }) => {
   await page.goto('/tasks')
@@ -24,9 +29,8 @@ test('each result can be set, changed and undone', async ({ page }) => {
 
   // A comment is required only for "Cannot be done".
   await button(walk(page), 'Not done').click()
-  await panel(page)
-    .getByRole('button', { name: /^Cannot be done/ })
-    .click()
+  await expect(button(panel(page), 'Save')).toBeDisabled()
+  await choose(page, 'Cannot be done')
   await expect(button(panel(page), 'Save')).toBeDisabled()
   await panel(page).getByLabel('Why can it not be done?').fill('Heavy rain')
   await button(panel(page), 'Save').click()
@@ -34,10 +38,11 @@ test('each result can be set, changed and undone', async ({ page }) => {
   await expect(walk(page).getByText('Heavy rain')).toBeVisible()
   await expect(page.getByText(/Cannot be done: .1./)).toBeVisible()
 
+  // The saved result is chosen. Without a change there is nothing to save.
   await button(walk(page), 'Change result').click()
-  await panel(page)
-    .getByRole('button', { name: /^Not needed/ })
-    .click()
+  await expect(answer(page, 'Cannot be done')).toBeChecked()
+  await expect(button(panel(page), 'Save')).toBeDisabled()
+  await choose(page, 'Not needed')
   const comment = panel(page).getByLabel('Comment (optional)')
   await expect(comment).toHaveValue('Heavy rain')
   await comment.fill('')
@@ -49,9 +54,9 @@ test('each result can be set, changed and undone', async ({ page }) => {
   await expect(walk(page).getByText('Heavy rain')).toBeVisible()
 
   await button(walk(page), 'Change result').click()
-  await panel(page)
-    .getByRole('button', { name: /^Remove the result/ })
-    .click()
+  await choose(page, 'Remove the result')
+  await button(panel(page), 'Save').click()
+  await expect(panel(page)).toBeHidden()
   await expect(page.getByText(/^.2. of .6. tasks finished$/)).toBeVisible()
   await expect(button(walk(page), 'Done')).toBeVisible()
 })
@@ -70,7 +75,6 @@ test('without a network no result is saved and the text is kept', async ({
   page,
   context,
 }) => {
-  const option = (name: RegExp) => panel(page).getByRole('button', { name })
   const save = button(panel(page), 'Save')
   const notSaved = page.getByText('The result was not saved')
   await page.goto('/tasks')
@@ -82,11 +86,11 @@ test('without a network no result is saved and the text is kept', async ({
   await expect(button(walk(page), 'Done')).toBeVisible()
 
   for (const { name, label } of [
-    { name: /^Not needed/, label: 'Comment (optional)' },
-    { name: /^Cannot be done/, label: 'Why can it not be done?' },
+    { name: 'Not needed', label: 'Comment (optional)' },
+    { name: 'Cannot be done', label: 'Why can it not be done?' },
   ]) {
     await button(walk(page), 'Not done').click()
-    await option(name).click()
+    await choose(page, name)
     await panel(page).getByLabel(label).fill('Heavy rain')
     await save.click()
     await expect(panel(page).getByText('The result was not sent')).toBeVisible()
@@ -99,20 +103,17 @@ test('without a network no result is saved and the text is kept', async ({
   // The first task has the result "Done" from the start.
   const food = page.getByRole('listitem', { name: 'Give food' }).first()
   await button(food, 'Change result').click()
-  await option(/^Remove the result/).click()
-  await expect(notSaved).toBeVisible()
-  await expect(button(food, 'Change result')).toBeVisible()
-  await button(food, 'Change result').click()
-  await option(/^Not needed/).click()
+  await choose(page, 'Remove the result')
   await save.click()
-  await expect(panel(page).getByText('The result was not sent')).toBeVisible()
+  await expect(panel(page).getByText('The result was not saved')).toBeVisible()
+  await expect(answer(page, 'Remove the result')).toBeChecked()
   await button(panel(page), 'Cancel').click()
   await expect(food.getByText('Done', { exact: true })).toBeVisible()
   await expect(page.getByText(/^.2. of .6. tasks finished$/)).toBeVisible()
 
   await context.setOffline(false)
   await button(walk(page), 'Not done').click()
-  await option(/^Cannot be done/).click()
+  await choose(page, 'Cannot be done')
   await save.click()
   await expect(panel(page)).toBeHidden()
   await expect(walk(page).getByText('Heavy rain')).toBeVisible()
@@ -207,34 +208,33 @@ test('the staff can release a task of another person', async ({ page }) => {
   await expect(food.getByText('Tom Baker')).toBeVisible()
 })
 
-test('a medication task is released only after the check of the dose', async ({
+test('a medication task is released only after the question about the dose', async ({
   page,
   context,
 }) => {
+  const notGiven = 'No, I asked and it was not given'
   await openAsStaff(page)
   const medicine = task(page, 'Give medicine', 'Max')
-  const release = button(panel(page), 'Release task')
-  const checkbox = panel(page).getByRole('checkbox')
-  const check = panel(page).getByText('I asked, the dose was not given')
+  const save = button(panel(page), 'Save')
 
   await button(medicine, 'Release task').click()
-  await expect(release).toBeDisabled()
-  await check.click()
-  await expect(release).toBeEnabled()
+  await expect(save).toBeDisabled()
+  await choose(page, notGiven)
+  await expect(save).toBeEnabled()
 
   // The answer is not kept, however the sheet is closed.
   await page.goBack()
   await expect(panel(page)).toBeHidden()
   await page.goForward()
-  await expect(checkbox).not.toBeChecked()
-  await expect(release).toBeDisabled()
+  await expect(answer(page, notGiven)).not.toBeChecked()
+  await expect(save).toBeDisabled()
 
   await context.setOffline(true)
-  await check.click()
-  await release.click()
+  await choose(page, notGiven)
+  await save.click()
   await expect(panel(page).getByText('The change was not saved')).toBeVisible()
   await context.setOffline(false)
-  await release.click()
+  await save.click()
   await expect(panel(page)).toBeHidden()
   await expect(button(medicine, 'Take task')).toBeVisible()
 })
@@ -245,9 +245,8 @@ test('a dose that another person gave is recorded as done', async ({
   await openAsStaff(page)
   const medicine = task(page, 'Give medicine', 'Max')
   await button(medicine, 'Release task').click()
-  await panel(page)
-    .getByRole('button', { name: /^The dose was given/ })
-    .click()
+  await choose(page, 'Yes, it was given')
+  await button(panel(page), 'Save').click()
   await expect(panel(page)).toBeHidden()
   await expect(medicine.getByText('Done', { exact: true })).toBeVisible()
   await expect(medicine.getByText(/^Taken by .Omar Haddad.$/)).toBeVisible()

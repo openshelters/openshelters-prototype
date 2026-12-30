@@ -471,16 +471,24 @@
         <target state="needs-review-translation">Звільнити завдання</target>
       </trans-unit>
       <trans-unit id="task.releaseDoseGiven">
-        <source>The dose was given</source>
-        <target state="needs-review-translation">Дозу дали</target>
+        <source>Yes, it was given</source>
+        <target state="needs-review-translation">Так, дали</target>
       </trans-unit>
       <trans-unit id="task.releaseDoseGivenDescription">
-        <source>Save the task as done, so that nobody gives the dose again.</source>
-        <target state="needs-review-translation">Зберегти завдання як виконане, щоб ніхто не дав дозу ще раз.</target>
+        <source>The task is saved as done.</source>
+        <target state="needs-review-translation">Завдання буде збережено як виконане.</target>
       </trans-unit>
       <trans-unit id="task.releaseDoseNotGiven">
-        <source>I asked, the dose was not given</source>
-        <target state="needs-review-translation">Я запитав(-ла), дозу не дали</target>
+        <source>No, I asked and it was not given</source>
+        <target state="needs-review-translation">Ні, я запитав(-ла), її не дали</target>
+      </trans-unit>
+      <trans-unit id="task.releaseDoseNotGivenDescription">
+        <source>The task becomes free for others.</source>
+        <target state="needs-review-translation">Завдання зможуть взяти інші.</target>
+      </trans-unit>
+      <trans-unit id="task.releaseDoseQuestion">
+        <source>Was the dose given?</source>
+        <target state="needs-review-translation">Дозу дали?</target>
       </trans-unit>
       <trans-unit id="task.releaseDoseWarning">
         <source>Ask {name} first. A second dose can be dangerous. You are responsible if you release this task.</source>
