@@ -3,6 +3,20 @@ import { accentColors } from '@/theme/accentColor'
 
 const fontStack = { value: "'Inter Variable', 'Noto Sans Arabic', sans-serif" }
 
+// White text on the default teal and cyan buttons has a contrast of only 3.7:1;
+// the accessibility standard (WCAG AA) needs 4.5:1. The light mode gets a darker
+// button. The dark mode gets black text, because a darker switch or checkbox
+// would be hard to see on the dark page.
+const readableSolid = (palette: 'teal' | 'cyan') => ({
+  solid: {
+    value: {
+      _light: `{colors.${palette}.700}`,
+      _dark: `{colors.${palette}.600}`,
+    },
+  },
+  contrast: { value: { _light: 'white', _dark: 'black' } },
+})
+
 // After a change here, run `npm run typegen`: it updates the types of the style
 // props. `npm install` also runs it.
 const config = defineConfig({
@@ -12,6 +26,12 @@ const config = defineConfig({
   },
   theme: {
     tokens: { fonts: { heading: fontStack, body: fontStack } },
+    semanticTokens: {
+      colors: {
+        teal: readableSolid('teal'),
+        cyan: readableSolid('cyan'),
+      },
+    },
   },
   // The accent is on <html>, so sheets and toasts, which are outside #root, get it too.
   globalCss: Object.fromEntries(
