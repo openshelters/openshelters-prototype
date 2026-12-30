@@ -21,8 +21,12 @@ export default defineConfig({
         name: 'OpenShelters',
         short_name: 'OpenShelters',
         display: 'standalone',
-        // The page background of the light mode.
-        theme_color: '#ffffff',
+        // No colour here: Android would paint the bar at the bottom with it in
+        // the light and the dark mode. Without it, that bar follows the device.
+        // `undefined`, because the plugin replaces a missing value with green.
+        // The bar at the top gets its colour from <meta name="theme-color">.
+        theme_color: undefined,
+        // The start screen, until the page opens. It cannot follow the mode.
         background_color: '#ffffff',
         icons: [
           { src: 'pwa-64x64.png', sizes: '64x64', type: 'image/png' },
