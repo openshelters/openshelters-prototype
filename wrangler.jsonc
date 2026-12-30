@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Must be the same as the name of the Worker in the Cloudflare dashboard.
+  "name": "openshelters-prototype",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./dist/",
+    // Direct links such as /settings open the app.
+    "not_found_handling": "single-page-application",
+  },
+  // Branches get their own preview address. The block is required for
+  // `wrangler preview`, but it can be empty.
+  "previews": {},
+}
