@@ -1,0 +1,250 @@
+import { expect, test, type Locator, type Page } from '@playwright/test'
+
+// Nested screens, sheets and toasts: docs/milestone-1.md → tasks 5–7. They are
+// tested on the examples page, until the real screens use them.
+
+const panel = (page: Page) => page.getByRole('dialog')
+const button = (page: Page | Locator, name: string) =>
+  page.getByRole('button', { name, exact: true })
+
+/** A panel ignores taps outside while it opens. */
+const waitForAnimation = (locator: Locator) =>
+  locator.evaluate((element) =>
+    Promise.all(element.getAnimations().map(({ finished }) => finished)),
+  )
+
+const top = async (locator: Locator) => (await locator.boundingBox())!.y
+const bottom = async (locator: Locator) => {
+  const { y, height } = (await locator.boundingBox())!
+  return y + height
+}
+
+test('Back opens the previous screen', async ({ page }) => {
+  await page.goto('/examples')
+  await page.getByRole('link', { name: 'Screen of one animal' }).click()
+  await expect(page).toHaveURL('/examples/nested')
+  // A closed sheet must not change where Back leads.
+  await button(page, 'More').click()
+  await button(panel(page), 'Close').click()
+  await expect(panel(page)).toBeHidden()
+
+  await button(page, 'Back').click()
+  await expect(page).toHaveURL('/examples')
+  await page.goForward()
+  await expect(page).toHaveURL('/examples/nested')
+})
+
+test('Back opens the parent section after a direct link', async ({ page }) => {
+  await page.goto('/examples/nested')
+  await button(page, 'Back').click()
+  await expect(page).toHaveURL('/examples')
+})
+
+test('the title stays visible in one line after a scroll', async ({ page }) => {
+  await page.goto('/examples/nested')
+  const title = page.getByText('Max', { exact: true })
+  await expect(title).toHaveCount(1)
+  await page.getByText('This text is only an example').last().hover()
+  await page.mouse.wheel(0, 400)
+  await expect(title).toHaveCount(2)
+  await expect(title.first()).toBeInViewport()
+})
+
+test('the Back button of the device closes a panel and not the page', async ({
+  page,
+}, testInfo) => {
+  const isDesktop = testInfo.project.name === 'desktop'
+  await page.goto('/board')
+  await page.goto('/examples/nested')
+
+  // Menu, and on a desktop the demo panel.
+  if (isDesktop || testInfo.project.name === 'tablet') {
+    await button(page, isDesktop ? 'Demo' : 'Menu').click()
+    await expect(panel(page)).toBeVisible()
+    await page.goBack()
+    await expect(panel(page)).toBeHidden()
+    await expect(page).toHaveURL('/examples/nested')
+  }
+
+  await button(page, 'Add note').click()
+  await expect(panel(page)).toBeVisible()
+  await page.goBack()
+  await expect(panel(page)).toBeHidden()
+  await expect(page).toHaveURL('/examples/nested')
+})
+
+test('the Back button of the device closes Menu', async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name === 'desktop', 'A desktop has no Menu')
+  await page.goto('/board')
+  await button(page, 'Menu').click()
+  await button(page, 'Demo').click()
+  await expect(panel(page).getByLabel('Role')).toBeVisible()
+  await page.goBack()
+  await expect(panel(page)).toBeHidden()
+  await expect(page).toHaveURL('/board')
+})
+
+test('after a section is opened from Menu, Back returns to the page before', async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name === 'desktop', 'A desktop has no Menu')
+  await page.goto('/shift')
+  await button(page, 'Menu').click()
+  await panel(page).getByRole('link', { name: 'Board' }).click()
+  await expect(page).toHaveURL('/board')
+  await page.goBack()
+  await expect(page).toHaveURL('/shift')
+  await expect(panel(page)).toBeHidden()
+})
+
+test('a light sheet closes with a tap outside, also on its second level', async ({
+  page,
+}) => {
+  await page.goto('/examples/nested')
+  for (const isSecondLevel of [false, true]) {
+    await button(page, 'More').click()
+    await waitForAnimation(panel(page))
+    if (isSecondLevel) {
+      await button(panel(page), 'Change status').click()
+      await expect(button(panel(page), 'Adopted')).toBeVisible()
+    }
+    await expect(panel(page)).toHaveCount(1)
+    await page.mouse.click(10, 10)
+    await expect(panel(page)).toBeHidden()
+  }
+})
+
+test('a form closes only with its buttons and keeps its text', async ({
+  page,
+}) => {
+  await page.goto('/examples/nested')
+  await button(page, 'Add note').click()
+  const field = panel(page).getByLabel('Note')
+  await waitForAnimation(panel(page))
+  await field.fill('Ate well')
+
+  await page.mouse.click(10, 10)
+  await page.keyboard.press('Escape')
+  // Time for the sheet to close, if it is going to.
+  await page.waitForTimeout(500)
+  await expect(field).toBeVisible()
+
+  // The device can also reload the app, for example after a phone call.
+  await page.reload()
+  await expect(field).toHaveValue('Ate well')
+
+  await button(panel(page), 'Cancel').click()
+  await expect(panel(page)).toBeHidden()
+  await button(page, 'Add note').click()
+  await expect(field).toHaveValue('Ate well')
+
+  await page.goBack()
+  await expect(panel(page)).toBeHidden()
+  await button(page, 'Add note').click()
+  await expect(field).toHaveValue('Ate well')
+})
+
+test('Reset empties a form and Undo brings the text back', async ({ page }) => {
+  await page.goto('/examples/nested')
+  await button(page, 'Add note').click()
+  const field = panel(page).getByLabel('Note')
+  await field.fill('Ate well')
+  await button(panel(page), 'Reset').click()
+  await expect(field).toHaveValue('')
+
+  // The toast is above the buttons of the sheet or below the dialog.
+  const undo = button(page, 'Undo')
+  await expect(undo).toBeEnabled()
+  const toast = page.getByRole('status')
+  await waitForAnimation(toast)
+  const isAbove =
+    (await bottom(toast)) <= (await top(button(panel(page), 'Cancel')))
+  const isBelow = (await top(toast)) >= (await bottom(panel(page)))
+  expect(isAbove || isBelow).toBe(true)
+  // Reset is right under the field: the toast must not cover it either.
+  expect(await bottom(button(panel(page), 'Reset'))).toBeLessThanOrEqual(
+    await top(toast),
+  )
+
+  await undo.click()
+  await expect(field).toHaveValue('Ate well')
+  // The tap on the toast does not close the sheet.
+  await expect(panel(page)).toBeVisible()
+})
+
+test('an early tap on Undo does nothing, a later tap reverts the action', async ({
+  page,
+}) => {
+  await page.goto('/examples')
+  const counter = page.getByRole('button', { name: 'Add one' })
+  await counter.click()
+  const undo = button(page, 'Undo')
+  await expect(undo).toBeDisabled()
+  await undo.click({ force: true })
+  await expect(counter).toContainText('1')
+
+  await undo.click()
+  await expect(counter).toContainText('0')
+  await expect(undo).toBeHidden()
+})
+
+test('a toast is above the bar at the bottom of a phone', async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== 'phone', 'Only a phone has this bar')
+  const toast = page.getByRole('status')
+
+  await page.goto('/examples')
+  await page.getByRole('button', { name: 'Add one' }).click()
+  await expect(button(page, 'Undo')).toBeEnabled()
+  await waitForAnimation(toast)
+  expect(await bottom(toast)).toBeLessThanOrEqual(
+    await top(page.getByRole('navigation', { name: 'Main navigation' })),
+  )
+
+  await page.goto('/examples/nested')
+  await expect(
+    page.getByRole('navigation', { name: 'Main navigation' }),
+  ).toBeHidden()
+  await button(page, 'More').click()
+  await button(panel(page), 'Change status').click()
+  await button(panel(page), 'Adopted').click()
+  await expect(panel(page)).toBeHidden()
+  await waitForAnimation(toast)
+  expect(await bottom(toast)).toBeLessThanOrEqual(
+    await top(button(page, 'Add note')),
+  )
+})
+
+test('the buttons of a form stay above the keyboard', async ({ page }) => {
+  await page.goto('/examples/nested')
+  await button(page, 'Add note').click()
+  await waitForAnimation(panel(page))
+  // Playwright has no keyboard on the screen, so this imitates one: it makes
+  // the visible part of the page smaller, but not the page.
+  const visibleHeight = await page.evaluate(() => {
+    const height = Math.round(window.innerHeight * 0.55)
+    Object.defineProperty(window.visualViewport, 'height', { value: height })
+    window.visualViewport!.dispatchEvent(new Event('resize'))
+    return height
+  })
+  await expect
+    .poll(() => bottom(button(panel(page), 'Save')))
+    .toBeLessThanOrEqual(visibleHeight)
+  expect(await top(panel(page))).toBeGreaterThanOrEqual(0)
+  await expect(panel(page).getByLabel('Note')).toBeInViewport()
+})
+
+test('the error page replaces a page with an error, and Reload repairs it', async ({
+  page,
+}) => {
+  await page.goto('/examples')
+  await page.getByRole('button', { name: 'Cause an error' }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'Something went wrong',
+  )
+  await page.getByRole('button', { name: 'Reload' }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Examples')
+})

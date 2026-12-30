@@ -26,6 +26,34 @@
         <source>Close</source>
         <note>Button that closes a panel.</note>
       </trans-unit>
+      <trans-unit id="action.back">
+        <source>Back</source>
+        <note>Button that opens the previous screen. Keep it short: it is a label in the bottom bar.</note>
+      </trans-unit>
+      <trans-unit id="action.cancel">
+        <source>Cancel</source>
+        <note>Button that closes a form or a question without an action.</note>
+      </trans-unit>
+      <trans-unit id="action.delete">
+        <source>Delete</source>
+        <note>Button that deletes data after a question.</note>
+      </trans-unit>
+      <trans-unit id="action.more">
+        <source>More</source>
+        <note>Button that opens a list of other actions, and the title of that list. Keep it short: it is a label in the bottom bar.</note>
+      </trans-unit>
+      <trans-unit id="action.reset">
+        <source>Reset</source>
+        <note>Button that removes all text from a form.</note>
+      </trans-unit>
+      <trans-unit id="action.save">
+        <source>Save</source>
+        <note>Button that saves the text of a form.</note>
+      </trans-unit>
+      <trans-unit id="action.undo">
+        <source>Undo</source>
+        <note>Button in a short message: cancels the last action. Keep it short.</note>
+      </trans-unit>
       <trans-unit id="colorMode.label">
         <source>Color mode</source>
         <note>Label of the field where the user chooses light or dark colors for the app.</note>
@@ -53,6 +81,10 @@
       <trans-unit id="demo.description">
         <source>These settings are only for the demo. They are saved on this device.</source>
         <note>Text at the top of the "Demo" panel.</note>
+      </trans-unit>
+      <trans-unit id="draft.deleted">
+        <source>Text removed</source>
+        <note>Short message after the user removes all text from a form. The button "Undo" is next to it.</note>
       </trans-unit>
       <trans-unit id="error.title">
         <source>Something went wrong</source>
@@ -105,6 +137,90 @@
       <trans-unit id="example.information">
         <source>The shelter opens later tomorrow.</source>
         <note>Example of an information message.</note>
+      </trans-unit>
+      <trans-unit id="example.title">
+        <source>Examples</source>
+        <note>Title of a temporary page that shows parts of the app, and the button that opens it.</note>
+      </trans-unit>
+      <trans-unit id="example.description">
+        <source>This page shows parts of the app before the real screens are ready.</source>
+        <note>Text under the title "Examples".</note>
+      </trans-unit>
+      <trans-unit id="example.openNested">
+        <source>Screen of one animal</source>
+        <note>Button that opens an example of a screen.</note>
+      </trans-unit>
+      <trans-unit id="example.openFull">
+        <source>Panel with full height</source>
+        <note>Button that opens a panel with a lot of text, and the title of that panel.</note>
+      </trans-unit>
+      <trans-unit id="example.addOne">
+        <source>Add one. Now: {count, number}</source>
+        <note>Button that adds 1 to a number. {count} is the number.</note>
+      </trans-unit>
+      <trans-unit id="example.added">
+        <source>One added</source>
+        <note>Short message after the user presses "Add one".</note>
+      </trans-unit>
+      <trans-unit id="example.causeError">
+        <source>Cause an error</source>
+        <note>Button that causes an error in the app, to see the error page.</note>
+      </trans-unit>
+      <trans-unit id="example.text">
+        <source>This text is only an example. It makes the page long, so that you can scroll it.</source>
+        <note>Text that fills a page.</note>
+      </trans-unit>
+      <trans-unit id="example.allergy">
+        <source>Allergy: chicken</source>
+        <note>Warning about an animal that must not eat chicken.</note>
+      </trans-unit>
+      <trans-unit id="example.bites">
+        <source>Bites</source>
+        <note>Warning about an animal that bites people.</note>
+      </trans-unit>
+      <trans-unit id="example.status.available">
+        <source>Ready for adoption</source>
+        <note>Status of an animal: people can take it home.</note>
+      </trans-unit>
+      <trans-unit id="example.status.quarantine">
+        <source>In quarantine</source>
+        <note>Status of an animal: it lives apart from other animals because of a possible illness.</note>
+      </trans-unit>
+      <trans-unit id="example.status.adopted">
+        <source>Adopted</source>
+        <note>Status of an animal: it has a new home.</note>
+      </trans-unit>
+      <trans-unit id="example.changeStatus">
+        <source>Change status</source>
+        <note>Action in the list "More", and the title of the list of statuses.</note>
+      </trans-unit>
+      <trans-unit id="example.statusChanged">
+        <source>Status changed</source>
+        <note>Short message after the status of an animal is changed.</note>
+      </trans-unit>
+      <trans-unit id="example.addNote">
+        <source>Add note</source>
+        <note>Button that opens a form for a note about an animal, and the title of that form.</note>
+      </trans-unit>
+      <trans-unit id="example.note">
+        <source>Note</source>
+        <note>Label of the text field for a note about an animal.</note>
+      </trans-unit>
+      <trans-unit id="example.noteSaved">
+        <source>Note saved</source>
+        <note>Short message after a note is saved.</note>
+      </trans-unit>
+      <trans-unit id="example.deleteNotes">
+        <source>Delete all notes</source>
+        <note>Action in the list "More", and the title of the question before it.</note>
+      </trans-unit>
+      <trans-unit id="example.deleteWarning">
+        <source>All notes on this page will be deleted. You cannot undo this.</source>
+        <note>Text of the question before all notes are deleted.</note>
+      </trans-unit>
+      <trans-unit id="example.notesDeleted">
+        <source>Notes deleted</source>
+        <note>Short message after all notes are deleted.</note>
       </trans-unit>
       <trans-unit id="language.label">
         <source>Language</source>

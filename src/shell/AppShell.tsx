@@ -1,8 +1,8 @@
-import { useState } from 'react'
 import { Flex, Separator, SimpleGrid } from '@chakra-ui/react'
 import { useTranslation } from 'react-i18next'
-import { Outlet, useNavigate } from 'react-router'
+import { Outlet, ScrollRestoration, useNavigate } from 'react-router'
 import { Sheet } from '@/components/Sheet'
+import { useSheet } from '@/components/useSheet'
 import { DemoSettings } from '@/shell/DemoSettings'
 import { SectionLink } from '@/shell/NavItem'
 import {
@@ -22,20 +22,13 @@ export function AppShell() {
   const { main, other } = navigation[role]
   // One sheet for both: a sheet never opens on top of another sheet, so the
   // demo panel replaces the content of Menu.
-  const [isOpen, setIsOpen] = useState(false)
-  const [content, setContent] = useState<'menu' | 'demo'>('menu')
-
-  const open = (next: 'menu' | 'demo') => {
-    setContent(next)
-    setIsOpen(true)
-  }
-  const close = () => setIsOpen(false)
+  const sheet = useSheet('menu', 'demo')
 
   const changeRole = (next: Role) => {
     setRole(next)
-    void navigate(getStartPath(next))
-    // Shows the start page and the navigation of the new role.
-    close()
+    // Closes the panel too, so that the user sees the start page and the
+    // navigation of the new role.
+    void navigate(getStartPath(next), { replace: true })
   }
 
   return (
@@ -45,13 +38,24 @@ export function AppShell() {
       // The camera cutout of a phone in landscape.
       ps="env(safe-area-inset-left)"
       pe="env(safe-area-inset-right)"
+      // The action bar of a nested screen takes the place of the bottom bar.
+      css={{
+        '&:has([data-action-bar]) [data-bottom-bar]': { display: 'none' },
+      }}
     >
-      <NavigationRail onOpenMenu={() => open('menu')} />
-      <Sidebar onOpenDemo={() => open('demo')} />
+      {/* A new page opens at its top; Back opens it where the user left it. */}
+      <ScrollRestoration />
+      <NavigationRail onOpenMenu={() => sheet.open('menu')} />
+      <Sidebar onOpenDemo={() => sheet.open('demo')} />
       <Outlet />
-      <BottomBar onOpenMenu={() => open('menu')} />
-      <Sheet isOpen={isOpen} onClose={close} title={t(`${content}.title`)}>
-        {content === 'menu' ? (
+      <BottomBar onOpenMenu={() => sheet.open('menu')} />
+      <Sheet
+        isOpen={sheet.isOpen}
+        onClose={sheet.close}
+        title={t(`${sheet.content}.title`)}
+        isPanel
+      >
+        {sheet.content === 'menu' ? (
           <>
             {/* Four columns, so that the demo item fits on a small phone. */}
             <SimpleGrid as="nav" columns={4} gap="2">
@@ -60,12 +64,12 @@ export function AppShell() {
                   key={section}
                   section={section}
                   layout="column"
-                  onClick={close}
+                  replace
                 />
               ))}
             </SimpleGrid>
             <Separator my="3" />
-            <DemoButton onClick={() => setContent('demo')} />
+            <DemoButton onClick={() => sheet.open('demo')} />
           </>
         ) : (
           <DemoSettings onRoleChange={changeRole} />
