@@ -11,11 +11,11 @@ export default defineConfig({
     // service worker (a script that the browser runs in the background), so that
     // the app opens without a network.
     VitePWA({
-      // A new version is downloaded in the background and shown the next time
-      // the app is opened or reloaded. An open page is never reloaded, because
-      // the user would lose the text in a form.
+      // A new version replaces the old one as soon as it is downloaded, and the
+      // open page reloads: src/autoUpdate.ts. Do not set `injectRegister` here:
+      // with it, the plugin leaves the new version waiting until every tab and
+      // the installed app are closed.
       registerType: 'autoUpdate',
-      injectRegister: 'script-defer',
       manifest: {
         id: '/',
         name: 'OpenShelters',
