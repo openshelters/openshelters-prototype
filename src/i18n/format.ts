@@ -4,14 +4,15 @@ import { getLocale } from '@/i18n/languages'
 
 // Invisible direction marks. LRI…PDI: the text between them goes from left to
 // right. FSI…PDI: the first letter between them decides the direction.
-const LRI = '⁦'
-const FSI = '⁨'
-const PDI = '⁩'
+const LRI = '\u2066'
+const FSI = '\u2068'
+const PDI = '\u2069'
 // ALM, LRM and RLM. In Arabic, `Intl` puts them inside dates and numbers.
-const innerMarks = /[؜‎‏]/g
+const innerMarks = /[\u061c\u200e\u200f]/g
 
 // Digits with only signs, spaces and marks around them: 30/12/2026, 6 / 9, 3–5.
-const numeric = /^[\p{P}\p{S}\s؜‎‏]*\d[\d\p{P}\p{S}\s؜‎‏]*$/u
+const numeric =
+  /^[\p{P}\p{S}\s\u061c\u200e\u200f]*\d[\d\p{P}\p{S}\s\u061c\u200e\u200f]*$/u
 
 /**
  * Keeps a numeric text in the left-to-right order inside Arabic text. A text

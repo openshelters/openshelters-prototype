@@ -5,8 +5,8 @@ import { createFormat, isolateNumeric } from '@/i18n/format'
 const day = new Date(2026, 11, 30, 14, 30)
 
 // The invisible direction marks: LRI…PDI and FSI…PDI.
-const leftToRight = (value: string) => `⁦${value}⁩`
-const isolated = (value: string) => `⁨${value}⁩`
+const leftToRight = (value: string) => `\u2066${value}\u2069`
+const isolated = (value: string) => `\u2068${value}\u2069`
 
 beforeEach(async () => {
   await i18n.changeLanguage('en')
@@ -20,7 +20,8 @@ test.each([
 ])('formats values in %s', (language, number, date, time) => {
   const format = createFormat(language)
   // `Intl` uses special spaces, and the direction marks have their own tests.
-  const plain = (text: string) => text.replace(/\s/g, ' ').replace(/[⁦⁩]/g, '')
+  const plain = (text: string) =>
+    text.replace(/\s/g, ' ').replace(/[\u2066\u2069]/g, '')
 
   expect(plain(format.formatNumber(1234.5))).toBe(number)
   expect(plain(format.formatDate(day))).toBe(date)
