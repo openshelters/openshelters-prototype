@@ -87,7 +87,11 @@ export function Sheet({
                 : undefined
             }
             height={{
-              base: isFull ? '100dvh' : 'round(60dvh, 1px)',
+              // On Android, 60% of the page above the keyboard is too low for a
+              // form: the sheet is then higher.
+              base: isFull
+                ? '100dvh'
+                : 'max(round(60dvh, 1px), min(100dvh, 25rem))',
               md: 'auto',
             }}
             maxH={{
@@ -172,8 +176,9 @@ const toastSpace = 100
 
 /**
  * Keeps the sheet above the keyboard of the device, and the toasts above the
- * buttons of the sheet. CSS does not know the height of the keyboard: on a phone
- * it covers the page and does not make it smaller.
+ * buttons of the sheet. CSS does not know the height of the keyboard: on an iPhone
+ * it covers the page and does not make it smaller. On Android the page gets
+ * smaller (index.html), and the height of the keyboard here is 0.
  */
 function useSheetPosition(isOpen: boolean) {
   const [positioner, positionerRef] = useState<HTMLDivElement | null>(null)
