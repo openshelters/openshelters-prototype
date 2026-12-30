@@ -31,9 +31,9 @@ const config = defineConfig({
         teal: readableSolid('teal'),
         cyan: readableSolid('cyan'),
         // The default white on orange (3.6:1) and on green (3.3:1) is also hard
-        // to read. The dark mode already has black on this orange.
+        // to read. This orange is paler than the default: it is less like red.
         orange: {
-          solid: { value: '{colors.orange.500}' },
+          solid: { value: '{colors.orange.400}' },
           contrast: { value: 'black' },
         },
         green: { solid: { value: '{colors.green.700}' } },
