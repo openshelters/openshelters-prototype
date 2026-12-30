@@ -2,6 +2,7 @@ import { Stack, Text } from '@chakra-ui/react'
 import { useTranslation } from 'react-i18next'
 import { SelectField } from '@/components/SelectField'
 import { LanguageSelect } from '@/i18n/LanguageSelect'
+import { LatestVersionButton } from '@/shell/LatestVersionButton'
 import { roles, useRole, type Role } from '@/shell/role'
 import { AccentColorSelect } from '@/theme/AccentColorSelect'
 import { ColorModeSelect } from '@/theme/ColorModeSelect'
@@ -31,6 +32,7 @@ export function DemoSettings({
       <LanguageSelect />
       <ColorModeSelect />
       <AccentColorSelect />
+      <LatestVersionButton />
     </Stack>
   )
 }
