@@ -4,6 +4,7 @@ import { Link } from 'react-router'
 import { SelectField } from '@/components/SelectField'
 import { LanguageSelect } from '@/i18n/LanguageSelect'
 import { LatestVersionButton } from '@/shell/LatestVersionButton'
+import { ResetSettingsButton } from '@/shell/ResetSettingsButton'
 import { roles, useRole, type Role } from '@/shell/role'
 import { AccentColorSelect } from '@/theme/AccentColorSelect'
 import { ColorModeSelect } from '@/theme/ColorModeSelect'
@@ -19,6 +20,8 @@ export function DemoSettings({
   return (
     <Stack gap="4">
       <Text color="fg.muted">{t('demo.description')}</Text>
+      {/* At the top: visible without a scroll. */}
+      <ResetSettingsButton onRoleChange={onRoleChange} />
       <SelectField
         label={t('role.label')}
         value={role}

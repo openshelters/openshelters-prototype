@@ -164,6 +164,61 @@ test('the choices of the demo panel are saved on the device', async ({
   await expect(html).toHaveAttribute('data-accent', 'teal')
 })
 
+// The way back for a person who cannot read the language: only the icon of Menu
+// and English words lead to it.
+for (const { code } of languages) {
+  test(`the settings can be reset to English from ${code}`, async ({
+    page,
+  }, testInfo) => {
+    const html = page.locator('html')
+    const navigation = page.getByRole('navigation')
+    await page.goto('/')
+    await page.evaluate((language) => {
+      localStorage.setItem('language', language)
+      localStorage.setItem('role', 'staff')
+      localStorage.setItem('colorMode', 'dark')
+      localStorage.setItem('accentColor', 'teal')
+      localStorage.setItem('draft:test', 'My text')
+    }, code)
+    await page.goto('/tasks')
+    await expect(html).toHaveAttribute('lang', code)
+
+    if (testInfo.project.name !== 'desktop') {
+      await navigation.getByRole('button').last().click()
+    }
+    // Only the pseudo-locale changes the word "Demo".
+    const demo =
+      code === 'en-XA'
+        ? page.getByRole('button', { name: /Ðéɱö/ })
+        : page.getByRole('button', { name: 'Demo' })
+    await demo.click()
+    const reset = page.getByRole('button', {
+      name: 'Reset settings and switch to English',
+    })
+    await expect(reset).toBeInViewport({ ratio: 1 })
+    await reset.click()
+
+    await expect(page.getByRole('dialog')).toBeHidden()
+    await expect(page).toHaveURL('/shift')
+    await expect(page.getByText('Settings reset')).toBeVisible()
+    await expect(html).toHaveAttribute('lang', 'en')
+    await expect(html).toHaveAttribute('dir', 'ltr')
+    await expect(html).toHaveClass(/light/)
+    await expect(html).toHaveAttribute('data-accent', 'gray')
+    expect(await page.evaluate(() => localStorage.getItem('draft:test'))).toBe(
+      'My text',
+    )
+
+    await page.getByRole('button', { name: 'Undo' }).click()
+    await expect(html).toHaveAttribute('lang', code)
+    await expect(html).toHaveClass(/dark/)
+    await expect(html).toHaveAttribute('data-accent', 'teal')
+    expect(await page.evaluate(() => localStorage.getItem('role'))).toBe(
+      'staff',
+    )
+  })
+}
+
 test('a wrong address leads back to the start page', async ({ page }) => {
   await page.goto('/no-such-page')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
