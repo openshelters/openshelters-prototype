@@ -6,6 +6,8 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     />
+    <!-- The colour of the status bar or the title bar of the installed app. -->
+    <meta name="theme-color" content="#ffffff" />
     <title>OpenShelters</title>
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" sizes="any" type="image/svg+xml" />
@@ -13,7 +15,7 @@
     <script>
       // Sets the colour mode before the first paint, so that the dark mode
       // does not start with a white flash. After that, next-themes controls it
-      // (src/theme/AppThemeProvider.tsx, the same storage key).
+      // (src/theme/AppThemeProvider.tsx, the same storage key and bar colours).
       let colorMode
       try {
         colorMode = localStorage.getItem('colorMode')
@@ -26,6 +28,9 @@
       }
       document.documentElement.classList.add(colorMode)
       document.documentElement.style.colorScheme = colorMode
+      if (colorMode === 'dark') {
+        document.querySelector('meta[name="theme-color"]').content = '#09090b'
+      }
     </script>
   </head>
   <body>

@@ -1,6 +1,6 @@
-import { useLayoutEffect, useState, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useState, type ReactNode } from 'react'
 import { ChakraProvider } from '@chakra-ui/react'
-import { ThemeProvider } from 'next-themes'
+import { ThemeProvider, useTheme } from 'next-themes'
 import {
   AccentColorContext,
   loadAccentColor,
@@ -42,9 +42,31 @@ export function AppThemeProvider({ children }: { children: ReactNode }) {
         <AccentColorContext
           value={{ accentColor, setAccentColor: changeAccentColor }}
         >
+          <SystemBarColor />
           {children}
         </AccentColorContext>
       </ThemeProvider>
     </ChakraProvider>
   )
+}
+
+/**
+ * Gives the bars of the system (the status bar of a phone, the title bar of a
+ * window) the background colour of the page, also when the mode in the app is
+ * not the mode of the device. index.html sets the first colour.
+ */
+function SystemBarColor() {
+  const { resolvedTheme } = useTheme()
+
+  useEffect(() => {
+    // The values of the "bg" colour role; the browser needs a real colour here.
+    const color = system.token(
+      resolvedTheme === 'dark' ? 'colors.black' : 'colors.white',
+    )
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', color)
+  }, [resolvedTheme])
+
+  return null
 }
