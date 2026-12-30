@@ -6,12 +6,16 @@ import '@fontsource/noto-sans-arabic/arabic-700.css'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { App } from '@/App'
+import '@/i18n'
+import { ComponentLocaleProvider } from '@/i18n/ComponentLocaleProvider'
 import { AppThemeProvider } from '@/theme/AppThemeProvider'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <AppThemeProvider>
-      <App />
+      <ComponentLocaleProvider>
+        <App />
+      </ComponentLocaleProvider>
     </AppThemeProvider>
   </StrictMode>,
 )

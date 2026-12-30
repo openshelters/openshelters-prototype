@@ -16,6 +16,7 @@
     "format": "prettier --write .",
     "test": "vitest run",
     "e2e": "playwright test",
+    "i18n:check": "node scripts/i18n/check.ts",
     "typegen": "chakra typegen src/theme/system.ts",
     "postinstall": "npm run typegen"
   },
@@ -42,6 +43,7 @@
     "@chakra-ui/cli": "^3.38.0",
     "@eslint/css": "^2.0.1",
     "@eslint/js": "^10.0.1",
+    "@formatjs/icu-messageformat-parser": "^3.5.23",
     "@playwright/test": "^1.66.1",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^8.0.0",
@@ -64,6 +66,7 @@
     "vite": "^8.4.6",
     "vite-plugin-pwa": "^2.0.0",
     "vitest": "^5.1.2",
-    "wrangler": "^4.177.0"
+    "wrangler": "^4.177.0",
+    "xliff": "^6.5.3"
   }
 }

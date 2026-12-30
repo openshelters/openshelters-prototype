@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" datatype="plaintext" original="common">
+    <body>
+      <trans-unit id="language.label">
+        <source>Language</source>
+        <note>Label of the field where the user chooses the language of the app.</note>
+      </trans-unit>
+      <trans-unit id="medication.overdueDoses">
+        <source>{count, plural, =0 {No overdue doses} one {# dose is overdue} other {# doses are overdue}}</source>
+        <note>A dose is one planned portion of medicine for an animal. Overdue: the time to give it has passed.</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

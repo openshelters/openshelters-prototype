@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="ar" datatype="plaintext" original="common">
+    <body>
+      <trans-unit id="language.label">
+        <source>Language</source>
+        <target state="needs-review-translation">اللغة</target>
+      </trans-unit>
+      <trans-unit id="medication.overdueDoses">
+        <source>{count, plural, =0 {No overdue doses} one {# dose is overdue} other {# doses are overdue}}</source>
+        <target state="needs-review-translation">{count, plural, zero {لا توجد جرعات متأخرة} one {جرعة واحدة متأخرة} two {جرعتان متأخرتان} few {# جرعات متأخرة} many {# جرعة متأخرة} other {# جرعة متأخرة}}</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>
