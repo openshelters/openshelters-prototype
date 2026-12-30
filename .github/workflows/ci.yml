@@ -31,7 +31,7 @@ jobs:
       - run: npm test
       - run: npm run build
       - name: Install the browser for Playwright
-        run: npx playwright install --with-deps --only-shell chromium
+        run: npx playwright install --with-deps chromium
       - name: Playwright smoke test
         run: npm run e2e
       - name: Upload screenshots and report

@@ -16,6 +16,7 @@ import {
   Sidebar,
 } from '@/shell/Navigation'
 import { useRole, type Role } from '@/shell/role'
+import { useOpenNotification } from '@/shell/useOpenNotification'
 import { getStartPath, navigation } from '@/shell/sections'
 
 /** The parts around every page: the navigation, Menu and the demo panel. */
@@ -24,6 +25,7 @@ export function AppShell() {
   const navigate = useNavigate()
   const { role, setRole } = useRole()
   const { main, other } = navigation[role]
+  useOpenNotification()
   // One sheet for all: a sheet never opens on top of another sheet, so the demo
   // panel replaces the content of Menu, and the question replaces the demo panel.
   const sheet = useSheet('menu', 'demo', 'resetData')
