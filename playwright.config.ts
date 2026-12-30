@@ -1,0 +1,19 @@
+import { defineConfig } from '@playwright/test'
+
+const baseURL = 'http://localhost:4173'
+
+export default defineConfig({
+  testDir: './e2e',
+  forbidOnly: Boolean(process.env.CI),
+  reporter: [['list'], ['html', { open: 'never' }]],
+  use: { baseURL },
+  projects: [
+    { name: 'phone', use: { viewport: { width: 390, height: 844 } } },
+    { name: 'desktop', use: { viewport: { width: 1280, height: 800 } } },
+  ],
+  webServer: {
+    command: 'npm run build && npm run preview -- --port 4173 --strictPort',
+    url: baseURL,
+    reuseExistingServer: false,
+  },
+})

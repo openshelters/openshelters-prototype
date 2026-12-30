@@ -1,0 +1,8 @@
+.claude/
+dist/
+playwright-report/
+screenshots/
+test-results/
+package-lock.json
+skills-lock.json
+*.md
