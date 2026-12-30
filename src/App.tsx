@@ -11,6 +11,7 @@ import { MedicalRecordPage } from '@/pages/MedicalRecordPage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
 import { StartPage } from '@/pages/StartPage'
 import { TasksPage } from '@/pages/TasksPage'
+import { CardGallery } from '@/pages/variants/CardGallery'
 import { TaskVariantPage } from '@/pages/variants/TaskVariantPage'
 import { AppShell } from '@/shell/AppShell'
 import { RoleProvider } from '@/shell/RoleProvider'
@@ -40,6 +41,10 @@ const router = createBrowserRouter([
           // Variants of the desktop layout, until the owner chooses one.
           { path: '/tasks/a1', element: <TaskVariantPage rows="lines" /> },
           { path: '/tasks/a2', element: <TaskVariantPage rows="cards" /> },
+          { path: '/tasks/k1', element: <TaskVariantPage rows="k1" /> },
+          { path: '/tasks/k2', element: <TaskVariantPage rows="k2" /> },
+          { path: '/tasks/k3', element: <TaskVariantPage rows="k3" /> },
+          { path: '/tasks/cards', Component: CardGallery },
           {
             path: sections.animals.path,
             Component: AnimalsPage,

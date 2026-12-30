@@ -38,6 +38,7 @@ import {
   taskGroups,
   type TaskGroup,
 } from '@/pages/variants/groupTasks'
+import { TaskCardK, type CardKind } from '@/pages/variants/TaskCardK'
 import { TaskPanel } from '@/pages/variants/TaskPanel'
 import { TaskRow } from '@/pages/variants/TaskRow'
 import { useRole } from '@/shell/role'
@@ -47,7 +48,11 @@ import { useRole } from '@/shell/role'
  * different: lines of one table, or higher separate cards. A tablet and a phone
  * show the cards of the real page in groups.
  */
-export function TaskVariantPage({ rows }: { rows: 'lines' | 'cards' }) {
+export function TaskVariantPage({
+  rows,
+}: {
+  rows: 'lines' | 'cards' | CardKind
+}) {
   const { t } = useTranslation()
   const { formatDate, formatList } = useFormat()
   const { role } = useRole()
@@ -192,6 +197,43 @@ export function TaskVariantPage({ rows }: { rows: 'lines' | 'cards' }) {
       {urgentAlert}
     </Grid>
   )
+  const renderCards = (
+    kind: CardKind,
+    cards: Task[],
+    { withPanel }: { withPanel: boolean },
+  ) => (
+    <Box containerType="inline-size">
+      <Grid
+        as="ul"
+        gap={{ base: '3', md: '4' }}
+        listStyleType="none"
+        css={{
+          '@container (min-width: 45rem)': {
+            gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+            // Without a hole next to the last card of an odd number.
+            '& > li:last-of-type:nth-of-type(odd)': { gridColumn: '1 / -1' },
+          },
+        }}
+      >
+        {cards.map((task) => {
+          const isSelected = withPanel && task.id === selected?.id
+          return (
+            <TaskCardK
+              key={task.id}
+              kind={kind}
+              task={task}
+              user={user}
+              alert={getAlert(task, now)}
+              isSelected={isSelected}
+              onSelect={withPanel ? () => setSelectedId(task.id) : undefined}
+              // The panel has the sheets of its task.
+              hasSheets={!isSelected}
+            />
+          )
+        })}
+      </Grid>
+    </Box>
+  )
   const renderGroups = (renderTasks: (tasks: Task[]) => ReactNode) =>
     taskGroups
       .filter((group) => groups[group].length > 0)
@@ -227,33 +269,37 @@ export function TaskVariantPage({ rows }: { rows: 'lines' | 'cards' }) {
               {blocks}
               {summary}
               {nothingFound}
-              {renderGroups((groupTasks) => (
-                <Stack
-                  as="ul"
-                  listStyleType="none"
-                  {...(rows === 'lines'
-                    ? {
-                        gap: '0',
-                        borderWidth: '1px',
-                        rounded: 'l3',
-                        overflow: 'hidden',
-                        divideY: '1px',
-                      }
-                    : { gap: '3' })}
-                >
-                  {groupTasks.map((task) => (
-                    <TaskRow
-                      key={task.id}
-                      isCard={rows === 'cards'}
-                      task={task}
-                      user={user}
-                      alert={getAlert(task, now)}
-                      isSelected={task.id === selected?.id}
-                      onSelect={() => setSelectedId(task.id)}
-                    />
-                  ))}
-                </Stack>
-              ))}
+              {renderGroups((groupTasks) =>
+                rows !== 'lines' && rows !== 'cards' ? (
+                  renderCards(rows, groupTasks, { withPanel: true })
+                ) : (
+                  <Stack
+                    as="ul"
+                    listStyleType="none"
+                    {...(rows === 'lines'
+                      ? {
+                          gap: '0',
+                          borderWidth: '1px',
+                          rounded: 'l3',
+                          overflow: 'hidden',
+                          divideY: '1px',
+                        }
+                      : { gap: '3' })}
+                  >
+                    {groupTasks.map((task) => (
+                      <TaskRow
+                        key={task.id}
+                        isCard={rows === 'cards'}
+                        task={task}
+                        user={user}
+                        alert={getAlert(task, now)}
+                        isSelected={task.id === selected?.id}
+                        onSelect={() => setSelectedId(task.id)}
+                      />
+                    ))}
+                  </Stack>
+                ),
+              )}
             </Stack>
           </Flex>
           <Flex
@@ -307,24 +353,28 @@ export function TaskVariantPage({ rows }: { rows: 'lines' | 'cards' }) {
             )}
             {summary}
             {nothingFound}
-            {renderGroups((groupTasks) => (
-              <SimpleGrid
-                as="ul"
-                columns={{ base: 1, lg: 2 }}
-                gap={{ base: '3', md: '4' }}
-                listStyleType="none"
-              >
-                {groupTasks.map((task) => (
-                  <TaskCard
-                    key={task.id}
-                    task={task}
-                    user={user}
-                    alert={getAlert(task, now)}
-                    isLinked={false}
-                  />
-                ))}
-              </SimpleGrid>
-            ))}
+            {renderGroups((groupTasks) =>
+              rows !== 'lines' && rows !== 'cards' ? (
+                renderCards(rows, groupTasks, { withPanel: false })
+              ) : (
+                <SimpleGrid
+                  as="ul"
+                  columns={{ base: 1, lg: 2 }}
+                  gap={{ base: '3', md: '4' }}
+                  listStyleType="none"
+                >
+                  {groupTasks.map((task) => (
+                    <TaskCard
+                      key={task.id}
+                      task={task}
+                      user={user}
+                      alert={getAlert(task, now)}
+                      isLinked={false}
+                    />
+                  ))}
+                </SimpleGrid>
+              ),
+            )}
           </Stack>
         </Flex>
       )}
