@@ -8,6 +8,12 @@ const day = new Date(2026, 11, 30, 14, 30)
 const leftToRight = (value: string) => `\u2066${value}\u2069`
 const isolated = (value: string) => `\u2068${value}\u2069`
 
+// Texts only for these tests, with the marks that the build puts around values.
+i18n.addResources('ar', 'common', {
+  greeting: `مرحبًا، ${isolated('{name}')}!`,
+  vaccination: `التطعيم التالي لـ ${isolated('{name}')} في ${isolated('{day, date, ::yMd}')}.`,
+})
+
 beforeEach(async () => {
   await i18n.changeLanguage('en')
 })
@@ -50,14 +56,14 @@ test.each(['Max', 'A-12', '30 ديسمبر 2026', '2:30 م', '—', ''])(
 
 test('isolates a numeric date and a name in an Arabic sentence', async () => {
   await i18n.changeLanguage('ar')
-  const text = i18n.t('example.vaccination', { name: 'Max', day })
+  const text = i18n.t('vaccination', { name: 'Max', day })
   expect(text).toContain(isolated('Max'))
   expect(text).toContain(leftToRight('30/12/2026'))
 })
 
 test('isolates a numeric text that is a value of a string', async () => {
   await i18n.changeLanguage('ar')
-  const text = i18n.t('example.greeting', { name: '6 / 9' })
+  const text = i18n.t('greeting', { name: '6 / 9' })
   expect(text).toContain(leftToRight('6 / 9'))
 })
 

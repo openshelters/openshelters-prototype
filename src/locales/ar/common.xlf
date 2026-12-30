@@ -34,10 +34,6 @@
         <source>Cancel</source>
         <target state="needs-review-translation">إلغاء</target>
       </trans-unit>
-      <trans-unit id="action.delete">
-        <source>Delete</source>
-        <target state="needs-review-translation">حذف</target>
-      </trans-unit>
       <trans-unit id="action.more">
         <source>More</source>
         <target state="needs-review-translation">المزيد</target>
@@ -238,130 +234,6 @@
         <source>Reload</source>
         <target state="needs-review-translation">إعادة التحميل</target>
       </trans-unit>
-      <trans-unit id="example.greeting">
-        <source>Hello, {name}!</source>
-        <target state="needs-review-translation">مرحبًا، {name}!</target>
-      </trans-unit>
-      <trans-unit id="example.number">
-        <source>Number</source>
-        <target state="needs-review-translation">الرقم</target>
-      </trans-unit>
-      <trans-unit id="example.date">
-        <source>Date</source>
-        <target state="needs-review-translation">التاريخ</target>
-      </trans-unit>
-      <trans-unit id="example.time">
-        <source>Time</source>
-        <target state="needs-review-translation">الوقت</target>
-      </trans-unit>
-      <trans-unit id="example.vaccination">
-        <source>The next vaccination of {name} is on {day, date, ::yMd}.</source>
-        <target state="needs-review-translation">موعد التطعيم التالي للحيوان {name} هو {day, date, ::yMd}.</target>
-      </trans-unit>
-      <trans-unit id="example.button">
-        <source>Example button</source>
-        <target state="needs-review-translation">زر تجريبي</target>
-      </trans-unit>
-      <trans-unit id="example.cannotBeDone">
-        <source>This task cannot be done.</source>
-        <target state="needs-review-translation">لا يمكن تنفيذ هذه المهمة.</target>
-      </trans-unit>
-      <trans-unit id="example.lowStock">
-        <source>There is not much dry food left.</source>
-        <target state="needs-review-translation">الكمية المتبقية من الطعام الجاف قليلة.</target>
-      </trans-unit>
-      <trans-unit id="example.done">
-        <source>The task is done.</source>
-        <target state="needs-review-translation">تم إنجاز المهمة.</target>
-      </trans-unit>
-      <trans-unit id="example.information">
-        <source>The shelter opens later tomorrow.</source>
-        <target state="needs-review-translation">سيفتح الملجأ غدًا في وقت متأخر عن المعتاد.</target>
-      </trans-unit>
-      <trans-unit id="example.title">
-        <source>Examples</source>
-        <target state="needs-review-translation">أمثلة</target>
-      </trans-unit>
-      <trans-unit id="example.description">
-        <source>This page shows parts of the app before the real screens are ready.</source>
-        <target state="needs-review-translation">تعرض هذه الصفحة أجزاء من التطبيق قبل أن تصبح الشاشات الحقيقية جاهزة.</target>
-      </trans-unit>
-      <trans-unit id="example.openNested">
-        <source>Screen of one animal</source>
-        <target state="needs-review-translation">شاشة حيوان واحد</target>
-      </trans-unit>
-      <trans-unit id="example.openFull">
-        <source>Panel with full height</source>
-        <target state="needs-review-translation">لوحة بالارتفاع الكامل</target>
-      </trans-unit>
-      <trans-unit id="example.addOne">
-        <source>Add one. Now: {count, number}</source>
-        <target state="needs-review-translation">إضافة واحد. الآن: {count, number}</target>
-      </trans-unit>
-      <trans-unit id="example.added">
-        <source>One added</source>
-        <target state="needs-review-translation">تمت إضافة واحد</target>
-      </trans-unit>
-      <trans-unit id="example.causeError">
-        <source>Cause an error</source>
-        <target state="needs-review-translation">إحداث خطأ</target>
-      </trans-unit>
-      <trans-unit id="example.text">
-        <source>This text is only an example. It makes the page long, so that you can scroll it.</source>
-        <target state="needs-review-translation">هذا النص مجرد مثال. وهو يجعل الصفحة طويلة حتى تتمكن من تمريرها.</target>
-      </trans-unit>
-      <trans-unit id="example.allergy">
-        <source>Allergy: chicken</source>
-        <target state="needs-review-translation">حساسية: الدجاج</target>
-      </trans-unit>
-      <trans-unit id="example.bites">
-        <source>Bites</source>
-        <target state="needs-review-translation">يعض</target>
-      </trans-unit>
-      <trans-unit id="example.status.available">
-        <source>Ready for adoption</source>
-        <target state="needs-review-translation">جاهز للتبني</target>
-      </trans-unit>
-      <trans-unit id="example.status.quarantine">
-        <source>In quarantine</source>
-        <target state="needs-review-translation">في الحجر الصحي</target>
-      </trans-unit>
-      <trans-unit id="example.status.adopted">
-        <source>Adopted</source>
-        <target state="needs-review-translation">تم تبنيه</target>
-      </trans-unit>
-      <trans-unit id="example.changeStatus">
-        <source>Change status</source>
-        <target state="needs-review-translation">تغيير الحالة</target>
-      </trans-unit>
-      <trans-unit id="example.statusChanged">
-        <source>Status changed</source>
-        <target state="needs-review-translation">تم تغيير الحالة</target>
-      </trans-unit>
-      <trans-unit id="example.addNote">
-        <source>Add note</source>
-        <target state="needs-review-translation">إضافة ملاحظة</target>
-      </trans-unit>
-      <trans-unit id="example.note">
-        <source>Note</source>
-        <target state="needs-review-translation">ملاحظة</target>
-      </trans-unit>
-      <trans-unit id="example.noteSaved">
-        <source>Note saved</source>
-        <target state="needs-review-translation">تم حفظ الملاحظة</target>
-      </trans-unit>
-      <trans-unit id="example.deleteNotes">
-        <source>Delete all notes</source>
-        <target state="needs-review-translation">حذف كل الملاحظات</target>
-      </trans-unit>
-      <trans-unit id="example.deleteWarning">
-        <source>All notes on this page will be deleted. You cannot undo this.</source>
-        <target state="needs-review-translation">سيتم حذف كل الملاحظات في هذه الصفحة. لا يمكن التراجع عن هذا الإجراء.</target>
-      </trans-unit>
-      <trans-unit id="example.notesDeleted">
-        <source>Notes deleted</source>
-        <target state="needs-review-translation">تم حذف الملاحظات</target>
-      </trans-unit>
       <trans-unit id="filter.active">
         <source>Filter · {count, number}</source>
         <target state="needs-review-translation">تصفية · {count, number}</target>
@@ -425,10 +297,6 @@
       <trans-unit id="medicalRecord.title">
         <source>Medical record</source>
         <target state="needs-review-translation">السجل الطبي</target>
-      </trans-unit>
-      <trans-unit id="medication.overdueDoses">
-        <source>{count, plural, =0 {No overdue doses} one {# dose is overdue} other {# doses are overdue}}</source>
-        <target state="needs-review-translation">{count, plural, zero {لا توجد جرعات متأخرة} one {جرعة واحدة متأخرة} two {جرعتان متأخرتان} few {# جرعات متأخرة} many {# جرعة متأخرة} other {# جرعة متأخرة}}</target>
       </trans-unit>
       <trans-unit id="menu.title">
         <source>Menu</source>
@@ -538,6 +406,26 @@
         <source>Tasks</source>
         <target state="needs-review-translation">المهام</target>
       </trans-unit>
+      <trans-unit id="shift.allFinished">
+        <source>All tasks are finished. Thank you!</source>
+        <target state="needs-review-translation">اكتملت جميع المهام. شكرًا لك!</target>
+      </trans-unit>
+      <trans-unit id="shift.cannotBeDone">
+        <source>Cannot be done: {count, number}</source>
+        <target state="needs-review-translation">تعذّر تنفيذها: {count, number}</target>
+      </trans-unit>
+      <trans-unit id="shift.notNeeded">
+        <source>Not needed: {count, number}</source>
+        <target state="needs-review-translation">غير مطلوبة: {count, number}</target>
+      </trans-unit>
+      <trans-unit id="shift.overdue">
+        <source>{count, plural, one {# task is overdue} other {# tasks are overdue}}</source>
+        <target state="needs-review-translation">{count, plural, zero {لا توجد مهام متأخرة} one {مهمة واحدة متأخرة} two {مهمتان متأخرتان} few {# مهام متأخرة} many {# مهمة متأخرة} other {# مهمة متأخرة}}</target>
+      </trans-unit>
+      <trans-unit id="shift.progress">
+        <source>{finished, number} of {total, number} tasks finished</source>
+        <target state="needs-review-translation">اكتملت {finished, number} من {total, number} من المهام</target>
+      </trans-unit>
       <trans-unit id="species.cat">
         <source>Cat</source>
         <target state="needs-review-translation">قطة</target>
@@ -549,6 +437,110 @@
       <trans-unit id="species.rabbit">
         <source>Rabbit</source>
         <target state="needs-review-translation">أرنب</target>
+      </trans-unit>
+      <trans-unit id="task.about">
+        <source>{task} · {name}</source>
+        <target state="needs-review-translation">{task} · {name}</target>
+      </trans-unit>
+      <trans-unit id="task.change">
+        <source>Change result</source>
+        <target state="needs-review-translation">تغيير النتيجة</target>
+      </trans-unit>
+      <trans-unit id="task.comment.cannotBeDone">
+        <source>Why can it not be done?</source>
+        <target state="needs-review-translation">لماذا تعذّر تنفيذها؟</target>
+      </trans-unit>
+      <trans-unit id="task.comment.notNeeded">
+        <source>Comment (optional)</source>
+        <target state="needs-review-translation">تعليق (اختياري)</target>
+      </trans-unit>
+      <trans-unit id="task.notDone">
+        <source>Not done</source>
+        <target state="needs-review-translation">لم تُنجز</target>
+      </trans-unit>
+      <trans-unit id="task.notSaved">
+        <source>The result was not saved. Check the internet connection.</source>
+        <target state="needs-review-translation">لم يتم حفظ النتيجة. تحقق من الاتصال بالإنترنت.</target>
+      </trans-unit>
+      <trans-unit id="task.notSent">
+        <source>The result was not sent. Your text is saved on this device. Check the internet connection and try again.</source>
+        <target state="needs-review-translation">لم يتم إرسال النتيجة. تم حفظ النص على هذا الجهاز. تحقق من الاتصال بالإنترنت وحاول مرة أخرى.</target>
+      </trans-unit>
+      <trans-unit id="task.overdue">
+        <source>Overdue</source>
+        <target state="needs-review-translation">متأخرة</target>
+      </trans-unit>
+      <trans-unit id="task.removeResult">
+        <source>Remove the result</source>
+        <target state="needs-review-translation">إزالة النتيجة</target>
+      </trans-unit>
+      <trans-unit id="task.removeResultDescription">
+        <source>The task is not finished yet.</source>
+        <target state="needs-review-translation">المهمة لم تكتمل بعد.</target>
+      </trans-unit>
+      <trans-unit id="task.result.cannotBeDone">
+        <source>Cannot be done</source>
+        <target state="needs-review-translation">تعذّر تنفيذها</target>
+      </trans-unit>
+      <trans-unit id="task.result.done">
+        <source>Done</source>
+        <target state="needs-review-translation">تم الإنجاز</target>
+      </trans-unit>
+      <trans-unit id="task.result.notNeeded">
+        <source>Not needed</source>
+        <target state="needs-review-translation">غير مطلوبة</target>
+      </trans-unit>
+      <trans-unit id="task.resultDescription.cannotBeDone">
+        <source>For example, something is missing or it is not safe.</source>
+        <target state="needs-review-translation">مثلًا، هناك شيء ناقص أو الأمر غير آمن.</target>
+      </trans-unit>
+      <trans-unit id="task.resultDescription.done">
+        <source>You or another person did the task.</source>
+        <target state="needs-review-translation">أنجزت المهمة أنت أو شخص آخر.</target>
+      </trans-unit>
+      <trans-unit id="task.resultDescription.notNeeded">
+        <source>The situation has changed, so it no longer needs to be done.</source>
+        <target state="needs-review-translation">تغيّر الوضع، ولم تعد هناك حاجة إلى تنفيذها.</target>
+      </trans-unit>
+      <trans-unit id="task.saved.cannotBeDone">
+        <source>Saved: cannot be done</source>
+        <target state="needs-review-translation">تم الحفظ: تعذّر تنفيذها</target>
+      </trans-unit>
+      <trans-unit id="task.saved.done">
+        <source>Saved: done</source>
+        <target state="needs-review-translation">تم الحفظ: تم الإنجاز</target>
+      </trans-unit>
+      <trans-unit id="task.saved.notNeeded">
+        <source>Saved: not needed</source>
+        <target state="needs-review-translation">تم الحفظ: غير مطلوبة</target>
+      </trans-unit>
+      <trans-unit id="task.saved.removed">
+        <source>Result removed</source>
+        <target state="needs-review-translation">تمت إزالة النتيجة</target>
+      </trans-unit>
+      <trans-unit id="task.type.cleaning">
+        <source>Clean</source>
+        <target state="needs-review-translation">التنظيف</target>
+      </trans-unit>
+      <trans-unit id="task.type.dishes">
+        <source>Wash the bowls</source>
+        <target state="needs-review-translation">غسل الأوعية</target>
+      </trans-unit>
+      <trans-unit id="task.type.feeding">
+        <source>Give food</source>
+        <target state="needs-review-translation">تقديم الطعام</target>
+      </trans-unit>
+      <trans-unit id="task.type.laundry">
+        <source>Do the laundry</source>
+        <target state="needs-review-translation">غسل الأغطية والمناشف</target>
+      </trans-unit>
+      <trans-unit id="task.type.play">
+        <source>Play</source>
+        <target state="needs-review-translation">اللعب</target>
+      </trans-unit>
+      <trans-unit id="task.type.walk">
+        <source>Walk</source>
+        <target state="needs-review-translation">المشي</target>
       </trans-unit>
     </body>
   </file>

@@ -5,9 +5,11 @@ import {
   getAnimals,
   getBranches,
   getHistory,
+  getMyTasks,
   restoreFixtures,
+  setTaskResult,
 } from '@/api/fakeApi'
-import type { HistoryEvent } from '@/api/types'
+import type { HistoryEvent, Task, TaskResult } from '@/api/types'
 
 // The only way for a screen to get and change data.
 
@@ -58,6 +60,34 @@ export const useDeleteNote = (animalId: string) =>
         events?.filter(({ id }) => id !== noteId),
       ),
   })
+
+const myTasksKey = ['tasks', 'mine']
+
+export const useMyTasks = () =>
+  useQuery({ queryKey: myTasksKey, queryFn: getMyTasks })
+
+/** Shows the new result at once. If the request fails, the old result returns. */
+export const useSetTaskResult = (taskId: string) => {
+  const showResult = (result: TaskResult | null) =>
+    queryClient.setQueryData<Task[]>(myTasksKey, (tasks) =>
+      tasks?.map((task) => (task.id === taskId ? { ...task, result } : task)),
+    )
+  return useMutation({
+    mutationFn: (result: TaskResult | null) => setTaskResult(taskId, result),
+    onMutate: async (result) => {
+      // An answer that is on its way still has the old result.
+      await queryClient.cancelQueries({ queryKey: myTasksKey })
+      const previous = queryClient
+        .getQueryData<Task[]>(myTasksKey)
+        ?.find(({ id }) => id === taskId)?.result
+      showResult(result)
+      return { previous: previous ?? null }
+    },
+    onError: (_error, _result, context) => {
+      if (context) showResult(context.previous)
+    },
+  })
+}
 
 /** Demo: every screen loads the fixtures again. */
 export function resetData() {

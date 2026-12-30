@@ -2,7 +2,14 @@ import { animals } from '@/api/fixtures/animals'
 import { branches } from '@/api/fixtures/branches'
 import { history } from '@/api/fixtures/history'
 import { currentUser } from '@/api/fixtures/people'
-import type { Animal, Branch, HistoryEvent } from '@/api/types'
+import { createTasks } from '@/api/fixtures/tasks'
+import type {
+  Animal,
+  Branch,
+  HistoryEvent,
+  Task,
+  TaskResult,
+} from '@/api/types'
 
 // Imitates the future Symfony API: every function is one request. At the freeze,
 // real requests replace this file and the fixtures; the queries stay.
@@ -11,7 +18,12 @@ import type { Animal, Branch, HistoryEvent } from '@/api/types'
 let data = createData()
 
 function createData() {
-  return structuredClone({ animals, branches, history })
+  return structuredClone({
+    animals,
+    branches,
+    history,
+    tasks: createTasks(),
+  })
 }
 
 /** The time of a request on a normal connection: the loading state is visible. */
@@ -64,6 +76,20 @@ export const deleteNote = (animalId: string, noteId: string): Promise<void> =>
   send(() => {
     data.history[animalId] = data.history[animalId].filter(
       ({ id }) => id !== noteId,
+    )
+  })
+
+/** GET /tasks?assignee=me&date=today */
+export const getMyTasks = (): Promise<Task[]> => respond(() => data.tasks)
+
+/** PUT /tasks/{taskId}/result, or DELETE when `result` is null */
+export const setTaskResult = (
+  taskId: string,
+  result: TaskResult | null,
+): Promise<void> =>
+  send(() => {
+    data.tasks = data.tasks.map((task) =>
+      task.id === taskId ? { ...task, result } : task,
     )
   })
 

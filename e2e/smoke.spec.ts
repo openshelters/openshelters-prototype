@@ -13,8 +13,6 @@ const routes = [
   { name: 'intake', path: '/intake' },
   { name: 'board', path: '/board' },
   { name: 'help', path: '/help' },
-  { name: 'examples', path: '/examples' },
-  { name: 'examples-nested', path: '/examples/nested' },
   { name: 'not-found', path: '/no-such-page' },
 ]
 

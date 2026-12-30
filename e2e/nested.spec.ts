@@ -1,7 +1,7 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
 
-// Nested screens, sheets and toasts: docs/milestone-1.md → tasks 5–7. They are
-// tested on the examples page, until the real screens use them.
+// Nested screens, sheets and toasts: docs/milestone-1.md → tasks 4–7. They are
+// tested on the real screens that use them.
 
 const panel = (page: Page) => page.getByRole('dialog')
 const button = (page: Page | Locator, name: string) =>
@@ -20,34 +20,40 @@ const bottom = async (locator: Locator) => {
 }
 
 test('Back opens the previous screen', async ({ page }) => {
-  await page.goto('/examples')
-  await page.getByRole('link', { name: 'Screen of one animal' }).click()
-  await expect(page).toHaveURL('/examples/nested')
+  await page.goto('/shift')
+  await page.getByRole('link', { name: 'Max' }).first().click()
+  await expect(page).toHaveURL('/animals/max')
   // A closed sheet must not change where Back leads.
-  await button(page, 'More').click()
-  await button(panel(page), 'Close').click()
+  await button(page, 'Add note').click()
+  await button(panel(page), 'Cancel').click()
   await expect(panel(page)).toBeHidden()
 
   await button(page, 'Back').click()
-  await expect(page).toHaveURL('/examples')
+  await expect(page).toHaveURL('/shift')
   await page.goForward()
-  await expect(page).toHaveURL('/examples/nested')
+  await expect(page).toHaveURL('/animals/max')
 })
 
 test('Back opens the parent section after a direct link', async ({ page }) => {
-  await page.goto('/examples/nested')
+  await page.goto('/animals/max')
   await button(page, 'Back').click()
-  await expect(page).toHaveURL('/examples')
+  await expect(page).toHaveURL('/animals')
 })
 
 test('the title stays visible in one line after a scroll', async ({ page }) => {
-  await page.goto('/examples/nested')
-  const title = page.getByText('Max', { exact: true })
-  await expect(title).toHaveCount(1)
-  await page.getByText('This text is only an example').last().hover()
+  // A low window, so that every screen size has a scroll.
+  await page.setViewportSize({ width: page.viewportSize()!.width, height: 500 })
+  await page.goto('/animals/max')
+  // The first is the title; the list of a desktop also has this name.
+  const title = page.getByRole('heading', { level: 1, name: 'Max' })
+  const line = page.locator('[aria-hidden]').getByText('Max', { exact: true })
+  await expect(title).toBeInViewport()
+  await expect(line).toHaveCount(0)
+  await page.getByText('Arrived at the shelter').scrollIntoViewIfNeeded()
+  await page.getByText('Arrived at the shelter').hover()
   await page.mouse.wheel(0, 400)
-  await expect(title).toHaveCount(2)
-  await expect(title.first()).toBeInViewport()
+  await expect(title).not.toBeInViewport()
+  await expect(line).toBeInViewport()
 })
 
 test('the Back button of the device closes a panel and not the page', async ({
@@ -55,7 +61,7 @@ test('the Back button of the device closes a panel and not the page', async ({
 }, testInfo) => {
   const isDesktop = testInfo.project.name === 'desktop'
   await page.goto('/board')
-  await page.goto('/examples/nested')
+  await page.goto('/animals/max')
 
   // Menu, and on a desktop the demo panel.
   if (isDesktop || testInfo.project.name === 'tablet') {
@@ -63,14 +69,14 @@ test('the Back button of the device closes a panel and not the page', async ({
     await expect(panel(page)).toBeVisible()
     await page.goBack()
     await expect(panel(page)).toBeHidden()
-    await expect(page).toHaveURL('/examples/nested')
+    await expect(page).toHaveURL('/animals/max')
   }
 
   await button(page, 'Add note').click()
   await expect(panel(page)).toBeVisible()
   await page.goBack()
   await expect(panel(page)).toBeHidden()
-  await expect(page).toHaveURL('/examples/nested')
+  await expect(page).toHaveURL('/animals/max')
 })
 
 test('the Back button of the device closes Menu', async ({
@@ -101,19 +107,23 @@ test('after a section is opened from Menu, Back returns to the page before', asy
 
 test('a light sheet closes with a tap outside, also on its second level', async ({
   page,
-}) => {
-  await page.goto('/examples/nested')
-  for (const isSecondLevel of [false, true]) {
-    await button(page, 'More').click()
-    await waitForAnimation(panel(page))
-    if (isSecondLevel) {
-      await button(panel(page), 'Change status').click()
-      await expect(button(panel(page), 'Adopted')).toBeVisible()
-    }
-    await expect(panel(page)).toHaveCount(1)
-    await page.mouse.click(10, 10)
-    await expect(panel(page)).toBeHidden()
-  }
+}, testInfo) => {
+  await page.goto('/shift')
+  await button(page, 'Not done').first().click()
+  await waitForAnimation(panel(page))
+  await page.mouse.click(10, 10)
+  await expect(panel(page)).toBeHidden()
+
+  // A desktop has no Menu, and no light sheet with a second level.
+  if (testInfo.project.name === 'desktop') return
+  await button(page, 'Menu').click()
+  await waitForAnimation(panel(page))
+  await button(panel(page), 'Demo').click()
+  await expect(panel(page).getByLabel('Role')).toBeVisible()
+  await expect(panel(page)).toHaveCount(1)
+  // The panel is at the bottom of a phone and at the start of a tablet.
+  await page.mouse.click(page.viewportSize()!.width - 10, 10)
+  await expect(panel(page)).toBeHidden()
 })
 
 /** A finger moves down from the title of the sheet, and in it the page. */
@@ -143,20 +153,20 @@ test.describe('a swipe down', () => {
   test('closes a light sheet on a phone', async ({ page }, testInfo) => {
     const isPhone = testInfo.project.name === 'phone'
     const handle = page.locator('[data-swipe-handle]')
-    await page.goto('/examples/nested')
-    await button(page, 'More').click()
+    await page.goto('/shift')
+    await button(page, 'Not done').first().click()
     await waitForAnimation(panel(page))
     await expect(handle).toHaveCount(isPhone ? 1 : 0)
     await swipeDown(page, 40)
     await expect(panel(page)).toBeVisible()
     await swipeDown(page, 400)
     await expect(panel(page)).toBeVisible({ visible: !isPhone })
-    await expect(page).toHaveURL('/examples/nested')
+    await expect(page).toHaveURL('/shift')
   })
 
   test('does not close a form or a sheet with a scroll', async ({ page }) => {
     const handle = page.locator('[data-swipe-handle]')
-    await page.goto('/examples/nested')
+    await page.goto('/animals/max')
     await button(page, 'Add note').click()
     await waitForAnimation(panel(page))
     await expect(handle).toHaveCount(0)
@@ -164,8 +174,9 @@ test.describe('a swipe down', () => {
     await expect(panel(page)).toBeVisible()
 
     await page.setViewportSize({ width: 390, height: 500 })
-    await page.goto('/examples')
-    await page.getByRole('button', { name: 'Panel with full height' }).click()
+    await page.goto('/board')
+    await button(page, 'Menu').click()
+    await button(panel(page), 'Demo').click()
     await waitForAnimation(panel(page))
     await expect(handle).toHaveCount(0)
     await swipeDown(page, 400)
@@ -176,7 +187,7 @@ test.describe('a swipe down', () => {
 test('a form closes only with its buttons and keeps its text', async ({
   page,
 }) => {
-  await page.goto('/examples/nested')
+  await page.goto('/animals/max')
   await button(page, 'Add note').click()
   const field = panel(page).getByLabel('Note')
   await waitForAnimation(panel(page))
@@ -204,7 +215,7 @@ test('a form closes only with its buttons and keeps its text', async ({
 })
 
 test('Reset empties a form and Undo brings the text back', async ({ page }) => {
-  await page.goto('/examples/nested')
+  await page.goto('/animals/max')
   await button(page, 'Add note').click()
   const field = panel(page).getByLabel('Note')
   await field.fill('Ate well')
@@ -234,16 +245,16 @@ test('Reset empties a form and Undo brings the text back', async ({ page }) => {
 test('an early tap on Undo does nothing, a later tap reverts the action', async ({
   page,
 }) => {
-  await page.goto('/examples')
-  const counter = page.getByRole('button', { name: 'Add one' })
-  await counter.click()
+  await page.goto('/shift')
+  const walk = page.getByRole('listitem', { name: 'Walk' })
+  await button(walk, 'Done').click()
   const undo = button(page, 'Undo')
   await expect(undo).toBeDisabled()
   await undo.click({ force: true })
-  await expect(counter).toContainText('1')
+  await expect(button(walk, 'Change result')).toBeVisible()
 
   await undo.click()
-  await expect(counter).toContainText('0')
+  await expect(button(walk, 'Done')).toBeVisible()
   await expect(undo).toBeHidden()
 })
 
@@ -252,22 +263,19 @@ test('a toast is above the bar at the bottom of a phone', async ({
 }, testInfo) => {
   test.skip(testInfo.project.name !== 'phone', 'Only a phone has this bar')
   const toast = page.getByRole('status')
+  const bar = page.getByRole('navigation', { name: 'Main navigation' })
 
-  await page.goto('/examples')
-  await page.getByRole('button', { name: 'Add one' }).click()
+  await page.goto('/shift')
+  await button(page, 'Done').first().click()
   await expect(button(page, 'Undo')).toBeEnabled()
   await waitForAnimation(toast)
-  expect(await bottom(toast)).toBeLessThanOrEqual(
-    await top(page.getByRole('navigation', { name: 'Main navigation' })),
-  )
+  expect(await bottom(toast)).toBeLessThanOrEqual(await top(bar))
 
-  await page.goto('/examples/nested')
-  await expect(
-    page.getByRole('navigation', { name: 'Main navigation' }),
-  ).toBeHidden()
-  await button(page, 'More').click()
-  await button(panel(page), 'Change status').click()
-  await button(panel(page), 'Adopted').click()
+  await page.goto('/animals/max')
+  await expect(bar).toBeHidden()
+  await button(page, 'Add note').click()
+  await panel(page).getByLabel('Note').fill('Ate well')
+  await button(panel(page), 'Save').click()
   await expect(panel(page)).toBeHidden()
   await waitForAnimation(toast)
   expect(await bottom(toast)).toBeLessThanOrEqual(
@@ -276,7 +284,7 @@ test('a toast is above the bar at the bottom of a phone', async ({
 })
 
 test('the buttons of a form stay above the keyboard', async ({ page }) => {
-  await page.goto('/examples/nested')
+  await page.goto('/animals/max')
   await button(page, 'Add note').click()
   await waitForAnimation(panel(page))
   // Playwright has no keyboard on the screen, so this imitates one: it makes
@@ -297,11 +305,22 @@ test('the buttons of a form stay above the keyboard', async ({ page }) => {
 test('the error page replaces a page with an error, and Reload repairs it', async ({
   page,
 }) => {
-  await page.goto('/examples')
-  await page.getByRole('button', { name: 'Cause an error' }).click()
+  await page.goto('/board')
+  // The fake API copies its data with this function: every request fails.
+  await page.evaluate(() => {
+    window.structuredClone = () => {
+      throw new Error('The error of this test')
+    }
+  })
+  await page
+    .getByRole('navigation', { name: 'Main navigation' })
+    .getByRole('link', { name: 'Animals' })
+    .click()
+  // The app tries the request several times before it shows the error.
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
     'Something went wrong',
+    { timeout: 20_000 },
   )
   await page.getByRole('button', { name: 'Reload' }).click()
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Examples')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Animals')
 })

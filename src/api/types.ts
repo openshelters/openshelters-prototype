@@ -57,6 +57,34 @@ export type Animal = {
   responsible: Person
 }
 
+/** The kinds of tasks with a name in every language: the text `task.type.<name>`. */
+export type TaskType =
+  'cleaning' | 'dishes' | 'feeding' | 'laundry' | 'play' | 'walk'
+
+export const taskResultTypes = ['done', 'notNeeded', 'cannotBeDone'] as const
+export type TaskResultType = (typeof taskResultTypes)[number]
+
+export type TaskResult = {
+  type: TaskResultType
+  /** The text that a person typed. It can be empty, but not for `cannotBeDone`. */
+  comment: string
+}
+
+/** A task of the shift. It is about one animal or about no animal. */
+export type Task = {
+  id: string
+  type: TaskType
+  /** The date and time when it must be done, in the ISO format. */
+  dueAt: string
+  /** A place in the shelter, as the staff typed it. */
+  place: string
+  /** What is important to know, as the staff typed it. It can be empty. */
+  instructions: string
+  animal: Animal | null
+  /** null: nobody has recorded a result yet. */
+  result: TaskResult | null
+}
+
 /** What happened to an animal. A note is the only event with a typed text. */
 export type HistoryEvent = {
   id: string
