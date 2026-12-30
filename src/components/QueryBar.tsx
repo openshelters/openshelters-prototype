@@ -81,7 +81,11 @@ export function QueryBar({
             aria-label={label}
             placeholder={label}
             value={search}
-            onChange={(event) => onSearch(event.target.value)}
+            onChange={(event) => {
+              onSearch(event.target.value)
+              // The new results are visible from the first one.
+              window.scrollTo({ top: 0 })
+            }}
             onKeyDown={(event) => {
               // The list is already filtered: this closes the keyboard.
               if (event.key === 'Enter') event.currentTarget.blur()
