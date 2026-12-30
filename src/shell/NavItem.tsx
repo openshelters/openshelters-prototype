@@ -58,6 +58,8 @@ const navItem = defineRecipe({
         '&:is([aria-current=page], [data-current])': {
           bg: 'colorPalette.solid',
           color: 'colorPalette.contrast',
+          // Without it, the grey of the hover makes the text hard to read.
+          _hover: { bg: 'colorPalette.solid' },
         },
       },
     },
