@@ -46,7 +46,7 @@ Cloudflare builds and deploys the app after each push. This is set up once in th
 | Preview command   | `npx wrangler preview`                                    |
 | Preview builds    | Enabled                                                   |
 
-A push to `main` updates the app. A push to another branch gets its own preview address, which is public.
+A push to `main` updates the app at <https://demo.openshelters.org>. A push to another branch gets its own preview address, which is public.
 
 ## Change the icon
 

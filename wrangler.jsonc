@@ -2,6 +2,8 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   // Must be the same as the name of the Worker in the Cloudflare dashboard.
   "name": "openshelters-prototype",
+  // The address of `main`. Cloudflare creates its DNS record and certificate.
+  "routes": [{ "pattern": "demo.openshelters.org", "custom_domain": true }],
   "compatibility_date": "2026-12-17",
   "assets": {
     "directory": "./dist/",
