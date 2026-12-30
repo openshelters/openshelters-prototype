@@ -499,7 +499,7 @@
         <note>Explains the result "Done".</note>
       </trans-unit>
       <trans-unit id="task.resultDescription.notNeeded">
-        <source>For example, the animal is at the vet, or there is nothing to wash.</source>
+        <source>The situation has changed, so it no longer needs to be done.</source>
         <note>Explains the result "Not needed".</note>
       </trans-unit>
       <trans-unit id="task.saved.cannotBeDone">

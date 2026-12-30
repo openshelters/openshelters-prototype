@@ -499,8 +499,8 @@
         <target state="needs-review-translation">Завдання виконали ви або інша людина.</target>
       </trans-unit>
       <trans-unit id="task.resultDescription.notNeeded">
-        <source>For example, the animal is at the vet, or there is nothing to wash.</source>
-        <target state="needs-review-translation">Наприклад, тварина у ветеринара або немає чого мити.</target>
+        <source>The situation has changed, so it no longer needs to be done.</source>
+        <target state="needs-review-translation">Ситуація змінилася, тому робити це вже не потрібно.</target>
       </trans-unit>
       <trans-unit id="task.saved.cannotBeDone">
         <source>Saved: cannot be done</source>
