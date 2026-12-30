@@ -64,30 +64,54 @@ test('a task shows the safety warnings of its animal', async ({ page }) => {
   ).toBeVisible()
 })
 
-test('without a network the task stays as it was and the text is kept', async ({
+test('without a network no result is saved and the text is kept', async ({
   page,
   context,
 }) => {
+  const option = (name: RegExp) => panel(page).getByRole('button', { name })
+  const save = button(panel(page), 'Save')
+  const notSaved = page.getByText('The result was not saved')
   await page.goto('/shift')
   await expect(walk(page)).toBeVisible()
   await context.setOffline(true)
 
   await button(walk(page), 'Done').click()
-  await expect(page.getByText('The result was not saved')).toBeVisible()
+  await expect(notSaved).toBeVisible()
   await expect(button(walk(page), 'Done')).toBeVisible()
 
-  await button(walk(page), 'Not done').click()
-  await panel(page)
-    .getByRole('button', { name: /^Cannot be done/ })
-    .click()
-  const comment = panel(page).getByLabel('Why can it not be done?')
-  await comment.fill('Heavy rain')
-  await button(panel(page), 'Save').click()
+  for (const { name, label } of [
+    { name: /^Not needed/, label: 'Comment (optional)' },
+    { name: /^Cannot be done/, label: 'Why can it not be done?' },
+  ]) {
+    await button(walk(page), 'Not done').click()
+    await option(name).click()
+    await panel(page).getByLabel(label).fill('Heavy rain')
+    await save.click()
+    await expect(panel(page).getByText('The result was not sent')).toBeVisible()
+    await expect(panel(page).getByLabel(label)).toHaveValue('Heavy rain')
+    await button(panel(page), 'Cancel').click()
+    await expect(panel(page)).toBeHidden()
+    await expect(button(walk(page), 'Done')).toBeVisible()
+  }
+
+  // The first task has the result "Done" from the start.
+  const food = page.getByRole('listitem', { name: 'Give food' }).first()
+  await button(food, 'Change result').click()
+  await option(/^Remove the result/).click()
+  await expect(notSaved).toBeVisible()
+  await expect(button(food, 'Change result')).toBeVisible()
+  await button(food, 'Change result').click()
+  await option(/^Not needed/).click()
+  await save.click()
   await expect(panel(page).getByText('The result was not sent')).toBeVisible()
-  await expect(comment).toHaveValue('Heavy rain')
+  await button(panel(page), 'Cancel').click()
+  await expect(food.getByText('Done', { exact: true })).toBeVisible()
+  await expect(page.getByText(/^.2. of .8. tasks finished$/)).toBeVisible()
 
   await context.setOffline(false)
-  await button(panel(page), 'Save').click()
+  await button(walk(page), 'Not done').click()
+  await option(/^Cannot be done/).click()
+  await save.click()
   await expect(panel(page)).toBeHidden()
   await expect(walk(page).getByText('Heavy rain')).toBeVisible()
 })

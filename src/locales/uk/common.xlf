@@ -495,12 +495,12 @@
         <target state="needs-review-translation">Наприклад, чогось бракує або це небезпечно.</target>
       </trans-unit>
       <trans-unit id="task.resultDescription.done">
-        <source>You did the task.</source>
-        <target state="needs-review-translation">Ви виконали завдання.</target>
+        <source>You or another person did the task.</source>
+        <target state="needs-review-translation">Завдання виконали ви або інша людина.</target>
       </trans-unit>
       <trans-unit id="task.resultDescription.notNeeded">
-        <source>For example, another person has already done it.</source>
-        <target state="needs-review-translation">Наприклад, це вже зробила інша людина.</target>
+        <source>For example, the animal is at the vet, or there is nothing to wash.</source>
+        <target state="needs-review-translation">Наприклад, тварина у ветеринара або немає чого мити.</target>
       </trans-unit>
       <trans-unit id="task.saved.cannotBeDone">
         <source>Saved: cannot be done</source>

@@ -495,11 +495,11 @@
         <note>Explains the result "Cannot be done".</note>
       </trans-unit>
       <trans-unit id="task.resultDescription.done">
-        <source>You did the task.</source>
+        <source>You or another person did the task.</source>
         <note>Explains the result "Done".</note>
       </trans-unit>
       <trans-unit id="task.resultDescription.notNeeded">
-        <source>For example, another person has already done it.</source>
+        <source>For example, the animal is at the vet, or there is nothing to wash.</source>
         <note>Explains the result "Not needed".</note>
       </trans-unit>
       <trans-unit id="task.saved.cannotBeDone">

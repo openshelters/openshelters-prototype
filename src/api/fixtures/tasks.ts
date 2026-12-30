@@ -31,7 +31,7 @@ export function createTasks(): Task[] {
       place: 'Kitchen',
       instructions: '',
       animal: null,
-      result: { type: 'notNeeded', comment: 'Maria has already washed them.' },
+      result: { type: 'notNeeded', comment: 'There are no dirty bowls.' },
     },
     {
       id: 'walk-max',

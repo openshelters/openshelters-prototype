@@ -495,12 +495,12 @@
         <target state="needs-review-translation">مثلًا، هناك شيء ناقص أو الأمر غير آمن.</target>
       </trans-unit>
       <trans-unit id="task.resultDescription.done">
-        <source>You did the task.</source>
-        <target state="needs-review-translation">لقد أنجزت المهمة.</target>
+        <source>You or another person did the task.</source>
+        <target state="needs-review-translation">أنجزت المهمة أنت أو شخص آخر.</target>
       </trans-unit>
       <trans-unit id="task.resultDescription.notNeeded">
-        <source>For example, another person has already done it.</source>
-        <target state="needs-review-translation">مثلًا، أنجزها شخص آخر بالفعل.</target>
+        <source>For example, the animal is at the vet, or there is nothing to wash.</source>
+        <target state="needs-review-translation">مثلًا، الحيوان عند الطبيب البيطري أو لا يوجد ما يحتاج إلى غسل.</target>
       </trans-unit>
       <trans-unit id="task.saved.cannotBeDone">
         <source>Saved: cannot be done</source>
