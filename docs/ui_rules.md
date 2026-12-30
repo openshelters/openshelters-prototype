@@ -105,5 +105,5 @@ People hold the phone in one hand and tap with the thumb. The thumb reaches the 
 ## Checking a screen
 
 - Check every changed screen on a phone and on a desktop, in English, in the pseudo-locale and in Arabic.
-- **Report problems; do not fix them without asking** when they come from the pseudo-locale or RTL (overflow, wrapping, cut text, cut panels, actions moved below the first screen). List them, and fix only what the owner asks for. Errors in your own code are fixed.
+- **Problems from the pseudo-locale or RTL** (overflow, wrapping, cut text, cut panels, actions moved below the first screen): in the foundation, fix them at once if your task changes that component, because they repeat on every screen; otherwise list them first in your reply. On draft screens, list them and fix only what the owner asks for. Errors in your own code are always fixed.
 - Checklist: no UI text in the code; `Intl` for numbers, dates and times; data not translated and isolated; numeric expressions isolated as LTR; only logical properties; no icons with a direction except Back; phone ergonomics followed; the accent is one of the four colours; no raw colour values.

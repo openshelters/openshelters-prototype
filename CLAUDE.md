@@ -22,6 +22,7 @@ Do not copy rules between these files; link to the one place instead.
 - A commit that changes a screen because of user feedback names the feedback IDs (for example `F-014`).
 - The owner often dictates messages by voice, so they can contain recognition errors (for example "Xleaf" = XLIFF). Read them by their likely meaning; ask when the meaning is unclear.
 - Keep replies short: what was done, what to check, what is still open.
+- Everything in the repository is in English: code, comments, documents, commit messages, branch names and pull requests, whatever language the owner writes in. The only exception is the translation files.
 - Write documents in plain English that translates well: no idioms, short sentences, one term for one idea.
 
 ## Stack and versions
@@ -45,13 +46,25 @@ Vite, React, TypeScript (strict), Chakra UI v3, React Router v8 (data mode, no s
 - **Two quality levels:**
   - **Foundation:** the theme, the i18n pipeline, the app shell (sidebar or navigation rail, bottom bar, header, sheets, action bar, toasts), shared components, formatting functions, the fake API and the demo panel. Production quality. Until the first freeze it must keep its contracts: the i18n pipeline, the lint rules, the fake API interface and the behaviour of the shell. Unit tests exist from the start only for the i18n pipeline and the formatting functions; other foundation tests wait for the first freeze.
   - **Screens:** draft quality, built from foundation components, without tests. They change often. Forms only look real; full Zod validation comes at the freeze.
-- **Tests test what the user sees** (Testing Library). When you fix a bug, first write a test that fails. Coverage is only a signal.
+- **Tests test what the user sees** (Testing Library). When you fix a bug in the i18n pipeline or the formatting functions, first write a test that fails. For all other code, do this only after its freeze. Coverage is only a signal.
 - **At the freeze of each flow** (later, not now): screen tests, mutation testing (Stryker), Lighthouse CI limits, axe checks, and reviews.
+
+## Rules for agent work
+
+- **Know the task.** Work out the goal, "done when ..." and what not to touch from the request and the milestone file. State them in 1–3 lines and start. Ask only if a wrong guess would be costly to undo.
+- **Choose the simplest solution.** Before you add a mechanism, a dependency or a layer, write one line: which problem it solves, and what happens without it. If the same mechanism needs a third fix, stop. Propose to remove or simplify it. The owner decides.
+- **Do not weaken a check to make it pass.** Do not skip or delete a test. Do not loosen a lint rule or a CI check. Change a test only when the task changes the behaviour, and say so in your reply. If a test seems wrong for another reason, stop and report it.
+- **Review your own diff before "done".** Read it as a strict reviewer. Call a problem a bug only if you can name all three: the input or state, what breaks, and how a real user reaches it. Also fix a broken rule from `docs/` and a missed "done when" point. For problems from RTL or the pseudo-locale, follow `docs/ui_rules.md` → Checking a screen. List anything else as a note in your reply and do not fix it. Review only the lines changed in this task. Report an old problem only if it risks data loss or security, and report it separately.
+- **Keep to the planned size.** Before you start, name the files you expect to change. Stop and ask if the work needs clearly more than that. Generated files and the lock file do not count.
+- **Limit the fix loop.** A round is one review of the finished diff plus its fixes. Running lint or tests while you write is not a round. Screens before their freeze get 1 round, all other code gets 2. In round 2, check only that the earlier fixes work and broke nothing. Stop and ask the owner if one more round seems needed. If the same check still fails after 3 attempts, stop and report it. Never call the task done while a check fails. Start a separate review (a subagent or a skill) only when the owner asks; at the freeze of a flow, propose it.
+- **Keep each fix small.** You may reject a finding or postpone it, with one line of reason. Do not refactor around a fix.
+- **One agent writes code at a time.** A subagent may read or search; it may review only when the owner asks. The built-in Explore and Plan agents do not read this file, so repeat the key rules in their task text. Ask each subagent for a short summary.
+- **Put checkable rules in tools.** A rule that lint, a test or a hook can check belongs there, not in this file. Propose it to the owner; do not add it yourself. Keep this file short.
 
 ## Chakra tools
 
 - **chakra-ui-builder** skill: to choose components, the theme and charts.
-- **chakra-ui-refactor** skill: a code review at the freeze of a flow (accessibility, responsiveness, API use, tokens, structure, maintainability); fix Critical problems. Before the freeze, only when the owner asks.
+- **chakra-ui-refactor** skill: a code review at the freeze of a flow (accessibility, responsiveness, API use, tokens, structure, maintainability); fix Critical problems. Run it only when the owner asks; at the freeze, propose it.
 - **Chakra UI MCP server** (`list_components`, `get_component_props`, `get_component_example`, `get_theme`): check props and examples instead of guessing, especially for compound components (`Drawer`, `Dialog`, `NativeSelect`, `Timeline`, `DataList`).
 - If their suggestions do not agree with `docs/ui_rules.md`, the UI rules win; report the conflict (`docs/ui_rules.md` → Suggestions from Chakra tools).
 
