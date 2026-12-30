@@ -204,7 +204,7 @@ export function TasksPage() {
 }
 
 /** Every result finishes a task; the tasks that were not done are also counted. */
-function TasksProgress({
+export function TasksProgress({
   tasks,
   lateCount,
 }: {
