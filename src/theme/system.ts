@@ -37,6 +37,16 @@ const config = defineConfig({
           contrast: { value: 'black' },
         },
         green: { solid: { value: '{colors.green.700}' } },
+        // Yellow is not urgent, so on the light page it is paler than the default.
+        // On the dark page a paler yellow would look brighter.
+        yellow: {
+          solid: {
+            value: {
+              _light: '{colors.yellow.200}',
+              _dark: '{colors.yellow.300}',
+            },
+          },
+        },
       },
     },
   },
