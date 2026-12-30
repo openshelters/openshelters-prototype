@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- A placeholder: a paw print. The other icons are made from this file, see README.md. -->
+  <g fill="#0d9488">
+    <ellipse cx="92" cy="226" rx="48" ry="64" transform="rotate(-22 92 226)" />
+    <ellipse cx="192" cy="118" rx="52" ry="72" transform="rotate(-8 192 118)" />
+    <ellipse cx="320" cy="118" rx="52" ry="72" transform="rotate(8 320 118)" />
+    <ellipse cx="420" cy="226" rx="48" ry="64" transform="rotate(22 420 226)" />
+    <path d="M256 232c-62 0-88 52-124 92-30 33-42 62-32 94 10 33 42 48 78 42 28-5 50-14 78-14s50 9 78 14c36 6 68-9 78-42 10-32-2-61-32-94-36-40-62-92-124-92z" />
+  </g>
+</svg>
