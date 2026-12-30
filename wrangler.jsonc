@@ -7,7 +7,7 @@
   "compatibility_date": "2026-12-17",
   "assets": {
     "directory": "./dist/",
-    // Direct links such as /settings open the app.
+    // Direct links such as /animals open the app.
     "not_found_handling": "single-page-application",
   },
   // Keep both kinds of workers.dev addresses, for `main` and for branches, also

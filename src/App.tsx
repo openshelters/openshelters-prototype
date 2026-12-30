@@ -1,17 +1,54 @@
 import { createBrowserRouter } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
-import { HomePage } from '@/pages/HomePage'
+import { ComingSoonPage } from '@/pages/ComingSoonPage'
+import { ErrorPage } from '@/pages/ErrorPage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
-import { SettingsPage } from '@/pages/SettingsPage'
+import { StartPage } from '@/pages/StartPage'
+import { AppShell } from '@/shell/AppShell'
+import { RoleProvider } from '@/shell/RoleProvider'
+import { sections, type SectionId } from '@/shell/sections'
+
+// A section moves out of this list when its real page is ready.
+const comingSoon: SectionId[] = [
+  'shift',
+  'home',
+  'animals',
+  'tasks',
+  'meds',
+  'intake',
+  'board',
+  'help',
+]
 
 // Add every new route to e2e/smoke.spec.ts too.
 const router = createBrowserRouter([
-  { path: '/', Component: HomePage },
-  { path: '/settings', Component: SettingsPage },
-  // Every other address.
-  { path: '*', Component: NotFoundPage },
+  {
+    Component: AppShell,
+    // For an error in the shell itself.
+    ErrorBoundary: ErrorPage,
+    children: [
+      {
+        // For an error on a page: the navigation stays, so the user can also
+        // open another section.
+        ErrorBoundary: ErrorPage,
+        children: [
+          { path: '/', Component: StartPage },
+          ...comingSoon.map((section) => ({
+            path: sections[section].path,
+            element: <ComingSoonPage section={section} />,
+          })),
+          // Every other address.
+          { path: '*', Component: NotFoundPage },
+        ],
+      },
+    ],
+  },
 ])
 
 export function App() {
-  return <RouterProvider router={router} />
+  return (
+    <RoleProvider>
+      <RouterProvider router={router} />
+    </RoleProvider>
+  )
 }

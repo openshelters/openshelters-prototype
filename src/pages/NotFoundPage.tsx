@@ -1,16 +1,20 @@
-import { Container, Heading, Stack, Text } from '@chakra-ui/react'
+import { Button } from '@chakra-ui/react'
+import { SearchX } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { PageLink } from '@/pages/PageLink'
+import { Link } from 'react-router'
+import { MessagePage } from '@/components/MessagePage'
 
 export function NotFoundPage() {
   const { t } = useTranslation()
   return (
-    <Container as="main" py="8" maxW="md">
-      <Stack gap="6">
-        <Heading as="h1">{t('notFound.title')}</Heading>
-        <Text>{t('notFound.description')}</Text>
-        <PageLink to="/">{t('page.home')}</PageLink>
-      </Stack>
-    </Container>
+    <MessagePage
+      Icon={SearchX}
+      title={t('notFound.title')}
+      description={t('notFound.description')}
+    >
+      <Button asChild size={{ base: 'lg', md: 'md', _pointerCoarse: 'lg' }}>
+        <Link to="/">{t('notFound.openStart')}</Link>
+      </Button>
+    </MessagePage>
   )
 }
