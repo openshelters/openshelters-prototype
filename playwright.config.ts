@@ -4,6 +4,9 @@ const baseURL = 'http://localhost:4173'
 
 export default defineConfig({
   testDir: './e2e',
+  // Tests of one file also run at the same time. Without it, a part of the tests
+  // on GitHub (ci.yml) gets whole files, and the longest file decides the time.
+  fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   reporter: [['list'], ['html', { open: 'never' }]],
   use: { baseURL },
