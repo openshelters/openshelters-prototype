@@ -6,8 +6,8 @@ import { i18n } from '@/i18n'
 import { LanguageSelect } from '@/i18n/LanguageSelect'
 import { loadLanguage } from '@/i18n/languages'
 
-// The invisible direction marks around a value.
-const isolated = (value: string) => `⁨${value}⁩`
+// The invisible direction marks LRI…PDI: a number goes from left to right.
+const isolated = (value: string) => `\u2066${value}\u2069`
 
 beforeEach(async () => {
   await i18n.changeLanguage('en')

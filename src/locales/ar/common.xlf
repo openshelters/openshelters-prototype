@@ -2,6 +2,82 @@
 <xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
   <file source-language="en" target-language="ar" datatype="plaintext" original="common">
     <body>
+      <trans-unit id="accentColor.label">
+        <source>Accent color</source>
+        <target state="needs-review-translation">لون التمييز</target>
+      </trans-unit>
+      <trans-unit id="accentColor.gray">
+        <source>Gray</source>
+        <target state="needs-review-translation">رمادي</target>
+      </trans-unit>
+      <trans-unit id="accentColor.purple">
+        <source>Purple</source>
+        <target state="needs-review-translation">بنفسجي</target>
+      </trans-unit>
+      <trans-unit id="accentColor.teal">
+        <source>Teal</source>
+        <target state="needs-review-translation">أزرق مخضر</target>
+      </trans-unit>
+      <trans-unit id="accentColor.cyan">
+        <source>Cyan</source>
+        <target state="needs-review-translation">سماوي</target>
+      </trans-unit>
+      <trans-unit id="colorMode.label">
+        <source>Color mode</source>
+        <target state="needs-review-translation">وضع الألوان</target>
+      </trans-unit>
+      <trans-unit id="colorMode.system">
+        <source>Auto</source>
+        <target state="needs-review-translation">تلقائي</target>
+      </trans-unit>
+      <trans-unit id="colorMode.light">
+        <source>Light</source>
+        <target state="needs-review-translation">فاتح</target>
+      </trans-unit>
+      <trans-unit id="colorMode.dark">
+        <source>Dark</source>
+        <target state="needs-review-translation">داكن</target>
+      </trans-unit>
+      <trans-unit id="example.greeting">
+        <source>Hello, {name}!</source>
+        <target state="needs-review-translation">مرحبًا، {name}!</target>
+      </trans-unit>
+      <trans-unit id="example.number">
+        <source>Number</source>
+        <target state="needs-review-translation">الرقم</target>
+      </trans-unit>
+      <trans-unit id="example.date">
+        <source>Date</source>
+        <target state="needs-review-translation">التاريخ</target>
+      </trans-unit>
+      <trans-unit id="example.time">
+        <source>Time</source>
+        <target state="needs-review-translation">الوقت</target>
+      </trans-unit>
+      <trans-unit id="example.vaccination">
+        <source>The next vaccination of {name} is on {day, date, ::yMd}.</source>
+        <target state="needs-review-translation">موعد التطعيم التالي للحيوان {name} هو {day, date, ::yMd}.</target>
+      </trans-unit>
+      <trans-unit id="example.button">
+        <source>Example button</source>
+        <target state="needs-review-translation">زر تجريبي</target>
+      </trans-unit>
+      <trans-unit id="example.cannotBeDone">
+        <source>This task cannot be done.</source>
+        <target state="needs-review-translation">لا يمكن تنفيذ هذه المهمة.</target>
+      </trans-unit>
+      <trans-unit id="example.lowStock">
+        <source>There is not much dry food left.</source>
+        <target state="needs-review-translation">الكمية المتبقية من الطعام الجاف قليلة.</target>
+      </trans-unit>
+      <trans-unit id="example.done">
+        <source>The task is done.</source>
+        <target state="needs-review-translation">تم إنجاز المهمة.</target>
+      </trans-unit>
+      <trans-unit id="example.information">
+        <source>The shelter opens later tomorrow.</source>
+        <target state="needs-review-translation">سيفتح الملجأ غدًا في وقت متأخر عن المعتاد.</target>
+      </trans-unit>
       <trans-unit id="language.label">
         <source>Language</source>
         <target state="needs-review-translation">اللغة</target>

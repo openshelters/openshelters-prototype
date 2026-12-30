@@ -1,13 +1,13 @@
-import { ChakraProvider, defaultSystem } from '@chakra-ui/react'
 import { render, screen } from '@testing-library/react'
 import { expect, test } from 'vitest'
 import { App } from '@/App'
+import { AppThemeProvider } from '@/theme/AppThemeProvider'
 
 test('shows the name of the app', () => {
   render(
-    <ChakraProvider value={defaultSystem}>
+    <AppThemeProvider>
       <App />
-    </ChakraProvider>,
+    </AppThemeProvider>,
   )
 
   expect(

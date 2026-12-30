@@ -1,6 +1,7 @@
 import i18n from 'i18next'
 import ICU from 'i18next-icu'
 import { initReactI18next } from 'react-i18next'
+import { numericValues } from '@/i18n/format'
 import {
   getLocale,
   loadLanguage,
@@ -23,6 +24,7 @@ const messages: Record<LanguageCode, Record<string, string>> = {
 void i18n
   .use(ICU)
   .use(initReactI18next)
+  .use(numericValues)
   .init({
     lng: loadLanguage(),
     fallbackLng: 'en',
@@ -34,6 +36,7 @@ void i18n
     keySeparator: false,
     nsSeparator: false,
     i18nFormat: { parseLngForICU: getLocale },
+    postProcess: numericValues.name,
     // React already escapes HTML in every value.
     interpolation: { escapeValue: false },
     // Reports missing keys and missing values in the browser console.

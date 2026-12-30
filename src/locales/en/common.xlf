@@ -2,6 +2,82 @@
 <xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
   <file source-language="en" datatype="plaintext" original="common">
     <body>
+      <trans-unit id="accentColor.label">
+        <source>Accent color</source>
+        <note>Label of the field where the user chooses the color of buttons and other controls.</note>
+      </trans-unit>
+      <trans-unit id="accentColor.gray">
+        <source>Gray</source>
+        <note>A color in the list of accent colors.</note>
+      </trans-unit>
+      <trans-unit id="accentColor.purple">
+        <source>Purple</source>
+        <note>A color in the list of accent colors.</note>
+      </trans-unit>
+      <trans-unit id="accentColor.teal">
+        <source>Teal</source>
+        <note>A color in the list of accent colors: dark green-blue.</note>
+      </trans-unit>
+      <trans-unit id="accentColor.cyan">
+        <source>Cyan</source>
+        <note>A color in the list of accent colors: light blue-green.</note>
+      </trans-unit>
+      <trans-unit id="colorMode.label">
+        <source>Color mode</source>
+        <note>Label of the field where the user chooses light or dark colors for the app.</note>
+      </trans-unit>
+      <trans-unit id="colorMode.system">
+        <source>Auto</source>
+        <note>Color mode: the same as on the device.</note>
+      </trans-unit>
+      <trans-unit id="colorMode.light">
+        <source>Light</source>
+        <note>Color mode: dark text on a light page.</note>
+      </trans-unit>
+      <trans-unit id="colorMode.dark">
+        <source>Dark</source>
+        <note>Color mode: light text on a dark page.</note>
+      </trans-unit>
+      <trans-unit id="example.greeting">
+        <source>Hello, {name}!</source>
+        <note>Greeting on the first page. {name} is the name of the user.</note>
+      </trans-unit>
+      <trans-unit id="example.number">
+        <source>Number</source>
+        <note>Label before an example of a number.</note>
+      </trans-unit>
+      <trans-unit id="example.date">
+        <source>Date</source>
+        <note>Label before an example of a date.</note>
+      </trans-unit>
+      <trans-unit id="example.time">
+        <source>Time</source>
+        <note>Label before an example of a time of day.</note>
+      </trans-unit>
+      <trans-unit id="example.vaccination">
+        <source>The next vaccination of {name} is on {day, date, ::yMd}.</source>
+        <note>{name} is the name of an animal.</note>
+      </trans-unit>
+      <trans-unit id="example.button">
+        <source>Example button</source>
+        <note>A button that does nothing. It only shows the accent color.</note>
+      </trans-unit>
+      <trans-unit id="example.cannotBeDone">
+        <source>This task cannot be done.</source>
+        <note>Example of a warning.</note>
+      </trans-unit>
+      <trans-unit id="example.lowStock">
+        <source>There is not much dry food left.</source>
+        <note>Example of a message about low stock.</note>
+      </trans-unit>
+      <trans-unit id="example.done">
+        <source>The task is done.</source>
+        <note>Example of a message about success.</note>
+      </trans-unit>
+      <trans-unit id="example.information">
+        <source>The shelter opens later tomorrow.</source>
+        <note>Example of an information message.</note>
+      </trans-unit>
       <trans-unit id="language.label">
         <source>Language</source>
         <note>Label of the field where the user chooses the language of the app.</note>
