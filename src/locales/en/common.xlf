@@ -34,10 +34,6 @@
         <source>Cancel</source>
         <note>Button that closes a form or a question without an action.</note>
       </trans-unit>
-      <trans-unit id="action.delete">
-        <source>Delete</source>
-        <note>Button that deletes data after a question.</note>
-      </trans-unit>
       <trans-unit id="action.more">
         <source>More</source>
         <note>Button that opens a list of other actions, and the title of that list. Keep it short: it is a label in the bottom bar.</note>
@@ -238,130 +234,6 @@
         <source>Reload</source>
         <note>Button that loads the app again after an error.</note>
       </trans-unit>
-      <trans-unit id="example.greeting">
-        <source>Hello, {name}!</source>
-        <note>Greeting on the first page. {name} is the name of the user.</note>
-      </trans-unit>
-      <trans-unit id="example.number">
-        <source>Number</source>
-        <note>Label before an example of a number.</note>
-      </trans-unit>
-      <trans-unit id="example.date">
-        <source>Date</source>
-        <note>Label before an example of a date.</note>
-      </trans-unit>
-      <trans-unit id="example.time">
-        <source>Time</source>
-        <note>Label before an example of a time of day.</note>
-      </trans-unit>
-      <trans-unit id="example.vaccination">
-        <source>The next vaccination of {name} is on {day, date, ::yMd}.</source>
-        <note>{name} is the name of an animal.</note>
-      </trans-unit>
-      <trans-unit id="example.button">
-        <source>Example button</source>
-        <note>A button that does nothing. It only shows the accent color.</note>
-      </trans-unit>
-      <trans-unit id="example.cannotBeDone">
-        <source>This task cannot be done.</source>
-        <note>Example of a warning.</note>
-      </trans-unit>
-      <trans-unit id="example.lowStock">
-        <source>There is not much dry food left.</source>
-        <note>Example of a message about low stock.</note>
-      </trans-unit>
-      <trans-unit id="example.done">
-        <source>The task is done.</source>
-        <note>Example of a message about success.</note>
-      </trans-unit>
-      <trans-unit id="example.information">
-        <source>The shelter opens later tomorrow.</source>
-        <note>Example of an information message.</note>
-      </trans-unit>
-      <trans-unit id="example.title">
-        <source>Examples</source>
-        <note>Title of a temporary page that shows parts of the app, and the button that opens it.</note>
-      </trans-unit>
-      <trans-unit id="example.description">
-        <source>This page shows parts of the app before the real screens are ready.</source>
-        <note>Text under the title "Examples".</note>
-      </trans-unit>
-      <trans-unit id="example.openNested">
-        <source>Screen of one animal</source>
-        <note>Button that opens an example of a screen.</note>
-      </trans-unit>
-      <trans-unit id="example.openFull">
-        <source>Panel with full height</source>
-        <note>Button that opens a panel with a lot of text, and the title of that panel.</note>
-      </trans-unit>
-      <trans-unit id="example.addOne">
-        <source>Add one. Now: {count, number}</source>
-        <note>Button that adds 1 to a number. {count} is the number.</note>
-      </trans-unit>
-      <trans-unit id="example.added">
-        <source>One added</source>
-        <note>Short message after the user presses "Add one".</note>
-      </trans-unit>
-      <trans-unit id="example.causeError">
-        <source>Cause an error</source>
-        <note>Button that causes an error in the app, to see the error page.</note>
-      </trans-unit>
-      <trans-unit id="example.text">
-        <source>This text is only an example. It makes the page long, so that you can scroll it.</source>
-        <note>Text that fills a page.</note>
-      </trans-unit>
-      <trans-unit id="example.allergy">
-        <source>Allergy: chicken</source>
-        <note>Warning about an animal that must not eat chicken.</note>
-      </trans-unit>
-      <trans-unit id="example.bites">
-        <source>Bites</source>
-        <note>Warning about an animal that bites people.</note>
-      </trans-unit>
-      <trans-unit id="example.status.available">
-        <source>Ready for adoption</source>
-        <note>Status of an animal: people can take it home.</note>
-      </trans-unit>
-      <trans-unit id="example.status.quarantine">
-        <source>In quarantine</source>
-        <note>Status of an animal: it lives apart from other animals because of a possible illness.</note>
-      </trans-unit>
-      <trans-unit id="example.status.adopted">
-        <source>Adopted</source>
-        <note>Status of an animal: it has a new home.</note>
-      </trans-unit>
-      <trans-unit id="example.changeStatus">
-        <source>Change status</source>
-        <note>Action in the list "More", and the title of the list of statuses.</note>
-      </trans-unit>
-      <trans-unit id="example.statusChanged">
-        <source>Status changed</source>
-        <note>Short message after the status of an animal is changed.</note>
-      </trans-unit>
-      <trans-unit id="example.addNote">
-        <source>Add note</source>
-        <note>Button that opens a form for a note about an animal, and the title of that form.</note>
-      </trans-unit>
-      <trans-unit id="example.note">
-        <source>Note</source>
-        <note>Label of the text field for a note about an animal.</note>
-      </trans-unit>
-      <trans-unit id="example.noteSaved">
-        <source>Note saved</source>
-        <note>Short message after a note is saved.</note>
-      </trans-unit>
-      <trans-unit id="example.deleteNotes">
-        <source>Delete all notes</source>
-        <note>Action in the list "More", and the title of the question before it.</note>
-      </trans-unit>
-      <trans-unit id="example.deleteWarning">
-        <source>All notes on this page will be deleted. You cannot undo this.</source>
-        <note>Text of the question before all notes are deleted.</note>
-      </trans-unit>
-      <trans-unit id="example.notesDeleted">
-        <source>Notes deleted</source>
-        <note>Short message after all notes are deleted.</note>
-      </trans-unit>
       <trans-unit id="filter.active">
         <source>Filter · {count, number}</source>
         <note>Button that opens the filters of a list. {count} is the number of active filters. Keep it short.</note>
@@ -425,10 +297,6 @@
       <trans-unit id="medicalRecord.title">
         <source>Medical record</source>
         <note>Title of the page with the health information of one animal, and the link to it.</note>
-      </trans-unit>
-      <trans-unit id="medication.overdueDoses">
-        <source>{count, plural, =0 {No overdue doses} one {# dose is overdue} other {# doses are overdue}}</source>
-        <note>A dose is one planned portion of medicine for an animal. Overdue: the time to give it has passed.</note>
       </trans-unit>
       <trans-unit id="menu.title">
         <source>Menu</source>
@@ -538,6 +406,26 @@
         <source>Tasks</source>
         <note>A section of the app: all tasks of the shelter. Keep it short: it is a label in the bottom bar.</note>
       </trans-unit>
+      <trans-unit id="shift.allFinished">
+        <source>All tasks are finished. Thank you!</source>
+        <note>Line above the tasks of a volunteer when every task has a result.</note>
+      </trans-unit>
+      <trans-unit id="shift.cannotBeDone">
+        <source>Cannot be done: {count, number}</source>
+        <note>Under the progress of the shift: the number of tasks that were impossible to do.</note>
+      </trans-unit>
+      <trans-unit id="shift.notNeeded">
+        <source>Not needed: {count, number}</source>
+        <note>Under the progress of the shift: the number of tasks that nobody had to do.</note>
+      </trans-unit>
+      <trans-unit id="shift.overdue">
+        <source>{count, plural, one {# task is overdue} other {# tasks are overdue}}</source>
+        <note>Red message above the tasks. Overdue: the time to do the task has passed.</note>
+      </trans-unit>
+      <trans-unit id="shift.progress">
+        <source>{finished, number} of {total, number} tasks finished</source>
+        <note>Line above the tasks of a volunteer. A finished task has any result: done, not needed or cannot be done.</note>
+      </trans-unit>
       <trans-unit id="species.cat">
         <source>Cat</source>
         <note>A species of animals.</note>
@@ -549,6 +437,110 @@
       <trans-unit id="species.rabbit">
         <source>Rabbit</source>
         <note>A species of animals.</note>
+      </trans-unit>
+      <trans-unit id="task.about">
+        <source>{task} · {name}</source>
+        <note>Under the title of a panel. {task} is the name of the task, for example "Walk", and {name} is the name of the animal.</note>
+      </trans-unit>
+      <trans-unit id="task.change">
+        <source>Change result</source>
+        <note>Button on a task that has a result, and the title of the panel that it opens.</note>
+      </trans-unit>
+      <trans-unit id="task.comment.cannotBeDone">
+        <source>Why can it not be done?</source>
+        <note>Label of a text field that must not be empty.</note>
+      </trans-unit>
+      <trans-unit id="task.comment.notNeeded">
+        <source>Comment (optional)</source>
+        <note>Label of a text field that can stay empty.</note>
+      </trans-unit>
+      <trans-unit id="task.notDone">
+        <source>Not done</source>
+        <note>Button next to "Done", and the title of the panel that it opens: the user says why the task is not done. Keep it short.</note>
+      </trans-unit>
+      <trans-unit id="task.notSaved">
+        <source>The result was not saved. Check the internet connection.</source>
+        <note>Message after the user marked a task. The task has its old result again.</note>
+      </trans-unit>
+      <trans-unit id="task.notSent">
+        <source>The result was not sent. Your text is saved on this device. Check the internet connection and try again.</source>
+        <note>Message in the form for the result of a task.</note>
+      </trans-unit>
+      <trans-unit id="task.overdue">
+        <source>Overdue</source>
+        <note>Red label on a task: the time to do it has passed. Keep it short.</note>
+      </trans-unit>
+      <trans-unit id="task.removeResult">
+        <source>Remove the result</source>
+        <note>Action in the panel "Change result".</note>
+      </trans-unit>
+      <trans-unit id="task.removeResultDescription">
+        <source>The task is not finished yet.</source>
+        <note>Explains the action "Remove the result".</note>
+      </trans-unit>
+      <trans-unit id="task.result.cannotBeDone">
+        <source>Cannot be done</source>
+        <note>Result of a task: it was impossible to do it. Keep it short: it is a label.</note>
+      </trans-unit>
+      <trans-unit id="task.result.done">
+        <source>Done</source>
+        <note>Result of a task, and the button that records this result. Keep it short.</note>
+      </trans-unit>
+      <trans-unit id="task.result.notNeeded">
+        <source>Not needed</source>
+        <note>Result of a task: nobody has to do it. Keep it short: it is a label.</note>
+      </trans-unit>
+      <trans-unit id="task.resultDescription.cannotBeDone">
+        <source>For example, something is missing or it is not safe.</source>
+        <note>Explains the result "Cannot be done".</note>
+      </trans-unit>
+      <trans-unit id="task.resultDescription.done">
+        <source>You did the task.</source>
+        <note>Explains the result "Done".</note>
+      </trans-unit>
+      <trans-unit id="task.resultDescription.notNeeded">
+        <source>For example, another person has already done it.</source>
+        <note>Explains the result "Not needed".</note>
+      </trans-unit>
+      <trans-unit id="task.saved.cannotBeDone">
+        <source>Saved: cannot be done</source>
+        <note>Short message after the user recorded this result. The button "Undo" is next to it.</note>
+      </trans-unit>
+      <trans-unit id="task.saved.done">
+        <source>Saved: done</source>
+        <note>Short message after the user recorded this result. The button "Undo" is next to it.</note>
+      </trans-unit>
+      <trans-unit id="task.saved.notNeeded">
+        <source>Saved: not needed</source>
+        <note>Short message after the user recorded this result. The button "Undo" is next to it.</note>
+      </trans-unit>
+      <trans-unit id="task.saved.removed">
+        <source>Result removed</source>
+        <note>Short message after the user removed the result of a task. The button "Undo" is next to it.</note>
+      </trans-unit>
+      <trans-unit id="task.type.cleaning">
+        <source>Clean</source>
+        <note>Name of a task: clean the place where an animal lives, or the floor near it.</note>
+      </trans-unit>
+      <trans-unit id="task.type.dishes">
+        <source>Wash the bowls</source>
+        <note>Name of a task: the bowls for food and water of the animals.</note>
+      </trans-unit>
+      <trans-unit id="task.type.feeding">
+        <source>Give food</source>
+        <note>Name of a task: give food to an animal.</note>
+      </trans-unit>
+      <trans-unit id="task.type.laundry">
+        <source>Do the laundry</source>
+        <note>Name of a task: wash blankets and towels in a washing machine.</note>
+      </trans-unit>
+      <trans-unit id="task.type.play">
+        <source>Play</source>
+        <note>Name of a task: play with an animal.</note>
+      </trans-unit>
+      <trans-unit id="task.type.walk">
+        <source>Walk</source>
+        <note>Name of a task: go outside with a dog on a leash.</note>
       </trans-unit>
     </body>
   </file>

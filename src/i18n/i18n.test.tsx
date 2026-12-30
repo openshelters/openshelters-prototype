@@ -14,20 +14,20 @@ beforeEach(async () => {
 })
 
 test.each([
-  ['zero', 0, 'لا توجد جرعات متأخرة'],
-  ['one', 1, 'جرعة واحدة متأخرة'],
-  ['two', 2, 'جرعتان متأخرتان'],
-  ['few', 3, `${isolated('3')} جرعات متأخرة`],
-  ['many', 11, `${isolated('11')} جرعة متأخرة`],
-  ['other', 100, `${isolated('100')} جرعة متأخرة`],
+  ['zero', 0, 'لا توجد مهام متأخرة'],
+  ['one', 1, 'مهمة واحدة متأخرة'],
+  ['two', 2, 'مهمتان متأخرتان'],
+  ['few', 3, `${isolated('3')} مهام متأخرة`],
+  ['many', 11, `${isolated('11')} مهمة متأخرة`],
+  ['other', 100, `${isolated('100')} مهمة متأخرة`],
 ])('uses the Arabic plural form "%s" for %i', async (_form, count, text) => {
   await i18n.changeLanguage('ar')
-  expect(i18n.t('medication.overdueDoses', { count })).toBe(text)
+  expect(i18n.t('shift.overdue', { count })).toBe(text)
 })
 
 test('uses Latin digits in Arabic', async () => {
   await i18n.changeLanguage('ar')
-  expect(i18n.t('medication.overdueDoses', { count: 1500 })).toContain('1,500')
+  expect(i18n.t('shift.overdue', { count: 1500 })).toContain('1,500')
 })
 
 test('the language selector changes and saves the language', async () => {

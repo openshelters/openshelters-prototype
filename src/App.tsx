@@ -7,10 +7,9 @@ import { AnimalPage } from '@/pages/AnimalPage'
 import { AnimalsPage } from '@/pages/AnimalsPage'
 import { ComingSoonPage } from '@/pages/ComingSoonPage'
 import { ErrorPage } from '@/pages/ErrorPage'
-import { ExampleNestedPage } from '@/pages/ExampleNestedPage'
-import { ExamplesPage } from '@/pages/ExamplesPage'
 import { MedicalRecordPage } from '@/pages/MedicalRecordPage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
+import { ShiftPage } from '@/pages/ShiftPage'
 import { StartPage } from '@/pages/StartPage'
 import { AppShell } from '@/shell/AppShell'
 import { RoleProvider } from '@/shell/RoleProvider'
@@ -18,7 +17,6 @@ import { sections, type SectionId } from '@/shell/sections'
 
 // A section moves out of this list when its real page is ready.
 const comingSoon: SectionId[] = [
-  'shift',
   'home',
   'tasks',
   'meds',
@@ -44,6 +42,7 @@ const router = createBrowserRouter([
             path: sections[section].path,
             element: <ComingSoonPage section={section} />,
           })),
+          { path: sections.shift.path, Component: ShiftPage },
           {
             path: sections.animals.path,
             Component: AnimalsPage,
@@ -54,11 +53,6 @@ const router = createBrowserRouter([
                 Component: MedicalRecordPage,
               },
             ],
-          },
-          {
-            path: '/examples',
-            Component: ExamplesPage,
-            children: [{ path: 'nested', Component: ExampleNestedPage }],
           },
           // Every other address.
           { path: '*', Component: NotFoundPage },

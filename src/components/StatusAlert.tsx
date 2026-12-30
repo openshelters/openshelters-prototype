@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { Alert } from '@chakra-ui/react'
 import {
   CircleCheck,
+  ClockAlert,
   Info,
   OctagonAlert,
   PackageOpen,
@@ -12,6 +13,7 @@ import {
 // docs/ui_rules.md → Colours.
 const statuses = {
   danger: { colorPalette: 'red', Icon: OctagonAlert },
+  overdue: { colorPalette: 'red', Icon: ClockAlert },
   warning: { colorPalette: 'orange', Icon: TriangleAlert },
   lowStock: { colorPalette: 'yellow', Icon: PackageOpen },
   done: { colorPalette: 'green', Icon: CircleCheck },

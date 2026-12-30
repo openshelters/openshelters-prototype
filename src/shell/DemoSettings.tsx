@@ -1,6 +1,5 @@
 import { Button, Stack, Text } from '@chakra-ui/react'
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router'
 import { SelectField } from '@/components/SelectField'
 import { LanguageSelect } from '@/i18n/LanguageSelect'
 import { LatestVersionButton } from '@/shell/LatestVersionButton'
@@ -45,15 +44,6 @@ export function DemoSettings({
       <LanguageSelect />
       <ColorModeSelect />
       <AccentColorSelect />
-      <Button
-        asChild
-        variant="outline"
-        size={{ base: 'lg', md: 'md', _pointerCoarse: 'lg' }}
-      >
-        <Link to="/examples" replace>
-          {t('example.title')}
-        </Link>
-      </Button>
       <LatestVersionButton />
     </Stack>
   )
