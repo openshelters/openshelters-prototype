@@ -20,7 +20,7 @@ const messages: Record<LanguageCode, Record<string, string>> = {
   'en-XA': pseudo,
 }
 
-// To translate: const { t } = useTranslation(), then t('shift.overdue', { count: 3 }).
+// To translate: const { t } = useTranslation(), then t('tasks.overdue', { count: 3 }).
 void i18n
   .use(ICU)
   .use(initReactI18next)

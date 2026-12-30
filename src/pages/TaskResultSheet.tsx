@@ -1,93 +1,105 @@
-import { Box, Button, Span, Stack, Text } from '@chakra-ui/react'
+import { Box, Button, Stack, Text } from '@chakra-ui/react'
 import { useTranslation } from 'react-i18next'
 import {
   taskResultTypes,
+  type NewTaskResult,
   type Task,
-  type TaskResult,
   type TaskResultType,
 } from '@/api/types'
 import { DraftField } from '@/components/DraftField'
 import { Sheet } from '@/components/Sheet'
 import { StatusAlert } from '@/components/StatusAlert'
 import type { Draft } from '@/components/useDraft'
-import type { useSheet } from '@/components/useSheet'
+import { ChoiceCards } from '@/pages/ChoiceCards'
+import { taskButtonStyle } from '@/pages/taskButtonStyle'
 
-const buttonSize = { base: 'lg', md: 'md', _pointerCoarse: 'lg' } as const
-
-type SheetContent = `${'result' | 'notNeeded' | 'cannotBeDone'}:${string}`
+/** The chosen answer. `removed` removes a saved result. */
+export type ResultChoice = TaskResultType | 'removed'
 
 /**
- * The results that are not the button "Done" of a task: first the list of
- * results, then a comment. It also changes or removes a saved result.
+ * The results that are not the button "Done" of a task, with a comment. It also
+ * changes or removes a saved result.
  */
 export function TaskResultSheet({
-  task: { id, type, animal, result },
-  sheet,
+  task: { type, animal, result },
+  isOpen,
+  onClose,
+  choice,
+  onChoose,
   draft,
   isSaving,
   hasError,
   onSave,
-  onSaveAtOnce,
 }: {
   task: Task
-  sheet: ReturnType<typeof useSheet<SheetContent>>
+  isOpen: boolean
+  onClose: () => void
+  /** null: nothing is chosen yet. */
+  choice: ResultChoice | null
+  onChoose: (choice: ResultChoice) => void
   draft: Draft
   isSaving: boolean
   hasError: boolean
   /** Returns false when the result was not sent. */
-  onSave: (result: TaskResult) => Promise<boolean>
-  /** For a result without a comment. It shows the error itself. */
-  onSaveAtOnce: (result: TaskResult | null) => Promise<void>
+  onSave: (result: NewTaskResult | null) => Promise<boolean>
 }) {
   const { t } = useTranslation()
-  const content = sheet.content.split(':')[0] as
-    'result' | 'notNeeded' | 'cannotBeDone'
   const taskName = t(`task.type.${type}`)
+  const title = t(result ? 'task.change' : 'task.notDone')
+  const hasComment = choice === 'notNeeded' || choice === 'cannotBeDone'
+  const comment = hasComment ? draft.text.trim() : ''
 
-  const openForm = (next: 'notNeeded' | 'cannotBeDone') => {
-    // The saved comment is there to be changed.
-    if (!draft.text && result?.comment) draft.setText(result.comment)
-    sheet.open(`${next}:${id}`)
+  const options = [
+    // "Done" is on the card of a task without a result.
+    ...taskResultTypes
+      .filter((option) => option !== 'done' || result)
+      .map((option) => ({
+        value: option,
+        title: t(`task.result.${option}`),
+        description: t(`task.resultDescription.${option}`),
+      })),
+    ...(result
+      ? [
+          {
+            value: 'removed' as const,
+            title: t('task.removeResult'),
+            description: t('task.removeResultDescription'),
+          },
+        ]
+      : []),
+  ]
+
+  const canSave =
+    choice !== null &&
+    (choice !== 'cannotBeDone' || comment !== '') &&
+    // Something has changed.
+    (choice !== result?.type || comment !== result.comment)
+
+  const save = async () => {
+    if (!choice) return
+    const isSaved = await onSave(
+      choice === 'removed' ? null : { type: choice, comment },
+    )
+    if (isSaved) onClose()
   }
-
-  const choose = (next: TaskResultType | null) => {
-    if (next === 'notNeeded' || next === 'cannotBeDone') return openForm(next)
-    sheet.close()
-    void onSaveAtOnce(next && { type: next, comment: '' })
-  }
-
-  const saveForm = async () => {
-    if (content === 'result') return
-    const isSaved = await onSave({ type: content, comment: draft.text.trim() })
-    if (isSaved) sheet.close()
-  }
-
-  // "Done" is on the card of a task without a result.
-  const options = taskResultTypes.filter(
-    (option) => option !== 'done' || (result && result.type !== 'done'),
-  )
 
   return (
     <Sheet
-      isOpen={sheet.isOpen}
-      onClose={sheet.close}
-      title={
-        content === 'result'
-          ? t(result ? 'task.change' : 'task.notDone')
-          : t(`task.result.${content}`)
-      }
+      isOpen={isOpen}
+      onClose={onClose}
+      title={title}
+      // The answers and the comment need more than 60% of a phone.
+      isFull
       action={
-        content !== 'result' && (
-          <Button
-            flex="1"
-            size={buttonSize}
-            disabled={content === 'cannotBeDone' && !draft.text.trim()}
-            loading={isSaving}
-            onClick={() => void saveForm()}
-          >
-            {t('action.save')}
-          </Button>
-        )
+        <Button
+          {...taskButtonStyle}
+          flex="1"
+          disabled={!canSave}
+          loading={isSaving}
+          onClick={() => void save()}
+        >
+          {t('action.save')}
+        </Button>
       }
     >
       <Stack gap="4">
@@ -96,66 +108,27 @@ export function TaskResultSheet({
             ? t('task.about', { task: taskName, name: animal.name })
             : taskName}
         </Text>
-        {content === 'result' ? (
-          <Stack gap="2">
-            {options.map((option) => (
-              <Option
-                key={option}
-                title={t(`task.result.${option}`)}
-                description={t(`task.resultDescription.${option}`)}
-                onClick={() => choose(option)}
-              />
-            ))}
-            {result && (
-              <Option
-                title={t('task.removeResult')}
-                description={t('task.removeResultDescription')}
-                onClick={() => choose(null)}
-              />
+        <Stack gap={hasError ? '4' : '0'}>
+          <Box role="alert">
+            {hasError && (
+              <StatusAlert status="warning">
+                {t(hasComment ? 'task.notSent' : 'task.notSaved')}
+              </StatusAlert>
             )}
-          </Stack>
-        ) : (
-          <>
-            <Box role="alert">
-              {hasError && (
-                <StatusAlert status="warning">{t('task.notSent')}</StatusAlert>
-              )}
-            </Box>
-            <DraftField label={t(`task.comment.${content}`)} draft={draft} />
-          </>
+          </Box>
+          <ChoiceCards
+            label={title}
+            isLabelHidden
+            options={options}
+            value={choice}
+            onChange={onChoose}
+            isDisabled={isSaving}
+          />
+        </Stack>
+        {hasComment && (
+          <DraftField label={t(`task.comment.${choice}`)} draft={draft} />
         )}
       </Stack>
     </Sheet>
-  )
-}
-
-function Option({
-  title,
-  description,
-  onClick,
-}: {
-  title: string
-  description: string
-  onClick: () => void
-}) {
-  return (
-    <Button
-      variant="outline"
-      justifyContent="flex-start"
-      textAlign="start"
-      height="auto"
-      minH="11"
-      px="4"
-      py="2.5"
-      whiteSpace="normal"
-      onClick={onClick}
-    >
-      <Stack gap="0.5">
-        <Span>{title}</Span>
-        <Span color="fg.muted" fontWeight="normal">
-          {description}
-        </Span>
-      </Stack>
-    </Button>
   )
 }

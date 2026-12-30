@@ -3,7 +3,6 @@ import { expect, test, type Page } from '@playwright/test'
 // Add every new route here.
 const routes = [
   { name: 'start', path: '/' },
-  { name: 'shift', path: '/shift' },
   { name: 'home', path: '/home' },
   { name: 'animals', path: '/animals' },
   { name: 'animal', path: '/animals/max' },
@@ -55,14 +54,14 @@ for (const { name, path } of routes) {
   }
 }
 
-// docs/milestone-1.md → Sections. The bar is the bottom bar or the rail; a
+// docs/ui_rules.md → Phone ergonomics. The bar is the bottom bar or the rail; a
 // desktop has all sections in the sidebar.
 const roles = [
   {
     name: 'Volunteer',
-    start: '/shift',
-    bar: ['Shift', 'Animals', 'Help'],
-    all: ['Shift', 'Animals', 'Help', 'Board'],
+    start: '/tasks',
+    bar: ['Tasks', 'Animals', 'Help'],
+    all: ['Tasks', 'Animals', 'Help', 'Board'],
   },
   {
     name: 'Staff',
@@ -182,7 +181,7 @@ for (const { code } of languages) {
       localStorage.setItem('accentColor', 'teal')
       localStorage.setItem('draft:test', 'My text')
     }, code)
-    await page.goto('/tasks')
+    await page.goto('/meds')
     await expect(html).toHaveAttribute('lang', code)
 
     if (testInfo.project.name !== 'desktop') {
@@ -201,7 +200,7 @@ for (const { code } of languages) {
     await reset.click()
 
     await expect(page.getByRole('dialog')).toBeHidden()
-    await expect(page).toHaveURL('/shift')
+    await expect(page).toHaveURL('/tasks')
     await expect(page.getByText('Settings reset')).toBeVisible()
     await expect(html).toHaveAttribute('lang', 'en')
     await expect(html).toHaveAttribute('dir', 'ltr')
@@ -269,5 +268,5 @@ test('a wrong address leads back to the start page', async ({ page }) => {
     'Page not found',
   )
   await page.getByRole('link', { name: 'Open the start page' }).click()
-  await expect(page).toHaveURL('/shift')
+  await expect(page).toHaveURL('/tasks')
 })

@@ -398,33 +398,9 @@
         <source>Meds</source>
         <note>A section of the app: medicines to give to the animals today. Short for "medications". Keep it short: it is a label in the bottom bar.</note>
       </trans-unit>
-      <trans-unit id="section.shift">
-        <source>Shift</source>
-        <note>A section of the app: the tasks of a volunteer for today. A shift is the time when a person works. Keep it short: it is a label in the bottom bar.</note>
-      </trans-unit>
       <trans-unit id="section.tasks">
         <source>Tasks</source>
-        <note>A section of the app: all tasks of the shelter. Keep it short: it is a label in the bottom bar.</note>
-      </trans-unit>
-      <trans-unit id="shift.allFinished">
-        <source>All tasks are finished. Thank you!</source>
-        <note>Line above the tasks of a volunteer when every task has a result.</note>
-      </trans-unit>
-      <trans-unit id="shift.cannotBeDone">
-        <source>Cannot be done: {count, number}</source>
-        <note>Under the progress of the shift: the number of tasks that were impossible to do.</note>
-      </trans-unit>
-      <trans-unit id="shift.notNeeded">
-        <source>Not needed: {count, number}</source>
-        <note>Under the progress of the shift: the number of tasks that nobody had to do.</note>
-      </trans-unit>
-      <trans-unit id="shift.overdue">
-        <source>{count, plural, one {# task is overdue} other {# tasks are overdue}}</source>
-        <note>Red message above the tasks. Overdue: the time to do the task has passed.</note>
-      </trans-unit>
-      <trans-unit id="shift.progress">
-        <source>{finished, number} of {total, number} tasks finished</source>
-        <note>Line above the tasks of a volunteer. A finished task has any result: done, not needed or cannot be done.</note>
+        <note>A section of the app: the tasks of the shelter for today. Keep it short: it is a label in the bottom bar.</note>
       </trans-unit>
       <trans-unit id="species.cat">
         <source>Cat</source>
@@ -442,6 +418,10 @@
         <source>{task} · {name}</source>
         <note>Under the title of a panel. {task} is the name of the task, for example "Walk", and {name} is the name of the animal.</note>
       </trans-unit>
+      <trans-unit id="task.author">
+        <source>Result recorded by {name}</source>
+        <note>On a finished task, when another person than the one who took it recorded the result.</note>
+      </trans-unit>
       <trans-unit id="task.change">
         <source>Change result</source>
         <note>Button on a task that has a result, and the title of the panel that it opens.</note>
@@ -453,6 +433,10 @@
       <trans-unit id="task.comment.notNeeded">
         <source>Comment (optional)</source>
         <note>Label of a text field that can stay empty.</note>
+      </trans-unit>
+      <trans-unit id="task.forVolunteers">
+        <source>For volunteers</source>
+        <note>Label on a task that volunteers can do too. Only the staff see it. Keep it short.</note>
       </trans-unit>
       <trans-unit id="task.notDone">
         <source>Not done</source>
@@ -469,6 +453,54 @@
       <trans-unit id="task.overdue">
         <source>Overdue</source>
         <note>Red label on a task: the time to do it has passed. Keep it short.</note>
+      </trans-unit>
+      <trans-unit id="task.owner">
+        <source>Taken by {name}</source>
+        <note>On a task: the person who does it or did it. {name} is the name of the person.</note>
+      </trans-unit>
+      <trans-unit id="task.ownerIsYou">
+        <source>Your task</source>
+        <note>On a task that the user took.</note>
+      </trans-unit>
+      <trans-unit id="task.ownerNotSaved">
+        <source>The change was not saved. Check the internet connection.</source>
+        <note>Message after the user took a task, returned it or released it. Nothing has changed.</note>
+      </trans-unit>
+      <trans-unit id="task.release">
+        <source>Release task</source>
+        <note>Button on a task that another person took, and the title of the panel that it opens. The task becomes free, and everyone who can do it can take it.</note>
+      </trans-unit>
+      <trans-unit id="task.releaseDoseGiven">
+        <source>Yes, it was given</source>
+        <note>Answer to "Was the dose given?".</note>
+      </trans-unit>
+      <trans-unit id="task.releaseDoseGivenDescription">
+        <source>The task is saved as done.</source>
+        <note>Explains the answer "Yes, it was given".</note>
+      </trans-unit>
+      <trans-unit id="task.releaseDoseNotGiven">
+        <source>No, I asked and it was not given</source>
+        <note>Answer to "Was the dose given?". The user has asked the person who took the task.</note>
+      </trans-unit>
+      <trans-unit id="task.releaseDoseNotGivenDescription">
+        <source>The task becomes free for others.</source>
+        <note>Explains the answer "No, I asked and it was not given".</note>
+      </trans-unit>
+      <trans-unit id="task.releaseDoseQuestion">
+        <source>Was the dose given?</source>
+        <note>In the panel "Release task" for a medicine: a question with two answers. A dose: the amount of a medicine for one time.</note>
+      </trans-unit>
+      <trans-unit id="task.releaseDoseWarning">
+        <source>Ask {name} first. A second dose can be dangerous. You are responsible if you release this task.</source>
+        <note>In the panel "Release task" for a medicine. {name} is the person who took the task.</note>
+      </trans-unit>
+      <trans-unit id="task.releaseWarning">
+        <source>Talk to {name} first. You are responsible if you release this task.</source>
+        <note>In the panel "Release task". {name} is the person who took the task.</note>
+      </trans-unit>
+      <trans-unit id="task.released">
+        <source>Task released</source>
+        <note>Short message after the user released a task of another person. The button "Undo" is next to it.</note>
       </trans-unit>
       <trans-unit id="task.removeResult">
         <source>Remove the result</source>
@@ -502,6 +534,14 @@
         <source>The situation has changed, so it no longer needs to be done.</source>
         <note>Explains the result "Not needed".</note>
       </trans-unit>
+      <trans-unit id="task.return">
+        <source>Return task</source>
+        <note>Button on a task that the user took: the user does not want to do it. The task becomes free, and another person can take it. Keep it short.</note>
+      </trans-unit>
+      <trans-unit id="task.returned">
+        <source>Task returned</source>
+        <note>Short message after the user returned a task. The button "Undo" is next to it.</note>
+      </trans-unit>
       <trans-unit id="task.saved.cannotBeDone">
         <source>Saved: cannot be done</source>
         <note>Short message after the user recorded this result. The button "Undo" is next to it.</note>
@@ -517,6 +557,14 @@
       <trans-unit id="task.saved.removed">
         <source>Result removed</source>
         <note>Short message after the user removed the result of a task. The button "Undo" is next to it.</note>
+      </trans-unit>
+      <trans-unit id="task.take">
+        <source>Take task</source>
+        <note>Button on a free task: the user is going to do it, now or later.</note>
+      </trans-unit>
+      <trans-unit id="task.taken">
+        <source>Task taken</source>
+        <note>Short message after the user took a task. The button "Undo" is next to it.</note>
       </trans-unit>
       <trans-unit id="task.type.cleaning">
         <source>Clean</source>
@@ -534,6 +582,10 @@
         <source>Do the laundry</source>
         <note>Name of a task: wash blankets and towels in a washing machine.</note>
       </trans-unit>
+      <trans-unit id="task.type.medication">
+        <source>Give medicine</source>
+        <note>Name of a task: give a medicine to an animal.</note>
+      </trans-unit>
       <trans-unit id="task.type.play">
         <source>Play</source>
         <note>Name of a task: play with an animal.</note>
@@ -541,6 +593,26 @@
       <trans-unit id="task.type.walk">
         <source>Walk</source>
         <note>Name of a task: go outside with a dog on a leash.</note>
+      </trans-unit>
+      <trans-unit id="tasks.allFinished">
+        <source>All tasks are finished. Thank you!</source>
+        <note>Line above the tasks when every task has a result.</note>
+      </trans-unit>
+      <trans-unit id="tasks.cannotBeDone">
+        <source>Cannot be done: {count, number}</source>
+        <note>Under the progress of the tasks: the number of tasks that were impossible to do.</note>
+      </trans-unit>
+      <trans-unit id="tasks.notNeeded">
+        <source>Not needed: {count, number}</source>
+        <note>Under the progress of the tasks: the number of tasks that nobody had to do.</note>
+      </trans-unit>
+      <trans-unit id="tasks.overdue">
+        <source>{count, plural, one {# task is overdue} other {# tasks are overdue}}</source>
+        <note>Red message above the tasks. Overdue: the time to do the task has passed.</note>
+      </trans-unit>
+      <trans-unit id="tasks.progress">
+        <source>{finished, number} of {total, number} tasks finished</source>
+        <note>Line above the tasks. A finished task has any result: done, not needed or cannot be done.</note>
       </trans-unit>
     </body>
   </file>

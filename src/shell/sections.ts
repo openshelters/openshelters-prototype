@@ -1,5 +1,4 @@
 import {
-  CalendarCheck,
   ClipboardPlus,
   House,
   LifeBuoy,
@@ -12,7 +11,6 @@ import type { Role } from '@/shell/role'
 
 /** All sections of the app. The name of each one is the text `section.<id>`. */
 export const sections = {
-  shift: { path: '/shift', Icon: CalendarCheck },
   home: { path: '/home', Icon: House },
   animals: { path: '/animals', Icon: PawPrint },
   tasks: { path: '/tasks', Icon: SquareCheckBig },
@@ -32,13 +30,13 @@ type RoleNavigation = {
   start: SectionId
 }
 
-// docs/milestone-1.md → Sections. The role changes only the navigation: every
+// docs/ui_rules.md → Phone ergonomics. The role changes only the navigation: every
 // page opens for every role.
 export const navigation: Record<Role, RoleNavigation> = {
   volunteer: {
-    main: ['shift', 'animals', 'help'],
+    main: ['tasks', 'animals', 'help'],
     other: ['board'],
-    start: 'shift',
+    start: 'tasks',
   },
   staff: {
     main: ['home', 'animals', 'tasks', 'meds'],
