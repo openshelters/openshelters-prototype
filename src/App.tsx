@@ -1,7 +1,10 @@
 import { createBrowserRouter } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
+import { Toaster } from '@/components/Toaster'
 import { ComingSoonPage } from '@/pages/ComingSoonPage'
 import { ErrorPage } from '@/pages/ErrorPage'
+import { ExampleNestedPage } from '@/pages/ExampleNestedPage'
+import { ExamplesPage } from '@/pages/ExamplesPage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
 import { StartPage } from '@/pages/StartPage'
 import { AppShell } from '@/shell/AppShell'
@@ -37,6 +40,11 @@ const router = createBrowserRouter([
             path: sections[section].path,
             element: <ComingSoonPage section={section} />,
           })),
+          {
+            path: '/examples',
+            Component: ExamplesPage,
+            children: [{ path: 'nested', Component: ExampleNestedPage }],
+          },
           // Every other address.
           { path: '*', Component: NotFoundPage },
         ],
@@ -49,6 +57,7 @@ export function App() {
   return (
     <RoleProvider>
       <RouterProvider router={router} />
+      <Toaster />
     </RoleProvider>
   )
 }

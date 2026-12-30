@@ -79,16 +79,17 @@ export function NavItemButton(props: ComponentProps<typeof PlainButton>) {
 export function SectionLink({
   section,
   layout,
-  onClick,
+  replace,
 }: {
   section: SectionId
   layout: 'column' | 'row'
-  onClick?: () => void
+  /** For a link inside a sheet: see useSheet(). */
+  replace?: boolean
 }) {
   const { t } = useTranslation()
   const { path, Icon } = sections[section]
   return (
-    <NavItemLink to={path} layout={layout} onClick={onClick}>
+    <NavItemLink to={path} layout={layout} replace={replace}>
       <Icon />
       {t(`section.${section}`)}
     </NavItemLink>

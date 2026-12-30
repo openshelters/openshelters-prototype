@@ -2,6 +2,7 @@ import { Flex, Grid, Heading, HStack, Image, Stack } from '@chakra-ui/react'
 import { LayoutGrid, SlidersHorizontal } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { matchPath, useLocation } from 'react-router'
+import { bottomBarRef } from '@/components/barHeight'
 import { NavItemButton, SectionLink } from '@/shell/NavItem'
 import { useRole } from '@/shell/role'
 import { navigation, sections } from '@/shell/sections'
@@ -15,6 +16,8 @@ export function BottomBar({ onOpenMenu }: { onOpenMenu: () => void }) {
   const { main } = navigation[useRole().role]
   return (
     <Grid
+      ref={bottomBarRef}
+      data-bottom-bar
       as="nav"
       aria-label={t('navigation.label')}
       hideFrom="md"

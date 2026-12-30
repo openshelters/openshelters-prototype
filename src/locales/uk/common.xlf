@@ -26,6 +26,34 @@
         <source>Close</source>
         <target state="needs-review-translation">Закрити</target>
       </trans-unit>
+      <trans-unit id="action.back">
+        <source>Back</source>
+        <target state="needs-review-translation">Назад</target>
+      </trans-unit>
+      <trans-unit id="action.cancel">
+        <source>Cancel</source>
+        <target state="needs-review-translation">Скасувати</target>
+      </trans-unit>
+      <trans-unit id="action.delete">
+        <source>Delete</source>
+        <target state="needs-review-translation">Видалити</target>
+      </trans-unit>
+      <trans-unit id="action.more">
+        <source>More</source>
+        <target state="needs-review-translation">Ще</target>
+      </trans-unit>
+      <trans-unit id="action.reset">
+        <source>Reset</source>
+        <target state="needs-review-translation">Очистити</target>
+      </trans-unit>
+      <trans-unit id="action.save">
+        <source>Save</source>
+        <target state="needs-review-translation">Зберегти</target>
+      </trans-unit>
+      <trans-unit id="action.undo">
+        <source>Undo</source>
+        <target state="needs-review-translation">Скасувати</target>
+      </trans-unit>
       <trans-unit id="colorMode.label">
         <source>Color mode</source>
         <target state="needs-review-translation">Режим кольорів</target>
@@ -61,6 +89,10 @@
       <trans-unit id="demo.latestVersionFailed">
         <source>The app was not updated. Check the internet connection and try again.</source>
         <target state="needs-review-translation">Застосунок не оновлено. Перевірте з’єднання з інтернетом і спробуйте ще раз.</target>
+      </trans-unit>
+      <trans-unit id="draft.deleted">
+        <source>Text removed</source>
+        <target state="needs-review-translation">Текст прибрано</target>
       </trans-unit>
       <trans-unit id="error.title">
         <source>Something went wrong</source>
@@ -113,6 +145,90 @@
       <trans-unit id="example.information">
         <source>The shelter opens later tomorrow.</source>
         <target state="needs-review-translation">Завтра притулок відкриється пізніше.</target>
+      </trans-unit>
+      <trans-unit id="example.title">
+        <source>Examples</source>
+        <target state="needs-review-translation">Приклади</target>
+      </trans-unit>
+      <trans-unit id="example.description">
+        <source>This page shows parts of the app before the real screens are ready.</source>
+        <target state="needs-review-translation">Ця сторінка показує частини застосунку, поки справжні екрани ще не готові.</target>
+      </trans-unit>
+      <trans-unit id="example.openNested">
+        <source>Screen of one animal</source>
+        <target state="needs-review-translation">Екран однієї тварини</target>
+      </trans-unit>
+      <trans-unit id="example.openFull">
+        <source>Panel with full height</source>
+        <target state="needs-review-translation">Панель на всю висоту</target>
+      </trans-unit>
+      <trans-unit id="example.addOne">
+        <source>Add one. Now: {count, number}</source>
+        <target state="needs-review-translation">Додати один. Зараз: {count, number}</target>
+      </trans-unit>
+      <trans-unit id="example.added">
+        <source>One added</source>
+        <target state="needs-review-translation">Додано один</target>
+      </trans-unit>
+      <trans-unit id="example.causeError">
+        <source>Cause an error</source>
+        <target state="needs-review-translation">Викликати помилку</target>
+      </trans-unit>
+      <trans-unit id="example.text">
+        <source>This text is only an example. It makes the page long, so that you can scroll it.</source>
+        <target state="needs-review-translation">Цей текст — лише приклад. Він робить сторінку довгою, щоб її можна було прокрутити.</target>
+      </trans-unit>
+      <trans-unit id="example.allergy">
+        <source>Allergy: chicken</source>
+        <target state="needs-review-translation">Алергія: курка</target>
+      </trans-unit>
+      <trans-unit id="example.bites">
+        <source>Bites</source>
+        <target state="needs-review-translation">Кусається</target>
+      </trans-unit>
+      <trans-unit id="example.status.available">
+        <source>Ready for adoption</source>
+        <target state="needs-review-translation">Готовий до адопції</target>
+      </trans-unit>
+      <trans-unit id="example.status.quarantine">
+        <source>In quarantine</source>
+        <target state="needs-review-translation">На карантині</target>
+      </trans-unit>
+      <trans-unit id="example.status.adopted">
+        <source>Adopted</source>
+        <target state="needs-review-translation">Прилаштований</target>
+      </trans-unit>
+      <trans-unit id="example.changeStatus">
+        <source>Change status</source>
+        <target state="needs-review-translation">Змінити статус</target>
+      </trans-unit>
+      <trans-unit id="example.statusChanged">
+        <source>Status changed</source>
+        <target state="needs-review-translation">Статус змінено</target>
+      </trans-unit>
+      <trans-unit id="example.addNote">
+        <source>Add note</source>
+        <target state="needs-review-translation">Додати нотатку</target>
+      </trans-unit>
+      <trans-unit id="example.note">
+        <source>Note</source>
+        <target state="needs-review-translation">Нотатка</target>
+      </trans-unit>
+      <trans-unit id="example.noteSaved">
+        <source>Note saved</source>
+        <target state="needs-review-translation">Нотатку збережено</target>
+      </trans-unit>
+      <trans-unit id="example.deleteNotes">
+        <source>Delete all notes</source>
+        <target state="needs-review-translation">Видалити всі нотатки</target>
+      </trans-unit>
+      <trans-unit id="example.deleteWarning">
+        <source>All notes on this page will be deleted. You cannot undo this.</source>
+        <target state="needs-review-translation">Усі нотатки на цій сторінці буде видалено. Цю дію не можна скасувати.</target>
+      </trans-unit>
+      <trans-unit id="example.notesDeleted">
+        <source>Notes deleted</source>
+        <target state="needs-review-translation">Нотатки видалено</target>
       </trans-unit>
       <trans-unit id="language.label">
         <source>Language</source>

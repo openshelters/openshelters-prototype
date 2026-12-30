@@ -11,6 +11,8 @@ const routes = [
   { name: 'intake', path: '/intake' },
   { name: 'board', path: '/board' },
   { name: 'help', path: '/help' },
+  { name: 'examples', path: '/examples' },
+  { name: 'examples-nested', path: '/examples/nested' },
   { name: 'not-found', path: '/no-such-page' },
 ]
 
@@ -37,7 +39,8 @@ for (const { name, path } of routes) {
       )
 
       await page.goto(path)
-      await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+      // A desktop shows a list and its nested screen: two headings.
+      await expect(page.getByRole('heading', { level: 1 }).last()).toBeVisible()
       await expect(page.locator('html')).toHaveAttribute('lang', code)
       await expect(page.locator('html')).toHaveAttribute('dir', dir)
       await page.screenshot({

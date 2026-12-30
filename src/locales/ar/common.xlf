@@ -26,6 +26,34 @@
         <source>Close</source>
         <target state="needs-review-translation">إغلاق</target>
       </trans-unit>
+      <trans-unit id="action.back">
+        <source>Back</source>
+        <target state="needs-review-translation">رجوع</target>
+      </trans-unit>
+      <trans-unit id="action.cancel">
+        <source>Cancel</source>
+        <target state="needs-review-translation">إلغاء</target>
+      </trans-unit>
+      <trans-unit id="action.delete">
+        <source>Delete</source>
+        <target state="needs-review-translation">حذف</target>
+      </trans-unit>
+      <trans-unit id="action.more">
+        <source>More</source>
+        <target state="needs-review-translation">المزيد</target>
+      </trans-unit>
+      <trans-unit id="action.reset">
+        <source>Reset</source>
+        <target state="needs-review-translation">مسح</target>
+      </trans-unit>
+      <trans-unit id="action.save">
+        <source>Save</source>
+        <target state="needs-review-translation">حفظ</target>
+      </trans-unit>
+      <trans-unit id="action.undo">
+        <source>Undo</source>
+        <target state="needs-review-translation">تراجع</target>
+      </trans-unit>
       <trans-unit id="colorMode.label">
         <source>Color mode</source>
         <target state="needs-review-translation">وضع الألوان</target>
@@ -61,6 +89,10 @@
       <trans-unit id="demo.latestVersionFailed">
         <source>The app was not updated. Check the internet connection and try again.</source>
         <target state="needs-review-translation">لم يتم تحديث التطبيق. تحقق من الاتصال بالإنترنت وحاول مرة أخرى.</target>
+      </trans-unit>
+      <trans-unit id="draft.deleted">
+        <source>Text removed</source>
+        <target state="needs-review-translation">تمت إزالة النص</target>
       </trans-unit>
       <trans-unit id="error.title">
         <source>Something went wrong</source>
@@ -113,6 +145,90 @@
       <trans-unit id="example.information">
         <source>The shelter opens later tomorrow.</source>
         <target state="needs-review-translation">سيفتح الملجأ غدًا في وقت متأخر عن المعتاد.</target>
+      </trans-unit>
+      <trans-unit id="example.title">
+        <source>Examples</source>
+        <target state="needs-review-translation">أمثلة</target>
+      </trans-unit>
+      <trans-unit id="example.description">
+        <source>This page shows parts of the app before the real screens are ready.</source>
+        <target state="needs-review-translation">تعرض هذه الصفحة أجزاء من التطبيق قبل أن تصبح الشاشات الحقيقية جاهزة.</target>
+      </trans-unit>
+      <trans-unit id="example.openNested">
+        <source>Screen of one animal</source>
+        <target state="needs-review-translation">شاشة حيوان واحد</target>
+      </trans-unit>
+      <trans-unit id="example.openFull">
+        <source>Panel with full height</source>
+        <target state="needs-review-translation">لوحة بالارتفاع الكامل</target>
+      </trans-unit>
+      <trans-unit id="example.addOne">
+        <source>Add one. Now: {count, number}</source>
+        <target state="needs-review-translation">إضافة واحد. الآن: {count, number}</target>
+      </trans-unit>
+      <trans-unit id="example.added">
+        <source>One added</source>
+        <target state="needs-review-translation">تمت إضافة واحد</target>
+      </trans-unit>
+      <trans-unit id="example.causeError">
+        <source>Cause an error</source>
+        <target state="needs-review-translation">إحداث خطأ</target>
+      </trans-unit>
+      <trans-unit id="example.text">
+        <source>This text is only an example. It makes the page long, so that you can scroll it.</source>
+        <target state="needs-review-translation">هذا النص مجرد مثال. وهو يجعل الصفحة طويلة حتى تتمكن من تمريرها.</target>
+      </trans-unit>
+      <trans-unit id="example.allergy">
+        <source>Allergy: chicken</source>
+        <target state="needs-review-translation">حساسية: الدجاج</target>
+      </trans-unit>
+      <trans-unit id="example.bites">
+        <source>Bites</source>
+        <target state="needs-review-translation">يعض</target>
+      </trans-unit>
+      <trans-unit id="example.status.available">
+        <source>Ready for adoption</source>
+        <target state="needs-review-translation">جاهز للتبني</target>
+      </trans-unit>
+      <trans-unit id="example.status.quarantine">
+        <source>In quarantine</source>
+        <target state="needs-review-translation">في الحجر الصحي</target>
+      </trans-unit>
+      <trans-unit id="example.status.adopted">
+        <source>Adopted</source>
+        <target state="needs-review-translation">تم تبنيه</target>
+      </trans-unit>
+      <trans-unit id="example.changeStatus">
+        <source>Change status</source>
+        <target state="needs-review-translation">تغيير الحالة</target>
+      </trans-unit>
+      <trans-unit id="example.statusChanged">
+        <source>Status changed</source>
+        <target state="needs-review-translation">تم تغيير الحالة</target>
+      </trans-unit>
+      <trans-unit id="example.addNote">
+        <source>Add note</source>
+        <target state="needs-review-translation">إضافة ملاحظة</target>
+      </trans-unit>
+      <trans-unit id="example.note">
+        <source>Note</source>
+        <target state="needs-review-translation">ملاحظة</target>
+      </trans-unit>
+      <trans-unit id="example.noteSaved">
+        <source>Note saved</source>
+        <target state="needs-review-translation">تم حفظ الملاحظة</target>
+      </trans-unit>
+      <trans-unit id="example.deleteNotes">
+        <source>Delete all notes</source>
+        <target state="needs-review-translation">حذف كل الملاحظات</target>
+      </trans-unit>
+      <trans-unit id="example.deleteWarning">
+        <source>All notes on this page will be deleted. You cannot undo this.</source>
+        <target state="needs-review-translation">سيتم حذف كل الملاحظات في هذه الصفحة. لا يمكن التراجع عن هذا الإجراء.</target>
+      </trans-unit>
+      <trans-unit id="example.notesDeleted">
+        <source>Notes deleted</source>
+        <target state="needs-review-translation">تم حذف الملاحظات</target>
       </trans-unit>
       <trans-unit id="language.label">
         <source>Language</source>
