@@ -12,8 +12,10 @@ import { ColorModeSelect } from '@/theme/ColorModeSelect'
 /** The content of the demo panel. */
 export function DemoSettings({
   onRoleChange,
+  onResetData,
 }: {
   onRoleChange: (role: Role) => void
+  onResetData: () => void
 }) {
   const { t } = useTranslation()
   const { role } = useRole()
@@ -22,6 +24,13 @@ export function DemoSettings({
       <Text color="fg.muted">{t('demo.description')}</Text>
       {/* At the top: visible without a scroll. */}
       <ResetSettingsButton onRoleChange={onRoleChange} />
+      <Button
+        variant="outline"
+        size={{ base: 'lg', md: 'md', _pointerCoarse: 'lg' }}
+        onClick={onResetData}
+      >
+        {t('resetData.open')}
+      </Button>
       <SelectField
         label={t('role.label')}
         value={role}

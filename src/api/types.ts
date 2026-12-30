@@ -12,10 +12,26 @@ export type Person = {
   email: string
 }
 
+/** The allergens with a name in every language: the text `allergen.<name>`. */
+export type Allergen =
+  | 'beef'
+  | 'chicken'
+  | 'corn'
+  | 'dairy'
+  | 'egg'
+  | 'fish'
+  | 'insectStings'
+  | 'lamb'
+  | 'pork'
+  | 'soy'
+  | 'wheat'
+
 /** What can harm the animal or people. Shown by SafetyWarnings.tsx. */
 export type SafetyWarning =
   | { type: 'bites' }
-  | { type: 'allergy'; allergen: string }
+  | { type: 'allergy'; allergen: Allergen }
+  /** Not in the list, for example a drug: `name` stays as a person typed it. */
+  | { type: 'allergy'; allergen: 'other'; name: string }
   | { type: 'quarantine' }
 
 export const animalStatuses = ['inShelter', 'inFoster', 'adopted'] as const
@@ -37,4 +53,20 @@ export type Animal = {
   /** The address of the photo. A new animal can have none. */
   photo: string | null
   warnings: SafetyWarning[]
+  /** Answers questions about the animal, also after an adoption. */
+  responsible: Person
 }
+
+/** What happened to an animal. A note is the only event with a typed text. */
+export type HistoryEvent = {
+  id: string
+  /** Date and time in the ISO format. */
+  createdAt: string
+  author: Person
+} & (
+  | { type: 'note'; text: string }
+  | { type: 'arrived' }
+  | { type: 'moved'; cage: string }
+  | { type: 'wentToFoster'; foster: Person }
+  | { type: 'adopted' }
+)

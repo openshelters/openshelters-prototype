@@ -9,6 +9,7 @@ import { ComingSoonPage } from '@/pages/ComingSoonPage'
 import { ErrorPage } from '@/pages/ErrorPage'
 import { ExampleNestedPage } from '@/pages/ExampleNestedPage'
 import { ExamplesPage } from '@/pages/ExamplesPage'
+import { MedicalRecordPage } from '@/pages/MedicalRecordPage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
 import { StartPage } from '@/pages/StartPage'
 import { AppShell } from '@/shell/AppShell'
@@ -46,7 +47,13 @@ const router = createBrowserRouter([
           {
             path: sections.animals.path,
             Component: AnimalsPage,
-            children: [{ path: ':animalId', Component: AnimalPage }],
+            children: [
+              { path: ':animalId', Component: AnimalPage },
+              {
+                path: ':animalId/medical-record',
+                Component: MedicalRecordPage,
+              },
+            ],
           },
           {
             path: '/examples',

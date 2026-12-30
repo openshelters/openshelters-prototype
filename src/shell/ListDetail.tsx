@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Flex } from '@chakra-ui/react'
-import { useOutlet } from 'react-router'
+import { useLocation, useOutlet } from 'react-router'
 
 /**
  * A list and the nested screen of its selected item. A desktop shows them next
@@ -19,6 +19,7 @@ export function ListDetail({
   emptyDetail?: ReactNode
 }) {
   const detail = useOutlet()
+  const { pathname } = useLocation()
   return (
     <Flex as="main" flex="1" minW="0">
       {/* Hidden, not removed: the list keeps its search and filters. */}
@@ -37,6 +38,9 @@ export function ListDetail({
       </Flex>
       {(detail ?? emptyDetail) && (
         <Flex
+          // A new item opens at its top, where its safety warnings are, and
+          // with its own state.
+          key={pathname}
           flex="1"
           minW="0"
           hideBelow={detail ? undefined : 'xl'}

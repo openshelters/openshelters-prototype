@@ -16,6 +16,17 @@ const icons = {
 export function SafetyWarnings({ warnings }: { warnings: SafetyWarning[] }) {
   const { t } = useTranslation()
   if (warnings.length === 0) return null
+
+  const getLabel = (warning: SafetyWarning) => {
+    if (warning.type !== 'allergy') return t(`animal.${warning.type}`)
+    return t('animal.allergy', {
+      allergen:
+        warning.allergen === 'other'
+          ? warning.name
+          : t(`allergen.${warning.allergen}`),
+    })
+  }
+
   return (
     <Wrap gap="1.5">
       {warnings.map((warning, index) => {
@@ -33,10 +44,22 @@ export function SafetyWarnings({ warnings }: { warnings: SafetyWarning[] }) {
             overflowWrap="anywhere"
           >
             <Icon size="16" />
-            {t(`animal.${warning.type}`, warning)}
+            {getLabel(warning)}
           </Badge>
         )
       })}
     </Wrap>
   )
+}
+
+/** Only the icons, one of each type, for the one-line header of a screen. */
+export function SafetyWarningIcons({
+  warnings,
+}: {
+  warnings: SafetyWarning[]
+}) {
+  return [...new Set(warnings.map(({ type }) => type))].map((type) => {
+    const Icon = icons[type]
+    return <Icon key={type} size="20" />
+  })
 }

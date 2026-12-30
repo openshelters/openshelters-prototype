@@ -13,3 +13,6 @@ export const people = {
   olha: person('olha', 'Olha Kovalenko'),
   omar: person('omar', 'Omar Haddad'),
 }
+
+/** The person who uses the app: the author of every new note. */
+export const currentUser = people.james

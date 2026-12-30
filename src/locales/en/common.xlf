@@ -54,6 +54,50 @@
         <source>Undo</source>
         <note>Button in a short message: cancels the last action. Keep it short.</note>
       </trans-unit>
+      <trans-unit id="allergen.beef">
+        <source>beef</source>
+        <note>A food allergen in a safety warning, after “Allergy:”. Meat of cows.</note>
+      </trans-unit>
+      <trans-unit id="allergen.chicken">
+        <source>chicken</source>
+        <note>A food allergen in a safety warning, after “Allergy:”. Meat of chickens, not the bird.</note>
+      </trans-unit>
+      <trans-unit id="allergen.corn">
+        <source>corn</source>
+        <note>A food allergen in a safety warning, after “Allergy:”.</note>
+      </trans-unit>
+      <trans-unit id="allergen.dairy">
+        <source>milk products</source>
+        <note>A food allergen in a safety warning, after “Allergy:”. Milk and food made from milk.</note>
+      </trans-unit>
+      <trans-unit id="allergen.egg">
+        <source>eggs</source>
+        <note>A food allergen in a safety warning, after “Allergy:”.</note>
+      </trans-unit>
+      <trans-unit id="allergen.fish">
+        <source>fish</source>
+        <note>A food allergen in a safety warning, after “Allergy:”.</note>
+      </trans-unit>
+      <trans-unit id="allergen.insectStings">
+        <source>insect stings</source>
+        <note>An allergen in a safety warning, after “Allergy:”. Stings of bees, wasps and similar insects.</note>
+      </trans-unit>
+      <trans-unit id="allergen.lamb">
+        <source>lamb</source>
+        <note>A food allergen in a safety warning, after “Allergy:”. Meat of sheep.</note>
+      </trans-unit>
+      <trans-unit id="allergen.pork">
+        <source>pork</source>
+        <note>A food allergen in a safety warning, after “Allergy:”. Meat of pigs.</note>
+      </trans-unit>
+      <trans-unit id="allergen.soy">
+        <source>soy</source>
+        <note>A food allergen in a safety warning, after “Allergy:”.</note>
+      </trans-unit>
+      <trans-unit id="allergen.wheat">
+        <source>wheat</source>
+        <note>A food allergen in a safety warning, after “Allergy:”.</note>
+      </trans-unit>
       <trans-unit id="animal.allergy">
         <source>Allergy: {allergen}</source>
         <note>Warning about an animal that must not eat something. {allergen} is that food, as the staff typed it. Keep it short: it is a label.</note>
@@ -66,6 +110,14 @@
         <source>Cage {cage}</source>
         <note>The place of an animal in the shelter. {cage} is the code of the cage, for example A3.</note>
       </trans-unit>
+      <trans-unit id="animal.cageLabel">
+        <source>Cage</source>
+        <note>Label before the code of the cage of an animal, for example A3.</note>
+      </trans-unit>
+      <trans-unit id="animal.foster">
+        <source>Foster carer</source>
+        <note>Label before the name of the person who takes care of the animal at home for some time.</note>
+      </trans-unit>
       <trans-unit id="animal.notFound">
         <source>There is no animal at this address. Go back and find it in the list.</source>
         <note>Text under "Page not found" when the address of an animal is wrong.</note>
@@ -73,6 +125,10 @@
       <trans-unit id="animal.quarantine">
         <source>Quarantine</source>
         <note>Warning about an animal that lives apart from other animals because of a possible illness. Keep it short: it is a label.</note>
+      </trans-unit>
+      <trans-unit id="animal.responsible">
+        <source>Responsible person</source>
+        <note>Label before the name of the person who answers questions about the animal.</note>
       </trans-unit>
       <trans-unit id="animal.status.adopted">
         <source>Adopted</source>
@@ -334,9 +390,41 @@
         <source>Filter</source>
         <note>Button that opens the filters of a list, and the title of the panel with them. Keep it short.</note>
       </trans-unit>
+      <trans-unit id="history.title">
+        <source>History</source>
+        <note>Heading above the list of everything that happened to the animal.</note>
+      </trans-unit>
+      <trans-unit id="history.adopted">
+        <source>Adopted</source>
+        <note>An event in the history of an animal: it got a new home.</note>
+      </trans-unit>
+      <trans-unit id="history.arrived">
+        <source>Arrived at the shelter</source>
+        <note>An event in the history of an animal.</note>
+      </trans-unit>
+      <trans-unit id="history.info">
+        <source>{date}, {time} · {name}</source>
+        <note>Under an event in the history. {date} and {time} say when it happened, {name} is the person who recorded it.</note>
+      </trans-unit>
+      <trans-unit id="history.moved">
+        <source>Moved to cage {cage}</source>
+        <note>An event in the history of an animal. {cage} is a code, for example A3.</note>
+      </trans-unit>
+      <trans-unit id="history.note">
+        <source>Note</source>
+        <note>An event in the history of an animal: a person wrote a note. The text of the note is under it.</note>
+      </trans-unit>
+      <trans-unit id="history.wentToFoster">
+        <source>Went to foster care: {name}</source>
+        <note>An event in the history of an animal. {name} is the person who takes care of it at home for some time.</note>
+      </trans-unit>
       <trans-unit id="language.label">
         <source>Language</source>
         <note>Label of the field where the user chooses the language of the app.</note>
+      </trans-unit>
+      <trans-unit id="medicalRecord.title">
+        <source>Medical record</source>
+        <note>Title of the page with the health information of one animal, and the link to it.</note>
       </trans-unit>
       <trans-unit id="medication.overdueDoses">
         <source>{count, plural, =0 {No overdue doses} one {# dose is overdue} other {# doses are overdue}}</source>
@@ -350,6 +438,26 @@
         <source>Main navigation</source>
         <note>Name of the bar with the sections of the app. Only screen readers read it.</note>
       </trans-unit>
+      <trans-unit id="note.add">
+        <source>Add note</source>
+        <note>Button that opens the form for a note about an animal, and the title of the form.</note>
+      </trans-unit>
+      <trans-unit id="note.label">
+        <source>Note</source>
+        <note>Label of the text field for a note about an animal.</note>
+      </trans-unit>
+      <trans-unit id="note.notDeleted">
+        <source>The note was not removed. Check the internet connection.</source>
+        <note>Message after Undo did not work. The note is still in the history.</note>
+      </trans-unit>
+      <trans-unit id="note.notSent">
+        <source>The note was not sent. Your text is saved on this device. Check the internet connection and try again.</source>
+        <note>Message in the form for a note.</note>
+      </trans-unit>
+      <trans-unit id="note.saved">
+        <source>Note saved</source>
+        <note>Short message after the user saved a note. Next to it is the Undo button.</note>
+      </trans-unit>
       <trans-unit id="notFound.title">
         <source>Page not found</source>
         <note>Title of the page that opens when the address in the browser is wrong.</note>
@@ -361,6 +469,26 @@
       <trans-unit id="notFound.openStart">
         <source>Open the start page</source>
         <note>Button on the page "Page not found".</note>
+      </trans-unit>
+      <trans-unit id="resetData.open">
+        <source>Reset demo data</source>
+        <note>Button in the demo panel. It opens the question resetData.title.</note>
+      </trans-unit>
+      <trans-unit id="resetData.title">
+        <source>Reset demo data?</source>
+        <note>Title of the question before the data is reset.</note>
+      </trans-unit>
+      <trans-unit id="resetData.confirm">
+        <source>Reset</source>
+        <note>Red button under the question resetData.title.</note>
+      </trans-unit>
+      <trans-unit id="resetData.description">
+        <source>Everything that was added or changed in the demo will be deleted, also text that is not sent. You cannot undo this. The role, language and colors stay.</source>
+        <note>Text of the question before the data is reset.</note>
+      </trans-unit>
+      <trans-unit id="resetData.done">
+        <source>Demo data reset</source>
+        <note>Short message after the data was reset.</note>
       </trans-unit>
       <trans-unit id="role.label">
         <source>Role</source>
