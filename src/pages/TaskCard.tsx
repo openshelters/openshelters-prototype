@@ -13,7 +13,6 @@ import {
 } from '@chakra-ui/react'
 import {
   Check,
-  ClockAlert,
   Footprints,
   HandHeart,
   MapPin,
@@ -42,9 +41,11 @@ import { useSheet } from '@/components/useSheet'
 import { useFormat } from '@/i18n/format'
 import { AnimalPhoto } from '@/pages/AnimalPhoto'
 import { taskButtonStyle } from '@/pages/taskButtonStyle'
+import { TaskAlertLabel } from '@/pages/TaskAlertLabel'
 import { TaskReleaseSheet } from '@/pages/TaskReleaseSheet'
 import { TaskResultLabel } from '@/pages/TaskResultLabel'
 import { TaskResultSheet, type ResultChoice } from '@/pages/TaskResultSheet'
+import type { TaskAlert } from '@/pages/taskAlerts'
 import { useChangeTaskOwner } from '@/pages/useChangeTaskOwner'
 import { useRole } from '@/shell/role'
 
@@ -58,6 +59,12 @@ const icons = {
   walk: Footprints,
 }
 
+const borderColors = {
+  overdue: 'border.error',
+  urgent: 'border.warning',
+  late: undefined,
+}
+
 const resultChoices: ResultChoice[] = [...taskResultTypes, 'removed']
 
 /**
@@ -67,11 +74,14 @@ const resultChoices: ResultChoice[] = [...taskResultTypes, 'removed']
 export function TaskCard({
   task,
   user,
-  isOverdue,
+  alert,
+  isLinked,
 }: {
   task: Task
   user: Person
-  isOverdue: boolean
+  alert: TaskAlert | null
+  /** The user has opened the task from a notification. */
+  isLinked: boolean
 }) {
   const { t } = useTranslation()
   const { formatTime } = useFormat()
@@ -142,10 +152,16 @@ export function TaskCard({
   return (
     <Card.Root
       as="li"
+      id={id}
+      // Under the search bar of a larger screen.
+      scrollMarginTop={{ base: '4', md: '20' }}
+      outline={isLinked ? '2px solid' : undefined}
+      outlineColor="colorPalette.solid"
+      outlineOffset="2px"
       overflow="hidden"
       aria-labelledby={titleId}
       bg={result ? 'bg.subtle' : undefined}
-      borderColor={isOverdue ? 'border.error' : undefined}
+      borderColor={alert ? borderColors[alert] : undefined}
     >
       {/* Away from the results, so that nobody returns a task by accident. */}
       {takenBy && (
@@ -203,12 +219,7 @@ export function TaskCard({
         <Stack gap="1">
           <HStack gap="2" minH="7" wrap="wrap">
             <Text fontWeight="semibold">{formatTime(new Date(dueAt))}</Text>
-            {isOverdue && (
-              <Badge colorPalette="red" size="lg" variant="surface">
-                <ClockAlert size="16" />
-                {t('task.overdue')}
-              </Badge>
-            )}
+            {alert && <TaskAlertLabel alert={alert} />}
             {role === 'staff' && task.isForVolunteers && (
               <Badge size="lg" variant="outline">
                 <HandHeart size="16" />

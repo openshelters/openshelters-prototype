@@ -41,7 +41,11 @@ export default defineConfig({
         ],
       },
       // The fonts and the photos are needed without a network too.
-      workbox: { globPatterns: ['**/*.{js,css,html,svg,ico,woff2,webp}'] },
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,svg,ico,woff2,webp}'],
+        // Opens the app when the user taps a notification.
+        importScripts: ['notification-click.js'],
+      },
     }),
   ],
   // Makes the "@/..." imports from tsconfig work in Vite and Vitest.

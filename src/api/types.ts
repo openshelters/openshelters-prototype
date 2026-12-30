@@ -81,6 +81,8 @@ export type Task = {
   type: TaskType
   /** The date and time when it must be done, in the ISO format. */
   dueAt: string
+  /** Must not be late, for example a medicine: src/pages/taskAlerts.ts. */
+  isImportant: boolean
   /** A place in the shelter, as the staff typed it. */
   place: string
   /** What is important to know, as the staff typed it. It can be empty. */

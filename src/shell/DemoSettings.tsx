@@ -2,6 +2,7 @@ import { Button, Stack, Text } from '@chakra-ui/react'
 import { useTranslation } from 'react-i18next'
 import { SelectField } from '@/components/SelectField'
 import { LanguageSelect } from '@/i18n/LanguageSelect'
+import { ExampleNotificationButton } from '@/shell/ExampleNotificationButton'
 import { LatestVersionButton } from '@/shell/LatestVersionButton'
 import { ResetSettingsButton } from '@/shell/ResetSettingsButton'
 import { roles, useRole, type Role } from '@/shell/role'
@@ -30,6 +31,7 @@ export function DemoSettings({
       >
         {t('resetData.open')}
       </Button>
+      <ExampleNotificationButton />
       <SelectField
         label={t('role.label')}
         value={role}

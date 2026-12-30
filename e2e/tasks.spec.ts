@@ -18,14 +18,14 @@ const answer = (page: Page, name: string) =>
 test('each result can be set, changed and undone', async ({ page }) => {
   await page.goto('/tasks')
   await expect(page.getByText(/^.2. of .6. tasks finished$/)).toBeVisible()
-  await expect(page.getByText(/^.1. task is overdue$/)).toBeVisible()
+  await expect(page.getByText(/^Late: .1. · Not needed: .1.$/)).toBeVisible()
 
   await button(walk(page), 'Done').click()
   await expect(page.getByText(/^.3. of .6. tasks finished$/)).toBeVisible()
-  await expect(page.getByText(/^.1. task is overdue$/)).toBeHidden()
+  await expect(page.getByText(/^Late: /)).toBeHidden()
   await button(page, 'Undo').click()
   await expect(page.getByText(/^.2. of .6. tasks finished$/)).toBeVisible()
-  await expect(page.getByText(/^.1. task is overdue$/)).toBeVisible()
+  await expect(page.getByText(/^Late: .1./)).toBeVisible()
 
   // A comment is required only for "Cannot be done".
   await button(walk(page), 'Not done').click()
@@ -271,16 +271,16 @@ test('the filters and the search work together', async ({ page }) => {
   await expect(filter(page, /Free tasks.? · .5.$/)).toBeVisible()
   await button(panel(page), 'Reset').click()
   await filter(page, /Your tasks/).click()
-  await filter(page, /Overdue/).click()
+  await filter(page, /Late/).click()
   await panel(page).getByRole('button', { name: /^Show/ }).click()
   await expect(panel(page)).toBeHidden()
   await expect(tasks(page)).toHaveCount(1)
   await expect(walk(page)).toBeVisible()
   await expect(
-    page.getByText(/^Showing .1. of .10. · .+Your tasks.+Overdue/),
+    page.getByText(/^Showing .1. of .10. · .+Your tasks.+Late/),
   ).toBeVisible()
   // The important count is about all tasks.
-  await expect(page.getByText(/^.2. tasks are overdue$/)).toBeVisible()
+  await expect(page.getByText(/^.1. task is overdue$/)).toBeVisible()
 
   await page.getByRole('searchbox').fill('Tom')
   await expect(page.getByText('No tasks found')).toBeVisible()
@@ -320,6 +320,7 @@ test('a result that removes a task from the filter can be saved and can fail', a
   await openAsStaff(page)
   await button(page, 'Filter').click()
   await filter(page, /Overdue/).click()
+  await filter(page, /Late/).click()
   await button(panel(page), 'Close').click()
   await expect(panel(page)).toBeHidden()
   await expect(tasks(page)).toHaveCount(2)
@@ -337,4 +338,46 @@ test('a result that removes a task from the filter can be saved and can fail', a
   // The page is not blocked by the sheet that has disappeared.
   await button(page, 'Undo').click()
   await expect(tasks(page)).toHaveCount(2)
+})
+
+test('each task has the alert of its kind', async ({ page }) => {
+  await openAsStaff(page)
+  const medicine = task(page, 'Give medicine', 'Max')
+  await expect(medicine.getByText('Overdue', { exact: true })).toBeVisible()
+  await expect(walk(page).getByText('Late', { exact: true })).toBeVisible()
+  await expect(walk(page).getByText('Overdue')).toHaveCount(0)
+
+  const urgent = task(page, 'Give medicine', 'Daisy')
+  await expect(urgent.getByText('Urgent', { exact: true })).toBeVisible()
+  await expect(page.getByText(/^.1. urgent task/)).toBeVisible()
+  await button(urgent, 'Take task').click()
+  await expect(urgent.getByText('Your task')).toBeVisible()
+  await expect(page.getByText(/urgent/i)).toHaveCount(0)
+  await expect(page.getByText(/^.1. task is overdue$/)).toBeVisible()
+})
+
+test('a notification shows its task, also when a filter hides it', async ({
+  page,
+}) => {
+  await openAsStaff(page)
+  await page.goto('/tasks#medicine-daisy')
+  const medicine = task(page, 'Give medicine', 'Daisy')
+  await expect(medicine).toBeInViewport()
+  await button(page, 'Filter').click()
+  await filter(page, /Your tasks/).click()
+  await button(panel(page), 'Close').click()
+  await expect(panel(page)).toBeHidden()
+  await expect(tasks(page)).toHaveCount(3)
+  await expect(medicine).toHaveCount(0)
+
+  // The same message as from public/notification-click.js.
+  await page.evaluate(() =>
+    navigator.serviceWorker.dispatchEvent(
+      new MessageEvent('message', {
+        data: { type: 'openNotification', url: '/tasks#medicine-daisy' },
+      }),
+    ),
+  )
+  await expect(tasks(page)).toHaveCount(10)
+  await expect(medicine).toBeInViewport()
 })

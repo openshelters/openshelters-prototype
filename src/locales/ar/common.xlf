@@ -194,6 +194,26 @@
         <source>The app was not updated. Check the internet connection and try again.</source>
         <target state="needs-review-translation">لم يتم تحديث التطبيق. تحقق من الاتصال بالإنترنت وحاول مرة أخرى.</target>
       </trans-unit>
+      <trans-unit id="demo.notification">
+        <source>Show an example notification</source>
+        <target state="needs-review-translation">عرض مثال على الإشعار</target>
+      </trans-unit>
+      <trans-unit id="demo.notification.noTask">
+        <source>No task needs a reminder now. Reset the demo data and try again.</source>
+        <target state="needs-review-translation">لا توجد الآن مهمة تحتاج إلى تذكير. أعد ضبط بيانات العرض وحاول مرة أخرى.</target>
+      </trans-unit>
+      <trans-unit id="demo.notification.notAllowed">
+        <source>Notifications are not allowed. Allow them in the settings of the browser or of the device, then try again.</source>
+        <target state="needs-review-translation">الإشعارات غير مسموح بها. اسمح بها في إعدادات المتصفح أو الجهاز، ثم حاول مرة أخرى.</target>
+      </trans-unit>
+      <trans-unit id="demo.notification.notAvailable">
+        <source>Notifications do not work here. On an iPhone or iPad, first add the app to the home screen and open it from there.</source>
+        <target state="needs-review-translation">الإشعارات لا تعمل هنا. على iPhone أو iPad، أضف التطبيق أولًا إلى الشاشة الرئيسية وافتحه من هناك.</target>
+      </trans-unit>
+      <trans-unit id="demo.notification.sent">
+        <source>The notification was sent. If you do not see it, check the notification settings of the device.</source>
+        <target state="needs-review-translation">تم إرسال الإشعار. إذا لم تره، فتحقق من إعدادات الإشعارات في الجهاز.</target>
+      </trans-unit>
       <trans-unit id="demo.resetSettings">
         <source>Reset settings and switch to English</source>
         <target state="final">Reset settings and switch to English</target>
@@ -354,6 +374,18 @@
         <source>Open the start page</source>
         <target state="needs-review-translation">فتح صفحة البداية</target>
       </trans-unit>
+      <trans-unit id="notification.free">
+        <source>Nobody has taken this task yet.</source>
+        <target state="needs-review-translation">لم يأخذ أحد هذه المهمة بعد.</target>
+      </trans-unit>
+      <trans-unit id="notification.late">
+        <source>Late: the time was {time}.</source>
+        <target state="needs-review-translation">تأخير: كان الوقت {time}.</target>
+      </trans-unit>
+      <trans-unit id="notification.soon">
+        <source>Do it at {time}.</source>
+        <target state="needs-review-translation">يجب تنفيذها في {time}.</target>
+      </trans-unit>
       <trans-unit id="resetData.open">
         <source>Reset demo data</source>
         <target state="needs-review-translation">إعادة ضبط بيانات العرض التجريبي</target>
@@ -453,6 +485,10 @@
       <trans-unit id="task.forVolunteers">
         <source>For volunteers</source>
         <target state="needs-review-translation">للمتطوعين</target>
+      </trans-unit>
+      <trans-unit id="task.late">
+        <source>Late</source>
+        <target state="needs-review-translation">فات وقتها</target>
       </trans-unit>
       <trans-unit id="task.notDone">
         <source>Not done</source>
@@ -610,6 +646,10 @@
         <source>Walk</source>
         <target state="needs-review-translation">المشي</target>
       </trans-unit>
+      <trans-unit id="task.urgent">
+        <source>Urgent</source>
+        <target state="needs-review-translation">عاجلة</target>
+      </trans-unit>
       <trans-unit id="tasks.allFinished">
         <source>All tasks are finished. Thank you!</source>
         <target state="needs-review-translation">اكتملت جميع المهام. شكرًا لك!</target>
@@ -617,6 +657,10 @@
       <trans-unit id="tasks.cannotBeDone">
         <source>Cannot be done: {count, number}</source>
         <target state="needs-review-translation">تعذّر تنفيذها: {count, number}</target>
+      </trans-unit>
+      <trans-unit id="tasks.late">
+        <source>Late: {count, number}</source>
+        <target state="needs-review-translation">فات وقتها: {count, number}</target>
       </trans-unit>
       <trans-unit id="tasks.notFound">
         <source>No tasks found</source>
@@ -637,6 +681,10 @@
       <trans-unit id="tasks.search">
         <source>Task, animal, person</source>
         <target state="needs-review-translation">مهمة أو حيوان أو شخص</target>
+      </trans-unit>
+      <trans-unit id="tasks.urgent">
+        <source>{count, plural, one {# urgent task: nobody has taken it} other {# urgent tasks: nobody has taken them}}</source>
+        <target state="needs-review-translation">{count, plural, zero {لا توجد مهام عاجلة} one {مهمة عاجلة واحدة لم يأخذها أحد} two {مهمتان عاجلتان لم يأخذهما أحد} few {# مهام عاجلة لم يأخذها أحد} many {# مهمة عاجلة لم يأخذها أحد} other {# مهمة عاجلة لم يأخذها أحد}}</target>
       </trans-unit>
     </body>
   </file>

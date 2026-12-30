@@ -6,11 +6,16 @@ const animal = (id: string) => animals.find((item) => item.id === id) ?? null
 
 /**
  * The tasks of the shelter for today, in the order of their time. The times are
- * counted from now, so that every demo has overdue tasks and tasks for later.
+ * counted from now, so that every demo has an overdue task, an urgent task, a
+ * late task and tasks for later.
  */
 export function createTasks(): Task[] {
   const quarter = 15 * 60_000
   const now = Math.floor(Date.now() / quarter) * quarter
+  // For the reminder and the urgent task of the demo: 10 to 15 minutes from now.
+  const soon = new Date(
+    (Math.floor(Date.now() / (5 * 60_000)) + 3) * 5 * 60_000,
+  ).toISOString()
   const inMinutes = (minutes: number) =>
     new Date(now + minutes * 60_000).toISOString()
 
@@ -19,6 +24,7 @@ export function createTasks(): Task[] {
       id: 'feed-bella',
       type: 'feeding',
       dueAt: inMinutes(-150),
+      isImportant: false,
       place: 'Dog wing',
       instructions: 'One bowl of dry food and fresh water.',
       animal: animal('bella'),
@@ -30,6 +36,7 @@ export function createTasks(): Task[] {
       id: 'dishes',
       type: 'dishes',
       dueAt: inMinutes(-90),
+      isImportant: false,
       place: 'Kitchen',
       instructions: '',
       animal: null,
@@ -45,6 +52,7 @@ export function createTasks(): Task[] {
       id: 'walk-max',
       type: 'walk',
       dueAt: inMinutes(-45),
+      isImportant: false,
       place: 'Park behind the shelter',
       instructions: '30 minutes. Do not let him eat anything outside.',
       animal: animal('max'),
@@ -56,6 +64,7 @@ export function createTasks(): Task[] {
       id: 'medicine-max',
       type: 'medication',
       dueAt: inMinutes(-30),
+      isImportant: true,
       place: 'Dog wing',
       instructions:
         'One tablet from the box with his name. Never hide it in chicken.',
@@ -68,6 +77,7 @@ export function createTasks(): Task[] {
       id: 'clean-rocky',
       type: 'cleaning',
       dueAt: inMinutes(15),
+      isImportant: false,
       place: 'Dog wing',
       instructions:
         'Clean only the floor in front of the cage. Do not open it.',
@@ -77,20 +87,10 @@ export function createTasks(): Task[] {
       result: null,
     },
     {
-      id: 'feed-max',
-      type: 'feeding',
-      dueAt: inMinutes(45),
-      place: 'Dog wing',
-      instructions: 'Only the food from the box with his name.',
-      animal: animal('max'),
-      isForVolunteers: true,
-      takenBy: people.tom,
-      result: null,
-    },
-    {
       id: 'medicine-daisy',
       type: 'medication',
-      dueAt: inMinutes(60),
+      dueAt: soon,
+      isImportant: true,
       place: 'Dog wing',
       instructions: 'One tablet from the box with her name, before food.',
       animal: animal('daisy'),
@@ -99,9 +99,22 @@ export function createTasks(): Task[] {
       result: null,
     },
     {
+      id: 'feed-max',
+      type: 'feeding',
+      dueAt: inMinutes(45),
+      isImportant: false,
+      place: 'Dog wing',
+      instructions: 'Only the food from the box with his name.',
+      animal: animal('max'),
+      isForVolunteers: true,
+      takenBy: people.tom,
+      result: null,
+    },
+    {
       id: 'laundry',
       type: 'laundry',
       dueAt: inMinutes(75),
+      isImportant: false,
       place: 'Laundry room',
       instructions: 'Blankets and towels from the dog wing.',
       animal: null,
@@ -113,6 +126,7 @@ export function createTasks(): Task[] {
       id: 'play-bella',
       type: 'play',
       dueAt: inMinutes(105),
+      isImportant: false,
       place: 'Yard',
       instructions: '',
       animal: animal('bella'),
@@ -124,6 +138,7 @@ export function createTasks(): Task[] {
       id: 'feed-bim',
       type: 'feeding',
       dueAt: inMinutes(135),
+      isImportant: false,
       place: 'Quarantine room',
       instructions:
         'Feed him after all other animals. Wear gloves, and wash your hands after that.',

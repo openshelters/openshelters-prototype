@@ -194,6 +194,26 @@
         <source>The app was not updated. Check the internet connection and try again.</source>
         <note>Message above the button "Load the latest version", when there is no internet connection.</note>
       </trans-unit>
+      <trans-unit id="demo.notification">
+        <source>Show an example notification</source>
+        <note>Button in the "Demo" panel. It shows a notification of the phone or the computer about a task.</note>
+      </trans-unit>
+      <trans-unit id="demo.notification.noTask">
+        <source>No task needs a reminder now. Reset the demo data and try again.</source>
+        <note>Message above the button "Show an example notification".</note>
+      </trans-unit>
+      <trans-unit id="demo.notification.notAllowed">
+        <source>Notifications are not allowed. Allow them in the settings of the browser or of the device, then try again.</source>
+        <note>Message above the button "Show an example notification".</note>
+      </trans-unit>
+      <trans-unit id="demo.notification.notAvailable">
+        <source>Notifications do not work here. On an iPhone or iPad, first add the app to the home screen and open it from there.</source>
+        <note>Message above the button "Show an example notification".</note>
+      </trans-unit>
+      <trans-unit id="demo.notification.sent">
+        <source>The notification was sent. If you do not see it, check the notification settings of the device.</source>
+        <note>Message above the button "Show an example notification".</note>
+      </trans-unit>
       <trans-unit id="demo.resetSettings">
         <source>Reset settings and switch to English</source>
         <note>Do not translate: copy the English text. Button in the "Demo" panel for a person who opened the app in a language that they cannot read. It sets the role, the language and the colors to their first values.</note>
@@ -354,6 +374,18 @@
         <source>Open the start page</source>
         <note>Button on the page "Page not found".</note>
       </trans-unit>
+      <trans-unit id="notification.free">
+        <source>Nobody has taken this task yet.</source>
+        <note>Second line of a notification about a task.</note>
+      </trans-unit>
+      <trans-unit id="notification.late">
+        <source>Late: the time was {time}.</source>
+        <note>First line of a notification about a task that is not done in time. {time} is a time, for example "2:30 PM".</note>
+      </trans-unit>
+      <trans-unit id="notification.soon">
+        <source>Do it at {time}.</source>
+        <note>First line of a notification before the time of a task. {time} is a time, for example "2:30 PM".</note>
+      </trans-unit>
       <trans-unit id="resetData.open">
         <source>Reset demo data</source>
         <note>Button in the demo panel. It opens the question resetData.title.</note>
@@ -454,6 +486,10 @@
         <source>For volunteers</source>
         <note>Label on a task that volunteers can do too. Only the staff see it. Keep it short.</note>
       </trans-unit>
+      <trans-unit id="task.late">
+        <source>Late</source>
+        <note>Yellow label on a normal task: the time to do it has passed, but it is not urgent. "Overdue" is the red label for important tasks. Keep it short.</note>
+      </trans-unit>
       <trans-unit id="task.notDone">
         <source>Not done</source>
         <note>Button next to "Done", and the title of the panel that it opens: the user says why the task is not done. Keep it short.</note>
@@ -468,7 +504,7 @@
       </trans-unit>
       <trans-unit id="task.overdue">
         <source>Overdue</source>
-        <note>Red label on a task: the time to do it has passed. Keep it short.</note>
+        <note>Red label on an important task, for example a medicine: the time to do it has passed. Keep it short.</note>
       </trans-unit>
       <trans-unit id="task.owner">
         <source>Taken by {name}</source>
@@ -610,6 +646,10 @@
         <source>Walk</source>
         <note>Name of a task: go outside with a dog on a leash.</note>
       </trans-unit>
+      <trans-unit id="task.urgent">
+        <source>Urgent</source>
+        <note>Orange label on an important task, for example a medicine: it must be done soon, and nobody has taken it. Keep it short.</note>
+      </trans-unit>
       <trans-unit id="tasks.allFinished">
         <source>All tasks are finished. Thank you!</source>
         <note>Line above the tasks when every task has a result.</note>
@@ -617,6 +657,10 @@
       <trans-unit id="tasks.cannotBeDone">
         <source>Cannot be done: {count, number}</source>
         <note>Under the progress of the tasks: the number of tasks that were impossible to do.</note>
+      </trans-unit>
+      <trans-unit id="tasks.late">
+        <source>Late: {count, number}</source>
+        <note>Under the progress of the tasks: the number of normal tasks whose time has passed.</note>
       </trans-unit>
       <trans-unit id="tasks.notFound">
         <source>No tasks found</source>
@@ -628,7 +672,7 @@
       </trans-unit>
       <trans-unit id="tasks.overdue">
         <source>{count, plural, one {# task is overdue} other {# tasks are overdue}}</source>
-        <note>Red message above the tasks. Overdue: the time to do the task has passed.</note>
+        <note>Red message above the tasks. Overdue: the time to do an important task, for example a medicine, has passed.</note>
       </trans-unit>
       <trans-unit id="tasks.progress">
         <source>{finished, number} of {total, number} tasks finished</source>
@@ -637,6 +681,10 @@
       <trans-unit id="tasks.search">
         <source>Task, animal, person</source>
         <note>Text in the empty search field of the task list: the user can search by the name of a task, of an animal or of the person who took the task. Keep it short.</note>
+      </trans-unit>
+      <trans-unit id="tasks.urgent">
+        <source>{count, plural, one {# urgent task: nobody has taken it} other {# urgent tasks: nobody has taken them}}</source>
+        <note>Orange message above the tasks. Urgent: an important task, for example a medicine, that must be done in less than 15 minutes.</note>
       </trans-unit>
     </body>
   </file>
