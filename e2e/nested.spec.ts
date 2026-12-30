@@ -116,6 +116,63 @@ test('a light sheet closes with a tap outside, also on its second level', async 
   }
 })
 
+/** A finger moves down from the title of the sheet, and in it the page. */
+const swipeDown = async (page: Page, distance: number) => {
+  const title = panel(page).getByRole('heading')
+  const box = (await title.boundingBox())!
+  const [x, y] = [box.x + 5, box.y + 5]
+  // Playwright has no swipe, so this uses the tools of the browser.
+  const session = await page.context().newCDPSession(page)
+  const send = (
+    type: 'touchStart' | 'touchMove' | 'touchEnd',
+    ...touchPoints: { x: number; y: number }[]
+  ) => session.send('Input.dispatchTouchEvent', { type, touchPoints })
+  await send('touchStart', { x, y })
+  for (let step = 1; step <= 10; step++) {
+    await send('touchMove', { x, y: y + (distance * step) / 10 })
+    await page.waitForTimeout(30)
+  }
+  await send('touchEnd')
+  // Time for the sheet to close, if it is going to.
+  await page.waitForTimeout(500)
+}
+
+test.describe('a swipe down', () => {
+  test.use({ hasTouch: true })
+
+  test('closes a light sheet on a phone', async ({ page }, testInfo) => {
+    const isPhone = testInfo.project.name === 'phone'
+    const handle = page.locator('[data-swipe-handle]')
+    await page.goto('/examples/nested')
+    await button(page, 'More').click()
+    await waitForAnimation(panel(page))
+    await expect(handle).toHaveCount(isPhone ? 1 : 0)
+    await swipeDown(page, 40)
+    await expect(panel(page)).toBeVisible()
+    await swipeDown(page, 400)
+    await expect(panel(page)).toBeVisible({ visible: !isPhone })
+    await expect(page).toHaveURL('/examples/nested')
+  })
+
+  test('does not close a form or a sheet with a scroll', async ({ page }) => {
+    const handle = page.locator('[data-swipe-handle]')
+    await page.goto('/examples/nested')
+    await button(page, 'Add note').click()
+    await waitForAnimation(panel(page))
+    await expect(handle).toHaveCount(0)
+    await swipeDown(page, 400)
+    await expect(panel(page)).toBeVisible()
+
+    await page.setViewportSize({ width: 390, height: 500 })
+    await page.goto('/examples')
+    await page.getByRole('button', { name: 'Panel with full height' }).click()
+    await waitForAnimation(panel(page))
+    await expect(handle).toHaveCount(0)
+    await swipeDown(page, 400)
+    await expect(panel(page)).toBeVisible()
+  })
+})
+
 test('a form closes only with its buttons and keeps its text', async ({
   page,
 }) => {
