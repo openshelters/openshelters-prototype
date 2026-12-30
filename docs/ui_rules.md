@@ -37,7 +37,7 @@ The rules that every screen and component follows. This file is the only place f
 People hold the phone in one hand and tap with the thumb. The thumb reaches the **lower two thirds** of the screen easily. The easiest place is the **bottom centre**. The bottom corners are harder, and the top corners are out of reach.
 
 - **Navigation is a combined bottom bar** (chosen instead of "tabs only" or "menu sheet only"): 3–4 sections for the user's role and **Menu**. Menu opens a bottom sheet with a grid of all sections (icon and label). There is no "hamburger" button and no panel that slides from the top or side.
-  - Volunteer: Shift, Animals, Help, Menu. Staff: Home, Animals, Tasks, Meds, Menu. Veterinarian: Meds, Medical, Animals, Menu.
+  - Volunteer: Tasks, Animals, Help, Menu. Staff: Home, Animals, Tasks, Meds, Menu. Veterinarian: Meds, Medical, Animals, Menu.
   - On Android, the bottom bar is hidden while the keyboard is open, so that the list has more space. The search stays directly above the keyboard.
 - **On nested screens, the bottom bar becomes an action bar:** Back at the start side, the main action of the screen as a wide button in the centre, More at the end side. More opens a bottom sheet with other actions (edit, change status, print…).
 - **The top of the screen shows information; it has no controls:** only the title and key facts, no buttons. When the user scrolls, the header becomes one line with the title.
