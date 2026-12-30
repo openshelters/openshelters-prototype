@@ -29,7 +29,7 @@ Open the address that the command prints.
 
 Before the first `npm run e2e`, install its browser: `npx playwright install chromium`.
 
-The service worker (the script that makes the app work offline) exists only in the built app, not in `npm run dev`.
+The service worker (the script that makes the app work offline) exists only in the built app, not in `npm run dev`. After a deploy, an open app loads the new version and reloads by itself when the user opens it or comes back to it.
 
 ## Deploy it
 

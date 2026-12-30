@@ -54,6 +54,14 @@
         <source>These settings are only for the demo. They are saved on this device.</source>
         <note>Text at the top of the "Demo" panel.</note>
       </trans-unit>
+      <trans-unit id="demo.latestVersion">
+        <source>Load the latest version</source>
+        <note>Button in the "Demo" panel. It loads the newest version of the app from the internet.</note>
+      </trans-unit>
+      <trans-unit id="demo.latestVersionFailed">
+        <source>The app was not updated. Check the internet connection and try again.</source>
+        <note>Message above the button "Load the latest version", when there is no internet connection.</note>
+      </trans-unit>
       <trans-unit id="error.title">
         <source>Something went wrong</source>
         <note>Title of the page that opens when the app has an error.</note>

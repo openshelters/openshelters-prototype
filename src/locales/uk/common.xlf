@@ -54,6 +54,14 @@
         <source>These settings are only for the demo. They are saved on this device.</source>
         <target state="needs-review-translation">Ці налаштування лише для демо. Вони зберігаються на цьому пристрої.</target>
       </trans-unit>
+      <trans-unit id="demo.latestVersion">
+        <source>Load the latest version</source>
+        <target state="needs-review-translation">Завантажити останню версію</target>
+      </trans-unit>
+      <trans-unit id="demo.latestVersionFailed">
+        <source>The app was not updated. Check the internet connection and try again.</source>
+        <target state="needs-review-translation">Застосунок не оновлено. Перевірте з’єднання з інтернетом і спробуйте ще раз.</target>
+      </trans-unit>
       <trans-unit id="error.title">
         <source>Something went wrong</source>
         <target state="needs-review-translation">Щось пішло не так</target>

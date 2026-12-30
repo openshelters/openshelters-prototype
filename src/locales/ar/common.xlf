@@ -54,6 +54,14 @@
         <source>These settings are only for the demo. They are saved on this device.</source>
         <target state="needs-review-translation">هذه الإعدادات للعرض التجريبي فقط. وهي محفوظة على هذا الجهاز.</target>
       </trans-unit>
+      <trans-unit id="demo.latestVersion">
+        <source>Load the latest version</source>
+        <target state="needs-review-translation">تحميل أحدث إصدار</target>
+      </trans-unit>
+      <trans-unit id="demo.latestVersionFailed">
+        <source>The app was not updated. Check the internet connection and try again.</source>
+        <target state="needs-review-translation">لم يتم تحديث التطبيق. تحقق من الاتصال بالإنترنت وحاول مرة أخرى.</target>
+      </trans-unit>
       <trans-unit id="error.title">
         <source>Something went wrong</source>
         <target state="needs-review-translation">حدث خطأ ما</target>
