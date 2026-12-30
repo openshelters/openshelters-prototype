@@ -10,6 +10,22 @@
         <source>{count, plural, =0 {No overdue doses} one {# dose is overdue} other {# doses are overdue}}</source>
         <target state="needs-review-translation">{count, plural, =0 {Немає прострочених доз} one {# доза прострочена} few {# дози прострочені} many {# доз прострочено} other {# дози прострочено}}</target>
       </trans-unit>
+      <trans-unit id="notFound.title">
+        <source>Page not found</source>
+        <target state="needs-review-translation">Сторінку не знайдено</target>
+      </trans-unit>
+      <trans-unit id="notFound.description">
+        <source>There is no page at this address. Check the address or open the home page.</source>
+        <target state="needs-review-translation">За цією адресою немає сторінки. Перевірте адресу або відкрийте головну сторінку.</target>
+      </trans-unit>
+      <trans-unit id="page.home">
+        <source>Home</source>
+        <target state="needs-review-translation">Головна</target>
+      </trans-unit>
+      <trans-unit id="page.settings">
+        <source>Settings</source>
+        <target state="needs-review-translation">Налаштування</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

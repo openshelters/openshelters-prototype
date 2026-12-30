@@ -10,6 +10,22 @@
         <source>{count, plural, =0 {No overdue doses} one {# dose is overdue} other {# doses are overdue}}</source>
         <note>A dose is one planned portion of medicine for an animal. Overdue: the time to give it has passed.</note>
       </trans-unit>
+      <trans-unit id="notFound.title">
+        <source>Page not found</source>
+        <note>Title of the page that opens when the address in the browser is wrong.</note>
+      </trans-unit>
+      <trans-unit id="notFound.description">
+        <source>There is no page at this address. Check the address or open the home page.</source>
+        <note>Text under "Page not found".</note>
+      </trans-unit>
+      <trans-unit id="page.home">
+        <source>Home</source>
+        <note>Name of the first page of the app. Used as a link to it.</note>
+      </trans-unit>
+      <trans-unit id="page.settings">
+        <source>Settings</source>
+        <note>Name of the page with the settings of the app. Used as its title and as a link to it.</note>
+      </trans-unit>
     </body>
   </file>
 </xliff>
