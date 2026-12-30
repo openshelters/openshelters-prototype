@@ -66,6 +66,7 @@ People hold the phone in one hand and tap with the thumb. The thumb reaches the 
 - Only the built-in Chakra palettes. Allowed accent colours: **`gray` (default)**, `purple`, `teal`, `cyan`.
 - Never use red, orange, yellow or green (status colours), pink (too close to red) or blue (too close to information messages) as the accent: **the accent colour must never be the same as a status colour.**
 - Status colours show a level, not a feature: red = danger, someone can be harmed; orange = urgent, act now; yellow = attention, not urgent; green = done; blue = information. Each feature decides in its own file which level its states have.
+- Labels for danger, urgent and attention are filled (variant "solid"). The theme sets their shades for the light and dark mode.
 - Every status has its own icon, so that the colour is never the only difference.
 - Components use colour roles (`colorPalette.*`, `bg`, `fg`, `border`), never raw colour values.
 - **Colour mode:** three options: Auto (follows the device; the default), Light and Dark.
