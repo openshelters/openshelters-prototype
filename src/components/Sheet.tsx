@@ -1,18 +1,28 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { Button, Drawer, Portal } from '@chakra-ui/react'
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
+import { Box, Button, Portal, useBreakpointValue } from '@chakra-ui/react'
 import { useTranslation } from 'react-i18next'
+import {
+  DrawerBackdrop,
+  DrawerBody,
+  DrawerContent,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerPositioner,
+  DrawerRoot,
+  DrawerTitle,
+} from '@/components/swipeDrawer'
 
 /**
  * A bottom sheet on a phone, a centred dialog on a larger screen. Open it with
  * useSheet(). docs/ui_rules.md → Phone ergonomics.
  *
  * - Without `action` it is a light sheet: it also closes with a tap outside and
- *   with Escape.
+ *   with Escape, and on a phone with a swipe down, if its content does not scroll.
  * - With `action` (the main button) it is a sheet with a form or a decision: it
- *   closes only with its buttons and with the Back button of Android.
+ *   closes only with its buttons and with the Back button of Android. If it is a
+ *   light sheet in spite of the main button, for example a filter, set `isLight`.
  *
- * A light sheet can have its own buttons (`footer`) in place of Close; one of them
- * must close the sheet.
+ * Close or Cancel is always there.
  *
  * For a second level, change the title, the content and the action of the same
  * sheet: a sheet never opens on top of another sheet.
@@ -22,7 +32,8 @@ export function Sheet({
   onClose,
   title,
   action,
-  footer,
+  isLight = !action,
+  headerAction,
   isFull = false,
   isPanel = false,
   children,
@@ -31,7 +42,9 @@ export function Sheet({
   onClose: () => void
   title: string
   action?: ReactNode
-  footer?: ReactNode
+  isLight?: boolean
+  /** A button next to the title, away from the main button, for example Reset. */
+  headerAction?: ReactNode
   /** The full height on a phone, not about 60%. */
   isFull?: boolean
   /** On a larger screen, a panel at the start side, not a dialog. */
@@ -40,9 +53,11 @@ export function Sheet({
 }) {
   const { t } = useTranslation()
   const { positionerRef, contentRef, footerRef } = useSheetPosition(isOpen)
-  const isLight = !action
+  const { isScrollable, scrolledRef } = useIsScrollable()
+  const isPhone = useBreakpointValue({ base: true, md: false }, { ssr: false })
+  const canSwipe = isLight && isPhone === true && !isScrollable
   return (
-    <Drawer.Root
+    <DrawerRoot
       open={isOpen}
       onOpenChange={({ open }) => {
         if (!open) onClose()
@@ -52,16 +67,29 @@ export function Sheet({
       placement={isPanel ? { mdDown: 'bottom', md: 'start' } : 'bottom'}
     >
       <Portal>
-        <Drawer.Backdrop />
-        <Drawer.Positioner
+        <DrawerBackdrop />
+        <DrawerPositioner
           ref={positionerRef}
           pb="var(--keyboard-height, 0px)"
           alignItems={isPanel ? undefined : { md: 'center' }}
           justifyContent={isPanel ? undefined : { md: 'center' }}
         >
-          <Drawer.Content
+          <DrawerContent
             ref={contentRef}
-            height={{ base: isFull ? '100dvh' : '60dvh', md: 'auto' }}
+            draggable={canSwipe}
+            // After a short swipe, the sheet slides back to its place.
+            transition="transform 0.2s"
+            // Without it, the browser takes the swipe, for example to reload the
+            // page.
+            css={
+              canSwipe
+                ? { '&, & *': { touchAction: 'pan-x pinch-zoom' } }
+                : undefined
+            }
+            height={{
+              base: isFull ? '100dvh' : 'round(60dvh, 1px)',
+              md: 'auto',
+            }}
             maxH={{
               base: 'calc(100dvh - var(--keyboard-height, 0px))',
               md: isPanel
@@ -77,35 +105,66 @@ export function Sheet({
               md: isPanel ? 'env(safe-area-inset-bottom)' : '0',
             }}
           >
-            <Drawer.Header px="4" pt="4" pb="2">
-              <Drawer.Title>{title}</Drawer.Title>
-            </Drawer.Header>
-            <Drawer.Body
+            {/* It shows that a swipe works. It takes no space: a sheet without a
+                scroll must not get one because of it. */}
+            {canSwipe && (
+              <Box
+                data-swipe-handle
+                position="absolute"
+                top="1.5"
+                insetX="0"
+                mx="auto"
+                width="10"
+                height="1"
+                rounded="full"
+                bg="border.emphasized"
+              />
+            )}
+            <DrawerHeader px="4" pt="4" pb="2">
+              <DrawerTitle>{title}</DrawerTitle>
+              {headerAction}
+            </DrawerHeader>
+            <DrawerBody
               px="4"
               // On a phone, the place for a toast above the buttons, so that it
               // does not cover the end of a form.
               pb={{ base: isLight ? '2' : '20', md: '2' }}
             >
-              {children}
-            </Drawer.Body>
-            <Drawer.Footer ref={footerRef} px="4" pt="3">
-              {footer ?? (
-                <Button
-                  variant="outline"
-                  size={{ base: 'lg', md: 'md', _pointerCoarse: 'lg' }}
-                  flex="1"
-                  onClick={onClose}
-                >
-                  {t(isLight ? 'action.close' : 'action.cancel')}
-                </Button>
-              )}
+              <div ref={scrolledRef}>{children}</div>
+            </DrawerBody>
+            <DrawerFooter ref={footerRef} px="4" pt="3">
+              <Button
+                variant="outline"
+                size={{ base: 'lg', md: 'md', _pointerCoarse: 'lg' }}
+                flex="1"
+                onClick={onClose}
+              >
+                {t(isLight ? 'action.close' : 'action.cancel')}
+              </Button>
               {action}
-            </Drawer.Footer>
-          </Drawer.Content>
-        </Drawer.Positioner>
+            </DrawerFooter>
+          </DrawerContent>
+        </DrawerPositioner>
       </Portal>
-    </Drawer.Root>
+    </DrawerRoot>
   )
+}
+
+/** Whether the content of the sheet is higher than its place. */
+function useIsScrollable() {
+  const [isScrollable, setIsScrollable] = useState(false)
+  const scrolledRef = useCallback((content: HTMLDivElement | null) => {
+    const body = content?.parentElement
+    if (!body) return
+    const observer = new ResizeObserver(() =>
+      // One pixel can be a rounding error.
+      setIsScrollable(body.scrollHeight > body.clientHeight + 1),
+    )
+    observer.observe(content)
+    observer.observe(body)
+    return () => observer.disconnect()
+  }, [])
+  return { isScrollable, scrolledRef }
 }
 
 // A toast with two lines of text and the space around it, in pixels.

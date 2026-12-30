@@ -1,6 +1,6 @@
 # UI rules: OpenShelters prototype
 
-The rules that every screen and component follows. This file is the only place for UI rules; other files link to it. This file has two identical copies: `ui/ui_rules.md` in the claude.ai project and `docs/ui_rules.md` in the prototype repository. After you change one copy, copy the whole file to the other place. Last updated on 2026-12-29.
+The rules that every screen and component follows. This file is the only place for UI rules; other files link to it. This file has two identical copies: `ui/ui_rules.md` in the claude.ai project and `docs/ui_rules.md` in the prototype repository. After you change one copy, copy the whole file to the other place. Last updated on 2026-12-30.
 
 ## Breakpoints and sizes
 
@@ -43,14 +43,15 @@ People hold the phone in one hand and tap with the thumb. The thumb reaches the 
 - **Search and filters are at the bottom, in one query bar:** on list screens, one row above the bottom bar has the search field and a **Filter** button. There are no tabs or filter chips at the top of a list.
   - The search field contains only the search text, never filter chips.
   - The Filter button shows the number of active filters ("Filter · 2") and is filled with the accent colour while a filter is active.
-  - Filter opens a **light** bottom sheet (about 60% of the height) with all filter groups as chips, with counts on the chips ("Overdue · 2"), and **Reset** and **Show N** buttons at the bottom. A tap outside closes it and keeps the selection.
+  - Filter opens a **light** bottom sheet (about 60% of the height) with all filter groups as chips, with counts on the chips ("Overdue · 2"), **Reset** next to the title, and **Close** and **Show N** buttons at the bottom. A filter works at once, so every way to close the sheet keeps the selection.
   - Above the list, one line shows what is filtered: "Showing 2 of 9 · Overdue, Main shelter". It is information, not a control.
   - Important counts (for example "2 doses overdue") stay visible as a banner at the top of the content.
 - **Sections of one record** (for example the medical record: Overview, Medications, Vaccines, Visits): a row of section chips directly above the action bar, so there are two rows at the bottom here. If the sections do not fit, a "…" chip opens a sheet with all sections.
 - **Dialogs are bottom sheets with a fixed height:**
-  - they slide up and stay at one of two heights, about 60% or full; the user cannot drag them or change their size;
+  - they slide up and stay at one of two heights, about 60% or full; the user cannot change their size;
   - a sheet never opens on top of another sheet: a second level replaces the content of the same sheet;
-  - there is always a Close or Cancel button at the bottom. Light sheets (menus, pickers, information, filters) also close with a tap outside. **Sheets with a decision or a form close only with their buttons** (not with a tap outside, not with Escape). The Back button or gesture of Android also closes them, so that the user does not leave the page by accident; a form keeps the typed text. Closing with a swipe down is an experiment and is off by default.
+  - there is always a Close or Cancel button at the bottom. Light sheets (menus, pickers, information, filters) also close with a tap outside and, on a phone, with a swipe down. **Sheets with a decision or a form close only with their buttons** (not with a tap outside, not with a swipe, not with Escape). The Back button or gesture of Android also closes them, so that the user does not leave the page by accident; a form keeps the typed text;
+  - when the content of a light sheet scrolls, the swipe is off, because the same movement scrolls the content. A small handle at the top of the sheet is visible only while the swipe works.
 - **Toasts appear at the bottom, above the bottom bar and above the buttons of a sheet.** They never cover a control. Keep them short.
 - **A button in a toast (for example Undo) is inactive for the first 500–700 ms,** so that a tap meant for the screen below does not press it. The change from inactive to active is visible and smooth, for example a circle that fills next to the action word or an animation of the button; the exact effect is chosen in tests. A touch that started before the toast appeared never presses the button. The time to press Undo starts after this delay.
 - **Undo instead of "Are you sure?":** a reversible action happens at once and shows "Dose recorded · Undo" for a few seconds. Confirmation dialogs are only for actions that cannot be undone.

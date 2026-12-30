@@ -44,7 +44,7 @@
       </trans-unit>
       <trans-unit id="action.reset">
         <source>Reset</source>
-        <note>Button that removes all text from a form.</note>
+        <note>Button that removes all text from a form or all filters of a list.</note>
       </trans-unit>
       <trans-unit id="action.save">
         <source>Save</source>
