@@ -51,6 +51,11 @@ export function createFormat(language: string) {
       value: Date,
       options: Intl.DateTimeFormatOptions = { timeStyle: 'short' },
     ) => isolateNumeric(new Intl.DateTimeFormat(locale, options).format(value)),
+    /** "Dog, Main shelter". Each item keeps its own direction. */
+    formatList: (items: string[]) =>
+      new Intl.ListFormat(locale, { type: 'unit', style: 'short' }).format(
+        items.map((item) => FSI + item + PDI),
+      ),
   }
 }
 

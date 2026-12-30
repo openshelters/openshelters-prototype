@@ -3,9 +3,12 @@ import { Portal, Toast, Toaster as ChakraToaster } from '@chakra-ui/react'
 import { toaster, undoDelay } from '@/components/toast'
 
 // Above every bar at the bottom: barHeight.ts and Sheet.tsx set the variables.
-const bars = ['bottom-bar', 'action-bar', 'sheet-bar']
-  .map((bar) => `var(--${bar}-height, 0px)`)
-  .join(', ')
+// The query bar of a list is above the bottom bar.
+const bars = [
+  'var(--query-bar-height, 0px) + var(--bottom-bar-height, 0px)',
+  'var(--action-bar-height, 0px)',
+  'var(--sheet-bar-height, 0px)',
+].join(', ')
 
 /** The place where the messages of showToast() appear. */
 export function Toaster() {

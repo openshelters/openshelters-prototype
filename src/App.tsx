@@ -1,6 +1,10 @@
+import { QueryClientProvider } from '@tanstack/react-query'
 import { createBrowserRouter } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
+import { queryClient } from '@/api/queries'
 import { Toaster } from '@/components/Toaster'
+import { AnimalPage } from '@/pages/AnimalPage'
+import { AnimalsPage } from '@/pages/AnimalsPage'
 import { ComingSoonPage } from '@/pages/ComingSoonPage'
 import { ErrorPage } from '@/pages/ErrorPage'
 import { ExampleNestedPage } from '@/pages/ExampleNestedPage'
@@ -15,7 +19,6 @@ import { sections, type SectionId } from '@/shell/sections'
 const comingSoon: SectionId[] = [
   'shift',
   'home',
-  'animals',
   'tasks',
   'meds',
   'intake',
@@ -41,6 +44,11 @@ const router = createBrowserRouter([
             element: <ComingSoonPage section={section} />,
           })),
           {
+            path: sections.animals.path,
+            Component: AnimalsPage,
+            children: [{ path: ':animalId', Component: AnimalPage }],
+          },
+          {
             path: '/examples',
             Component: ExamplesPage,
             children: [{ path: 'nested', Component: ExampleNestedPage }],
@@ -55,9 +63,11 @@ const router = createBrowserRouter([
 
 export function App() {
   return (
-    <RoleProvider>
-      <RouterProvider router={router} />
-      <Toaster />
-    </RoleProvider>
+    <QueryClientProvider client={queryClient}>
+      <RoleProvider>
+        <RouterProvider router={router} />
+        <Toaster />
+      </RoleProvider>
+    </QueryClientProvider>
   )
 }

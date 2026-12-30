@@ -54,6 +54,74 @@
         <source>Undo</source>
         <note>Button in a short message: cancels the last action. Keep it short.</note>
       </trans-unit>
+      <trans-unit id="animal.allergy">
+        <source>Allergy: {allergen}</source>
+        <note>Warning about an animal that must not eat something. {allergen} is that food, as the staff typed it. Keep it short: it is a label.</note>
+      </trans-unit>
+      <trans-unit id="animal.bites">
+        <source>Bites</source>
+        <note>Warning about an animal that bites people. Keep it short: it is a label.</note>
+      </trans-unit>
+      <trans-unit id="animal.cage">
+        <source>Cage {cage}</source>
+        <note>The place of an animal in the shelter. {cage} is the code of the cage, for example A3.</note>
+      </trans-unit>
+      <trans-unit id="animal.notFound">
+        <source>There is no animal at this address. Go back and find it in the list.</source>
+        <note>Text under "Page not found" when the address of an animal is wrong.</note>
+      </trans-unit>
+      <trans-unit id="animal.quarantine">
+        <source>Quarantine</source>
+        <note>Warning about an animal that lives apart from other animals because of a possible illness. Keep it short: it is a label.</note>
+      </trans-unit>
+      <trans-unit id="animal.status.adopted">
+        <source>Adopted</source>
+        <note>Status of an animal: it has a new home.</note>
+      </trans-unit>
+      <trans-unit id="animal.status.inFoster">
+        <source>In foster care</source>
+        <note>Status of an animal: it lives for some time in the home of a person who helps the shelter.</note>
+      </trans-unit>
+      <trans-unit id="animal.status.inShelter">
+        <source>In shelter</source>
+        <note>Status of an animal: it lives in the shelter.</note>
+      </trans-unit>
+      <trans-unit id="animals.clear">
+        <source>Clear search and filters</source>
+        <note>Button under "No animals found": removes the search text and all filters.</note>
+      </trans-unit>
+      <trans-unit id="animals.count">
+        <source>{count, plural, one {# animal} other {# animals}}</source>
+        <note>Line above the list of all animals.</note>
+      </trans-unit>
+      <trans-unit id="animals.notFound">
+        <source>No animals found</source>
+        <note>Title in place of the list when no animal matches the search text and the filters.</note>
+      </trans-unit>
+      <trans-unit id="animals.notFoundDescription">
+        <source>Check the search text and the filters.</source>
+        <note>Text under "No animals found".</note>
+      </trans-unit>
+      <trans-unit id="animals.search">
+        <source>Name or cage</source>
+        <note>Text in the empty search field of the animal list: the user can search by the name of an animal or by the code of its cage. Keep it short.</note>
+      </trans-unit>
+      <trans-unit id="animals.select">
+        <source>Select an animal</source>
+        <note>Title of the empty panel next to the list of animals.</note>
+      </trans-unit>
+      <trans-unit id="animals.selectDescription">
+        <source>Its details will be here.</source>
+        <note>Text under "Select an animal".</note>
+      </trans-unit>
+      <trans-unit id="animals.showing">
+        <source>Showing {shown, number} of {total, number}</source>
+        <note>Line above the list when the user searches: how many animals match, and how many there are.</note>
+      </trans-unit>
+      <trans-unit id="animals.showingFiltered">
+        <source>Showing {shown, number} of {total, number} · {filters}</source>
+        <note>The same line when filters are active. {filters} is a list of their names, for example "Dog, Main shelter".</note>
+      </trans-unit>
       <trans-unit id="colorMode.label">
         <source>Color mode</source>
         <note>Label of the field where the user chooses light or dark colors for the app.</note>
@@ -238,6 +306,34 @@
         <source>Notes deleted</source>
         <note>Short message after all notes are deleted.</note>
       </trans-unit>
+      <trans-unit id="filter.active">
+        <source>Filter · {count, number}</source>
+        <note>Button that opens the filters of a list. {count} is the number of active filters. Keep it short.</note>
+      </trans-unit>
+      <trans-unit id="filter.branch">
+        <source>Branch</source>
+        <note>A group of filters: the names of the places that the shelter has.</note>
+      </trans-unit>
+      <trans-unit id="filter.option">
+        <source>{name} · {count, number}</source>
+        <note>A filter: its name and how many items it shows, for example "Dog · 6".</note>
+      </trans-unit>
+      <trans-unit id="filter.show">
+        <source>Show {count, number}</source>
+        <note>Main button of the filter panel: closes it and shows the list. {count} is the number of items in the list.</note>
+      </trans-unit>
+      <trans-unit id="filter.species">
+        <source>Species</source>
+        <note>A group of filters: dog, cat and others.</note>
+      </trans-unit>
+      <trans-unit id="filter.status">
+        <source>Status</source>
+        <note>A group of filters: where the animal is now.</note>
+      </trans-unit>
+      <trans-unit id="filter.title">
+        <source>Filter</source>
+        <note>Button that opens the filters of a list, and the title of the panel with them. Keep it short.</note>
+      </trans-unit>
       <trans-unit id="language.label">
         <source>Language</source>
         <note>Label of the field where the user chooses the language of the app.</note>
@@ -278,6 +374,10 @@
         <source>Staff</source>
         <note>A role: a person who works at the shelter.</note>
       </trans-unit>
+      <trans-unit id="search.clear">
+        <source>Clear the search text</source>
+        <note>Name of the button with a cross in a search field. Only screen readers read it.</note>
+      </trans-unit>
       <trans-unit id="section.animals">
         <source>Animals</source>
         <note>A section of the app: the list of all animals. Keep it short: it is a label in the bottom bar.</note>
@@ -309,6 +409,18 @@
       <trans-unit id="section.tasks">
         <source>Tasks</source>
         <note>A section of the app: all tasks of the shelter. Keep it short: it is a label in the bottom bar.</note>
+      </trans-unit>
+      <trans-unit id="species.cat">
+        <source>Cat</source>
+        <note>A species of animals.</note>
+      </trans-unit>
+      <trans-unit id="species.dog">
+        <source>Dog</source>
+        <note>A species of animals.</note>
+      </trans-unit>
+      <trans-unit id="species.rabbit">
+        <source>Rabbit</source>
+        <note>A species of animals.</note>
       </trans-unit>
     </body>
   </file>

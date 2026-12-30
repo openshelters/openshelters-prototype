@@ -16,5 +16,6 @@ const saveHeight = (variable: string) => (bar: HTMLElement | null) => {
   }
 }
 
+export const queryBarRef = saveHeight('--query-bar-height')
 export const bottomBarRef = saveHeight('--bottom-bar-height')
 export const actionBarRef = saveHeight('--action-bar-height')

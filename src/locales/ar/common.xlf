@@ -54,6 +54,74 @@
         <source>Undo</source>
         <target state="needs-review-translation">تراجع</target>
       </trans-unit>
+      <trans-unit id="animal.allergy">
+        <source>Allergy: {allergen}</source>
+        <target state="needs-review-translation">حساسية: {allergen}</target>
+      </trans-unit>
+      <trans-unit id="animal.bites">
+        <source>Bites</source>
+        <target state="needs-review-translation">يعض</target>
+      </trans-unit>
+      <trans-unit id="animal.cage">
+        <source>Cage {cage}</source>
+        <target state="needs-review-translation">القفص {cage}</target>
+      </trans-unit>
+      <trans-unit id="animal.notFound">
+        <source>There is no animal at this address. Go back and find it in the list.</source>
+        <target state="needs-review-translation">لا يوجد حيوان في هذا العنوان. ارجع وابحث عنه في القائمة.</target>
+      </trans-unit>
+      <trans-unit id="animal.quarantine">
+        <source>Quarantine</source>
+        <target state="needs-review-translation">حجر صحي</target>
+      </trans-unit>
+      <trans-unit id="animal.status.adopted">
+        <source>Adopted</source>
+        <target state="needs-review-translation">تم تبنيه</target>
+      </trans-unit>
+      <trans-unit id="animal.status.inFoster">
+        <source>In foster care</source>
+        <target state="needs-review-translation">في رعاية مؤقتة</target>
+      </trans-unit>
+      <trans-unit id="animal.status.inShelter">
+        <source>In shelter</source>
+        <target state="needs-review-translation">في الملجأ</target>
+      </trans-unit>
+      <trans-unit id="animals.clear">
+        <source>Clear search and filters</source>
+        <target state="needs-review-translation">مسح البحث والتصفية</target>
+      </trans-unit>
+      <trans-unit id="animals.count">
+        <source>{count, plural, one {# animal} other {# animals}}</source>
+        <target state="needs-review-translation">{count, plural, zero {لا توجد حيوانات} one {حيوان واحد} two {حيوانان} few {# حيوانات} many {# حيوانًا} other {# حيوان}}</target>
+      </trans-unit>
+      <trans-unit id="animals.notFound">
+        <source>No animals found</source>
+        <target state="needs-review-translation">لم يتم العثور على حيوانات</target>
+      </trans-unit>
+      <trans-unit id="animals.notFoundDescription">
+        <source>Check the search text and the filters.</source>
+        <target state="needs-review-translation">تحقق من نص البحث والتصفية.</target>
+      </trans-unit>
+      <trans-unit id="animals.search">
+        <source>Name or cage</source>
+        <target state="needs-review-translation">الاسم أو القفص</target>
+      </trans-unit>
+      <trans-unit id="animals.select">
+        <source>Select an animal</source>
+        <target state="needs-review-translation">اختر حيوانًا</target>
+      </trans-unit>
+      <trans-unit id="animals.selectDescription">
+        <source>Its details will be here.</source>
+        <target state="needs-review-translation">ستظهر تفاصيله هنا.</target>
+      </trans-unit>
+      <trans-unit id="animals.showing">
+        <source>Showing {shown, number} of {total, number}</source>
+        <target state="needs-review-translation">عرض {shown, number} من {total, number}</target>
+      </trans-unit>
+      <trans-unit id="animals.showingFiltered">
+        <source>Showing {shown, number} of {total, number} · {filters}</source>
+        <target state="needs-review-translation">عرض {shown, number} من {total, number} · {filters}</target>
+      </trans-unit>
       <trans-unit id="colorMode.label">
         <source>Color mode</source>
         <target state="needs-review-translation">وضع الألوان</target>
@@ -238,6 +306,34 @@
         <source>Notes deleted</source>
         <target state="needs-review-translation">تم حذف الملاحظات</target>
       </trans-unit>
+      <trans-unit id="filter.active">
+        <source>Filter · {count, number}</source>
+        <target state="needs-review-translation">تصفية · {count, number}</target>
+      </trans-unit>
+      <trans-unit id="filter.branch">
+        <source>Branch</source>
+        <target state="needs-review-translation">الفرع</target>
+      </trans-unit>
+      <trans-unit id="filter.option">
+        <source>{name} · {count, number}</source>
+        <target state="needs-review-translation">{name} · {count, number}</target>
+      </trans-unit>
+      <trans-unit id="filter.show">
+        <source>Show {count, number}</source>
+        <target state="needs-review-translation">عرض {count, number}</target>
+      </trans-unit>
+      <trans-unit id="filter.species">
+        <source>Species</source>
+        <target state="needs-review-translation">النوع</target>
+      </trans-unit>
+      <trans-unit id="filter.status">
+        <source>Status</source>
+        <target state="needs-review-translation">الحالة</target>
+      </trans-unit>
+      <trans-unit id="filter.title">
+        <source>Filter</source>
+        <target state="needs-review-translation">تصفية</target>
+      </trans-unit>
       <trans-unit id="language.label">
         <source>Language</source>
         <target state="needs-review-translation">اللغة</target>
@@ -278,6 +374,10 @@
         <source>Staff</source>
         <target state="needs-review-translation">موظف</target>
       </trans-unit>
+      <trans-unit id="search.clear">
+        <source>Clear the search text</source>
+        <target state="needs-review-translation">مسح نص البحث</target>
+      </trans-unit>
       <trans-unit id="section.animals">
         <source>Animals</source>
         <target state="needs-review-translation">الحيوانات</target>
@@ -309,6 +409,18 @@
       <trans-unit id="section.tasks">
         <source>Tasks</source>
         <target state="needs-review-translation">المهام</target>
+      </trans-unit>
+      <trans-unit id="species.cat">
+        <source>Cat</source>
+        <target state="needs-review-translation">قطة</target>
+      </trans-unit>
+      <trans-unit id="species.dog">
+        <source>Dog</source>
+        <target state="needs-review-translation">كلب</target>
+      </trans-unit>
+      <trans-unit id="species.rabbit">
+        <source>Rabbit</source>
+        <target state="needs-review-translation">أرنب</target>
       </trans-unit>
     </body>
   </file>

@@ -60,3 +60,13 @@ test('isolates a numeric text that is a value of a string', async () => {
   const text = i18n.t('example.greeting', { name: '6 / 9' })
   expect(text).toContain(leftToRight('6 / 9'))
 })
+
+test.each([
+  ['en', ', '],
+  ['uk', ' і '],
+  ['ar', ' و'],
+])('joins and isolates the items of a list in %s', (language, separator) => {
+  expect(createFormat(language).formatList(['Dog', 'Main shelter'])).toBe(
+    isolated('Dog') + separator + isolated('Main shelter'),
+  )
+})
