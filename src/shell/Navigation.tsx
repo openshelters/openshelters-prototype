@@ -6,6 +6,7 @@ import { bottomBarRef } from '@/components/barHeight'
 import { NavItemButton, SectionLink } from '@/shell/NavItem'
 import { useRole } from '@/shell/role'
 import { navigation, sections } from '@/shell/sections'
+import { useIsKeyboardOpen } from '@/shell/useIsKeyboardOpen'
 
 // One navigation for each size of the screen; only one of them is visible.
 // docs/ui_rules.md → Layouts.
@@ -14,6 +15,7 @@ import { navigation, sections } from '@/shell/sections'
 export function BottomBar({ onOpenMenu }: { onOpenMenu: () => void }) {
   const { t } = useTranslation()
   const { main } = navigation[useRole().role]
+  const isKeyboardOpen = useIsKeyboardOpen()
   return (
     <Grid
       ref={bottomBarRef}
@@ -21,6 +23,8 @@ export function BottomBar({ onOpenMenu }: { onOpenMenu: () => void }) {
       as="nav"
       aria-label={t('navigation.label')}
       hideFrom="md"
+      // The keyboard leaves little space for the list.
+      display={isKeyboardOpen ? 'none' : 'grid'}
       // Sticky, not fixed: the bar has its own place after the content, so it
       // never covers the end of the page.
       position="sticky"
