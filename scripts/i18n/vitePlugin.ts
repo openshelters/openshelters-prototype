@@ -15,7 +15,7 @@ export function xliffPlugin(): Plugin {
       filter: { id: /\.xlf(\?pseudo)?$/ },
       async handler(xml, id) {
         const isPseudo = id.endsWith('?pseudo')
-        const messages = await readXliff(xml)
+        const { messages } = await readXliff(xml)
         for (const [key, text] of Object.entries(messages)) {
           try {
             messages[key] = isolateValues(

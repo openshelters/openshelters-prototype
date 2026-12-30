@@ -17,11 +17,16 @@ test('reads English from the source and other languages from the target', async 
       <note>A menu item</note>
     </trans-unit>`
 
+  const english = { 'menu.food': 'Food & water' }
   expect(await readXliff(xliff('', unit))).toEqual({
-    'menu.food': 'Food & water',
+    language: 'en',
+    sources: english,
+    messages: english,
   })
   expect(await readXliff(xliff('target-language="uk"', unit))).toEqual({
-    'menu.food': 'Їжа & вода',
+    language: 'uk',
+    sources: english,
+    messages: { 'menu.food': 'Їжа & вода' },
   })
 })
 
@@ -30,7 +35,8 @@ test('skips a text without a translation, so that the app shows English', async 
     <trans-unit id="a"><source>A</source></trans-unit>
     <trans-unit id="b"><source>B</source><target></target></trans-unit>`
 
-  expect(await readXliff(xliff('target-language="uk"', units))).toEqual({})
+  const { messages } = await readXliff(xliff('target-language="uk"', units))
+  expect(messages).toEqual({})
 })
 
 test('isolates every value that is shown', () => {

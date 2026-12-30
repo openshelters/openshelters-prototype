@@ -6,6 +6,7 @@ declare module 'xliff/xliff12ToJs' {
     xml: string,
     options: { inlineAsString: true },
   ): Promise<{
+    sourceLanguage: string
     targetLanguage?: string
     resources: Record<string, Record<string, Unit>>
   }>

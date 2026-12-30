@@ -17,20 +17,31 @@ import xliff12ToJs from 'xliff/xliff12ToJs'
 /** Texts by key. The texts use the ICU MessageFormat syntax. */
 export type Messages = Record<string, string>
 
-/** The texts of one XLIFF file: English from <source>, others from <target>. */
-export async function readXliff(xml: string): Promise<Messages> {
-  const { targetLanguage, resources } = await xliff12ToJs(xml, {
+export type Translation = {
+  language: string
+  /** The English text that each translation was made from. */
+  sources: Messages
+  messages: Messages
+}
+
+/** Reads one XLIFF file. In the English file, the messages are the sources. */
+export async function readXliff(xml: string): Promise<Translation> {
+  const { sourceLanguage, targetLanguage, resources } = await xliff12ToJs(xml, {
     inlineAsString: true,
   })
-  const field = targetLanguage ? 'target' : 'source'
-  const messages: Messages = {}
+  const sources: Messages = {}
+  const targets: Messages = {}
   for (const units of Object.values(resources)) {
-    for (const [key, unit] of Object.entries(units)) {
-      const text = unit[field]
-      if (text) messages[key] = text
+    for (const [key, { source, target }] of Object.entries(units)) {
+      if (source) sources[key] = source
+      if (target) targets[key] = target
     }
   }
-  return messages
+  return {
+    language: targetLanguage ?? sourceLanguage,
+    sources,
+    messages: targetLanguage ? targets : sources,
+  }
 }
 
 // The same option as in i18next-icu: tags such as <b> are normal text for the
