@@ -29,6 +29,7 @@ export const animals: Animal[] = [
     ...inShelter(mainShelter, 'A1'),
     photo: bella,
     warnings: [],
+    responsible: people.maria,
   },
   {
     id: 'bim',
@@ -38,6 +39,7 @@ export const animals: Animal[] = [
     // It has just arrived.
     photo: null,
     warnings: [{ type: 'quarantine' }],
+    responsible: people.omar,
   },
   {
     id: 'daisy',
@@ -45,7 +47,8 @@ export const animals: Animal[] = [
     species: 'dog',
     ...inShelter(mainShelter, 'A5'),
     photo: daisy,
-    warnings: [],
+    warnings: [{ type: 'allergy', allergen: 'other', name: 'Amoxicillin' }],
+    responsible: people.omar,
   },
   {
     id: 'domino',
@@ -54,6 +57,7 @@ export const animals: Animal[] = [
     ...inShelter(riverside, 'C1'),
     photo: domino,
     warnings: [],
+    responsible: people.maria,
   },
   {
     id: 'kiwi',
@@ -62,6 +66,7 @@ export const animals: Animal[] = [
     ...inShelter(riverside, 'R1'),
     photo: kiwi,
     warnings: [],
+    responsible: people.maria,
   },
   {
     id: 'luna',
@@ -73,6 +78,7 @@ export const animals: Animal[] = [
     foster: people.anna,
     photo: luna,
     warnings: [],
+    responsible: people.maria,
   },
   {
     id: 'max',
@@ -81,6 +87,7 @@ export const animals: Animal[] = [
     ...inShelter(mainShelter, 'A3'),
     photo: max,
     warnings: [{ type: 'allergy', allergen: 'chicken' }],
+    responsible: people.omar,
   },
   {
     id: 'milo',
@@ -89,6 +96,7 @@ export const animals: Animal[] = [
     ...inShelter(riverside, 'C4'),
     photo: milo,
     warnings: [{ type: 'bites' }],
+    responsible: people.omar,
   },
   {
     id: 'rocky',
@@ -97,6 +105,7 @@ export const animals: Animal[] = [
     ...inShelter(mainShelter, 'A7'),
     photo: rocky,
     warnings: [{ type: 'bites' }, { type: 'allergy', allergen: 'beef' }],
+    responsible: people.omar,
   },
   {
     id: 'sharik',
@@ -105,6 +114,7 @@ export const animals: Animal[] = [
     ...inShelter(riverside, 'B2'),
     photo: sharik,
     warnings: [],
+    responsible: people.maria,
   },
   {
     id: 'simba',
@@ -116,6 +126,7 @@ export const animals: Animal[] = [
     foster: null,
     photo: simba,
     warnings: [],
+    responsible: people.maria,
   },
   {
     id: 'zlata',
@@ -127,5 +138,6 @@ export const animals: Animal[] = [
     foster: people.olha,
     photo: zlata,
     warnings: [],
+    responsible: people.omar,
   },
 ]

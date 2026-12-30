@@ -176,7 +176,10 @@ function HeaderBar({
   )
 }
 
-/** Phone: the bar that takes the place of the bottom bar (AppShell.tsx). */
+/**
+ * Phone: the bar that takes the place of the bottom bar (AppShell.tsx). All
+ * buttons have the same height, and the main button uses the free width.
+ */
 function ActionBar({ onBack, mainAction, onOpenMore }: Actions) {
   const { t } = useTranslation()
   return (
@@ -187,30 +190,22 @@ function ActionBar({ onBack, mainAction, onOpenMore }: Actions) {
       position="sticky"
       bottom="0"
       zIndex="docked"
-      align="center"
-      gap="1"
-      px="1"
-      pt="1"
-      pb="calc(env(safe-area-inset-bottom) + {spacing.1})"
+      gap="2"
+      px="4"
+      pt="2"
+      pb="calc(env(safe-area-inset-bottom) + {spacing.2})"
       bg="bg"
       borderTopWidth="1px"
     >
-      <NavItemButton
-        layout="column"
-        flex="1"
-        aria-haspopup={undefined}
-        onClick={onBack}
-      >
+      <NavItemButton {...sideButton} aria-haspopup={undefined} onClick={onBack}>
         <BackIcon />
         {t('action.back')}
       </NavItemButton>
-      {/* Back has the same place on every screen, also without the others. */}
-      {mainAction ? (
+      {mainAction && (
         <Button
-          flex="3"
+          flex="1"
           minW="0"
           height="auto"
-          minH="12"
           py="2"
           textStyle="md"
           whiteSpace="normal"
@@ -218,20 +213,26 @@ function ActionBar({ onBack, mainAction, onOpenMore }: Actions) {
         >
           {mainAction.label}
         </Button>
-      ) : (
-        <Box flex="3" />
       )}
-      {onOpenMore ? (
-        <NavItemButton layout="column" flex="1" onClick={onOpenMore}>
+      {onOpenMore && (
+        <NavItemButton {...sideButton} ms="auto" onClick={onOpenMore}>
           <Ellipsis />
           {t('action.more')}
         </NavItemButton>
-      ) : (
-        <Box flex="1" />
       )}
     </Flex>
   )
 }
+
+/** Back and More have the same size on every screen. */
+const sideButton = {
+  layout: 'column',
+  flexShrink: '0',
+  width: '16',
+  minH: '12',
+  gap: '0',
+  py: '1',
+} as const
 
 /** The only icon that is mirrored: docs/ui_rules.md → RTL. */
 function BackIcon() {

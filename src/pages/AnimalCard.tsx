@@ -1,20 +1,10 @@
-import {
-  Card,
-  Center,
-  Heading,
-  HStack,
-  Image,
-  Span,
-  Stack,
-} from '@chakra-ui/react'
-import { Cat, Dog, Heart, House, HouseHeart, Rabbit } from 'lucide-react'
+import { Card, Heading, HStack, Span, Stack } from '@chakra-ui/react'
 import { useTranslation } from 'react-i18next'
 import { NavLink } from 'react-router'
 import type { Animal } from '@/api/types'
 import { SafetyWarnings } from '@/components/SafetyWarnings'
-
-const statusIcons = { inShelter: House, inFoster: HouseHeart, adopted: Heart }
-const speciesIcons = { dog: Dog, cat: Cat, rabbit: Rabbit }
+import { AnimalPhoto } from '@/pages/AnimalPhoto'
+import { AnimalStatusLabel } from '@/pages/AnimalStatusLabel'
 
 /** One animal in the list. The whole card is a link. */
 export function AnimalCard({
@@ -26,9 +16,7 @@ export function AnimalCard({
   replace: boolean
 }) {
   const { t } = useTranslation()
-  const { name, species, status, cage, foster, photo, warnings } = animal
-  const StatusIcon = statusIcons[status]
-  const SpeciesIcon = speciesIcons[species]
+  const { name, status, cage, foster, warnings } = animal
   return (
     <Card.Root
       asChild
@@ -44,38 +32,13 @@ export function AnimalCard({
       }}
     >
       <NavLink to={`/animals/${animal.id}`} replace={replace}>
-        <Center
-          flexShrink="0"
-          boxSize="24"
-          rounded="l2"
-          overflow="hidden"
-          bg="bg.muted"
-          color="fg.muted"
-        >
-          {photo ? (
-            <Image
-              src={photo}
-              alt={t(`species.${species}`)}
-              boxSize="full"
-              fit="cover"
-            />
-          ) : (
-            <SpeciesIcon
-              role="img"
-              aria-label={t(`species.${species}`)}
-              size="40"
-            />
-          )}
-        </Center>
+        <AnimalPhoto animal={animal} flexShrink="0" boxSize="24" />
         <Stack gap="1.5" minW="0" flex="1">
           <Heading as="h2" size="lg" overflowWrap="anywhere">
             <bdi>{name}</bdi>
           </Heading>
           <HStack wrap="wrap" gapX="3" gapY="0.5" textStyle="sm">
-            <HStack gap="1.5" color="fg.muted">
-              <StatusIcon size="16" />
-              {t(`animal.status.${status}`)}
-            </HStack>
+            <AnimalStatusLabel status={status} color="fg.muted" />
             {cage && (
               <Span fontWeight="semibold">{t('animal.cage', { cage })}</Span>
             )}

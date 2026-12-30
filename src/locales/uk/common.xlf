@@ -54,6 +54,50 @@
         <source>Undo</source>
         <target state="needs-review-translation">Скасувати</target>
       </trans-unit>
+      <trans-unit id="allergen.beef">
+        <source>beef</source>
+        <target state="needs-review-translation">яловичина</target>
+      </trans-unit>
+      <trans-unit id="allergen.chicken">
+        <source>chicken</source>
+        <target state="needs-review-translation">курятина</target>
+      </trans-unit>
+      <trans-unit id="allergen.corn">
+        <source>corn</source>
+        <target state="needs-review-translation">кукурудза</target>
+      </trans-unit>
+      <trans-unit id="allergen.dairy">
+        <source>milk products</source>
+        <target state="needs-review-translation">молочні продукти</target>
+      </trans-unit>
+      <trans-unit id="allergen.egg">
+        <source>eggs</source>
+        <target state="needs-review-translation">яйця</target>
+      </trans-unit>
+      <trans-unit id="allergen.fish">
+        <source>fish</source>
+        <target state="needs-review-translation">риба</target>
+      </trans-unit>
+      <trans-unit id="allergen.insectStings">
+        <source>insect stings</source>
+        <target state="needs-review-translation">укуси комах</target>
+      </trans-unit>
+      <trans-unit id="allergen.lamb">
+        <source>lamb</source>
+        <target state="needs-review-translation">баранина</target>
+      </trans-unit>
+      <trans-unit id="allergen.pork">
+        <source>pork</source>
+        <target state="needs-review-translation">свинина</target>
+      </trans-unit>
+      <trans-unit id="allergen.soy">
+        <source>soy</source>
+        <target state="needs-review-translation">соя</target>
+      </trans-unit>
+      <trans-unit id="allergen.wheat">
+        <source>wheat</source>
+        <target state="needs-review-translation">пшениця</target>
+      </trans-unit>
       <trans-unit id="animal.allergy">
         <source>Allergy: {allergen}</source>
         <target state="needs-review-translation">Алергія: {allergen}</target>
@@ -66,6 +110,14 @@
         <source>Cage {cage}</source>
         <target state="needs-review-translation">Вольєр {cage}</target>
       </trans-unit>
+      <trans-unit id="animal.cageLabel">
+        <source>Cage</source>
+        <target state="needs-review-translation">Вольєр</target>
+      </trans-unit>
+      <trans-unit id="animal.foster">
+        <source>Foster carer</source>
+        <target state="needs-review-translation">Опікун на перетримці</target>
+      </trans-unit>
       <trans-unit id="animal.notFound">
         <source>There is no animal at this address. Go back and find it in the list.</source>
         <target state="needs-review-translation">За цією адресою немає тварини. Поверніться і знайдіть її у списку.</target>
@@ -73,6 +125,10 @@
       <trans-unit id="animal.quarantine">
         <source>Quarantine</source>
         <target state="needs-review-translation">Карантин</target>
+      </trans-unit>
+      <trans-unit id="animal.responsible">
+        <source>Responsible person</source>
+        <target state="needs-review-translation">Відповідальна особа</target>
       </trans-unit>
       <trans-unit id="animal.status.adopted">
         <source>Adopted</source>
@@ -334,9 +390,41 @@
         <source>Filter</source>
         <target state="needs-review-translation">Фільтр</target>
       </trans-unit>
+      <trans-unit id="history.title">
+        <source>History</source>
+        <target state="needs-review-translation">Історія</target>
+      </trans-unit>
+      <trans-unit id="history.adopted">
+        <source>Adopted</source>
+        <target state="needs-review-translation">Прилаштовано</target>
+      </trans-unit>
+      <trans-unit id="history.arrived">
+        <source>Arrived at the shelter</source>
+        <target state="needs-review-translation">Прибуття до притулку</target>
+      </trans-unit>
+      <trans-unit id="history.info">
+        <source>{date}, {time} · {name}</source>
+        <target state="needs-review-translation">{date}, {time} · {name}</target>
+      </trans-unit>
+      <trans-unit id="history.moved">
+        <source>Moved to cage {cage}</source>
+        <target state="needs-review-translation">Переведено у вольєр {cage}</target>
+      </trans-unit>
+      <trans-unit id="history.note">
+        <source>Note</source>
+        <target state="needs-review-translation">Нотатка</target>
+      </trans-unit>
+      <trans-unit id="history.wentToFoster">
+        <source>Went to foster care: {name}</source>
+        <target state="needs-review-translation">Передано на перетримку: {name}</target>
+      </trans-unit>
       <trans-unit id="language.label">
         <source>Language</source>
         <target state="needs-review-translation">Мова</target>
+      </trans-unit>
+      <trans-unit id="medicalRecord.title">
+        <source>Medical record</source>
+        <target state="needs-review-translation">Медична картка</target>
       </trans-unit>
       <trans-unit id="medication.overdueDoses">
         <source>{count, plural, =0 {No overdue doses} one {# dose is overdue} other {# doses are overdue}}</source>
@@ -350,6 +438,26 @@
         <source>Main navigation</source>
         <target state="needs-review-translation">Головна навігація</target>
       </trans-unit>
+      <trans-unit id="note.add">
+        <source>Add note</source>
+        <target state="needs-review-translation">Додати нотатку</target>
+      </trans-unit>
+      <trans-unit id="note.label">
+        <source>Note</source>
+        <target state="needs-review-translation">Нотатка</target>
+      </trans-unit>
+      <trans-unit id="note.notDeleted">
+        <source>The note was not removed. Check the internet connection.</source>
+        <target state="needs-review-translation">Нотатку не прибрано. Перевірте з’єднання з інтернетом.</target>
+      </trans-unit>
+      <trans-unit id="note.notSent">
+        <source>The note was not sent. Your text is saved on this device. Check the internet connection and try again.</source>
+        <target state="needs-review-translation">Нотатку не надіслано. Ваш текст збережено на цьому пристрої. Перевірте з’єднання з інтернетом і спробуйте ще раз.</target>
+      </trans-unit>
+      <trans-unit id="note.saved">
+        <source>Note saved</source>
+        <target state="needs-review-translation">Нотатку збережено</target>
+      </trans-unit>
       <trans-unit id="notFound.title">
         <source>Page not found</source>
         <target state="needs-review-translation">Сторінку не знайдено</target>
@@ -361,6 +469,26 @@
       <trans-unit id="notFound.openStart">
         <source>Open the start page</source>
         <target state="needs-review-translation">Відкрити початкову сторінку</target>
+      </trans-unit>
+      <trans-unit id="resetData.open">
+        <source>Reset demo data</source>
+        <target state="needs-review-translation">Скинути демодані</target>
+      </trans-unit>
+      <trans-unit id="resetData.title">
+        <source>Reset demo data?</source>
+        <target state="needs-review-translation">Скинути демодані?</target>
+      </trans-unit>
+      <trans-unit id="resetData.confirm">
+        <source>Reset</source>
+        <target state="needs-review-translation">Скинути</target>
+      </trans-unit>
+      <trans-unit id="resetData.description">
+        <source>Everything that was added or changed in the demo will be deleted, also text that is not sent. You cannot undo this. The role, language and colors stay.</source>
+        <target state="needs-review-translation">Усе, що було додано або змінено в демо, буде видалено, також ненадісланий текст. Цю дію не можна скасувати. Роль, мова та кольори залишаться.</target>
+      </trans-unit>
+      <trans-unit id="resetData.done">
+        <source>Demo data reset</source>
+        <target state="needs-review-translation">Демодані скинуто</target>
       </trans-unit>
       <trans-unit id="role.label">
         <source>Role</source>

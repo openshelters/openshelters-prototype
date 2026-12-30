@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Badge, Button, Card, Stack, Text, Wrap } from '@chakra-ui/react'
-import { OctagonAlert, WheatOff } from 'lucide-react'
+import { Ban, OctagonAlert } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { DraftField } from '@/components/DraftField'
 import { Sheet } from '@/components/Sheet'
@@ -85,7 +85,7 @@ export function ExampleNestedPage() {
       parentPath="/examples"
       warningIcons={
         <>
-          <WheatOff size="20" />
+          <Ban size="20" />
           <OctagonAlert size="20" />
         </>
       }
@@ -93,7 +93,7 @@ export function ExampleNestedPage() {
         <Stack gap="3" mt="2">
           <Wrap>
             <Badge size="lg" colorPalette="red" variant="solid">
-              <WheatOff size="16" />
+              <Ban size="16" />
               {t('example.allergy')}
             </Badge>
             <Badge size="lg" colorPalette="red" variant="solid">

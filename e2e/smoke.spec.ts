@@ -7,6 +7,7 @@ const routes = [
   { name: 'home', path: '/home' },
   { name: 'animals', path: '/animals' },
   { name: 'animal', path: '/animals/max' },
+  { name: 'animal-medical-record', path: '/animals/max/medical-record' },
   { name: 'tasks', path: '/tasks' },
   { name: 'meds', path: '/meds' },
   { name: 'intake', path: '/intake' },
@@ -221,6 +222,48 @@ for (const { code } of languages) {
     )
   })
 }
+
+test('the reset of the demo data removes notes and typed text', async ({
+  page,
+}, testInfo) => {
+  const project = testInfo.project.name
+  const panel = page.getByRole('dialog')
+  const addNote = page.getByRole('button', { name: 'Add note' })
+  await page.goto('/animals')
+  await page.evaluate(() => localStorage.setItem('role', 'staff'))
+  await page.reload()
+  await page.getByRole('link', { name: 'Max' }).click()
+  await addNote.click()
+  await panel.getByLabel('Note').fill('Saved note')
+  await panel.getByRole('button', { name: 'Save' }).click()
+  await expect(panel).toBeHidden()
+  await expect(page.getByText('Saved note')).toBeVisible()
+  await addNote.click()
+  await panel.getByLabel('Note').fill('Typed text')
+  await panel.getByRole('button', { name: 'Cancel' }).click()
+  await expect(panel).toBeHidden()
+
+  // On a phone, the action bar of the animal is in place of Menu.
+  if (project === 'phone') {
+    await page.getByRole('button', { name: 'Back' }).click()
+  }
+  await openDemoPanel(page, project)
+  await panel.getByRole('button', { name: 'Reset demo data' }).click()
+  await expect(panel.getByText('You cannot undo this')).toBeVisible()
+  await panel.getByRole('button', { name: 'Reset', exact: true }).click()
+  await expect(panel).toBeHidden()
+  await expect(page.getByText('Demo data reset')).toBeVisible()
+  if (project === 'phone') {
+    await page.getByRole('link', { name: 'Max' }).click()
+  }
+
+  await expect(page).toHaveURL('/animals/max')
+  await expect(page.getByText('Arrived at the shelter')).toBeVisible()
+  await expect(page.getByText('Saved note')).toHaveCount(0)
+  await addNote.click()
+  await expect(panel.getByLabel('Note')).toHaveValue('')
+  expect(await page.evaluate(() => localStorage.getItem('role'))).toBe('staff')
+})
 
 test('a wrong address leads back to the start page', async ({ page }) => {
   await page.goto('/no-such-page')

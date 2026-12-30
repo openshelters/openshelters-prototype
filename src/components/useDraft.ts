@@ -22,6 +22,17 @@ export function useDraft(id: string) {
 
 export type Draft = ReturnType<typeof useDraft>
 
+/** Forms that are open keep their text until they are removed from the page. */
+export function deleteAllDrafts() {
+  try {
+    Object.keys(localStorage)
+      .filter((key) => key.startsWith('draft:'))
+      .forEach((key) => localStorage.removeItem(key))
+  } catch {
+    // Nothing is saved, see below.
+  }
+}
+
 // The browser can block localStorage. Then the text stays only while the page
 // is open.
 function loadDraft(storageKey: string) {

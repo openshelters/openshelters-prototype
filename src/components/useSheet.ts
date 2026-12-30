@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 
 /**
@@ -23,6 +23,13 @@ export function useSheet<Content extends string>(
   const [lastContent, setLastContent] = useState<Content>(contents[0])
   if (isOpen && openContent !== lastContent) setLastContent(openContent)
 
+  // For close() after a request: the user may have closed the sheet meanwhile,
+  // and then one more step back would leave the page.
+  const isOpenNow = useRef(isOpen)
+  useEffect(() => {
+    isOpenNow.current = isOpen
+  }, [isOpen])
+
   return {
     isOpen,
     content: openContent ?? lastContent,
@@ -35,7 +42,7 @@ export function useSheet<Content extends string>(
         preventScrollReset: true,
       }),
     close: () => {
-      if (isOpen) void navigate(-1)
+      if (isOpenNow.current) void navigate(-1)
     },
   }
 }
