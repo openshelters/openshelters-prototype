@@ -1,9 +1,9 @@
-import { Box, Button, Span, Stack, Text } from '@chakra-ui/react'
+import { Box, Button, Stack, Text } from '@chakra-ui/react'
 import { useTranslation } from 'react-i18next'
 import {
   taskResultTypes,
+  type NewTaskResult,
   type Task,
-  type TaskResult,
   type TaskResultType,
 } from '@/api/types'
 import { DraftField } from '@/components/DraftField'
@@ -11,6 +11,7 @@ import { Sheet } from '@/components/Sheet'
 import { StatusAlert } from '@/components/StatusAlert'
 import type { Draft } from '@/components/useDraft'
 import type { useSheet } from '@/components/useSheet'
+import { OptionButton } from '@/pages/OptionButton'
 
 const buttonSize = { base: 'lg', md: 'md', _pointerCoarse: 'lg' } as const
 
@@ -35,9 +36,9 @@ export function TaskResultSheet({
   isSaving: boolean
   hasError: boolean
   /** Returns false when the result was not sent. */
-  onSave: (result: TaskResult) => Promise<boolean>
+  onSave: (result: NewTaskResult) => Promise<boolean>
   /** For a result without a comment. It shows the error itself. */
-  onSaveAtOnce: (result: TaskResult | null) => Promise<void>
+  onSaveAtOnce: (result: NewTaskResult | null) => Promise<void>
 }) {
   const { t } = useTranslation()
   const content = sheet.content.split(':')[0] as
@@ -99,7 +100,7 @@ export function TaskResultSheet({
         {content === 'result' ? (
           <Stack gap="2">
             {options.map((option) => (
-              <Option
+              <OptionButton
                 key={option}
                 title={t(`task.result.${option}`)}
                 description={t(`task.resultDescription.${option}`)}
@@ -107,7 +108,7 @@ export function TaskResultSheet({
               />
             ))}
             {result && (
-              <Option
+              <OptionButton
                 title={t('task.removeResult')}
                 description={t('task.removeResultDescription')}
                 onClick={() => choose(null)}
@@ -126,36 +127,5 @@ export function TaskResultSheet({
         )}
       </Stack>
     </Sheet>
-  )
-}
-
-function Option({
-  title,
-  description,
-  onClick,
-}: {
-  title: string
-  description: string
-  onClick: () => void
-}) {
-  return (
-    <Button
-      variant="outline"
-      justifyContent="flex-start"
-      textAlign="start"
-      height="auto"
-      minH="11"
-      px="4"
-      py="2.5"
-      whiteSpace="normal"
-      onClick={onClick}
-    >
-      <Stack gap="0.5">
-        <Span>{title}</Span>
-        <Span color="fg.muted" fontWeight="normal">
-          {description}
-        </Span>
-      </Stack>
-    </Button>
   )
 }

@@ -20,7 +20,7 @@ const bottom = async (locator: Locator) => {
 }
 
 test('Back opens the previous screen', async ({ page }) => {
-  await page.goto('/shift')
+  await page.goto('/tasks')
   await page.getByRole('link', { name: 'Max' }).first().click()
   await expect(page).toHaveURL('/animals/max')
   // A closed sheet must not change where Back leads.
@@ -29,7 +29,7 @@ test('Back opens the previous screen', async ({ page }) => {
   await expect(panel(page)).toBeHidden()
 
   await button(page, 'Back').click()
-  await expect(page).toHaveURL('/shift')
+  await expect(page).toHaveURL('/tasks')
   await page.goForward()
   await expect(page).toHaveURL('/animals/max')
 })
@@ -96,19 +96,19 @@ test('after a section is opened from Menu, Back returns to the page before', asy
   page,
 }, testInfo) => {
   test.skip(testInfo.project.name === 'desktop', 'A desktop has no Menu')
-  await page.goto('/shift')
+  await page.goto('/tasks')
   await button(page, 'Menu').click()
   await panel(page).getByRole('link', { name: 'Board' }).click()
   await expect(page).toHaveURL('/board')
   await page.goBack()
-  await expect(page).toHaveURL('/shift')
+  await expect(page).toHaveURL('/tasks')
   await expect(panel(page)).toBeHidden()
 })
 
 test('a light sheet closes with a tap outside, also on its second level', async ({
   page,
 }, testInfo) => {
-  await page.goto('/shift')
+  await page.goto('/tasks')
   await button(page, 'Not done').first().click()
   await waitForAnimation(panel(page))
   await page.mouse.click(10, 10)
@@ -153,7 +153,7 @@ test.describe('a swipe down', () => {
   test('closes a light sheet on a phone', async ({ page }, testInfo) => {
     const isPhone = testInfo.project.name === 'phone'
     const handle = page.locator('[data-swipe-handle]')
-    await page.goto('/shift')
+    await page.goto('/tasks')
     await button(page, 'Not done').first().click()
     await waitForAnimation(panel(page))
     await expect(handle).toHaveCount(isPhone ? 1 : 0)
@@ -161,7 +161,7 @@ test.describe('a swipe down', () => {
     await expect(panel(page)).toBeVisible()
     await swipeDown(page, 400)
     await expect(panel(page)).toBeVisible({ visible: !isPhone })
-    await expect(page).toHaveURL('/shift')
+    await expect(page).toHaveURL('/tasks')
   })
 
   test('does not close a form or a sheet with a scroll', async ({ page }) => {
@@ -245,7 +245,7 @@ test('Reset empties a form and Undo brings the text back', async ({ page }) => {
 test('an early tap on Undo does nothing, a later tap reverts the action', async ({
   page,
 }) => {
-  await page.goto('/shift')
+  await page.goto('/tasks')
   const walk = page.getByRole('listitem', { name: 'Walk' })
   await button(walk, 'Done').click()
   const undo = button(page, 'Undo')
@@ -265,7 +265,7 @@ test('a toast is above the bar at the bottom of a phone', async ({
   const toast = page.getByRole('status')
   const bar = page.getByRole('navigation', { name: 'Main navigation' })
 
-  await page.goto('/shift')
+  await page.goto('/tasks')
   await button(page, 'Done').first().click()
   await expect(button(page, 'Undo')).toBeEnabled()
   await waitForAnimation(toast)

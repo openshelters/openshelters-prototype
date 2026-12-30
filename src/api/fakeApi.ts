@@ -1,15 +1,17 @@
 import { animals } from '@/api/fixtures/animals'
 import { branches } from '@/api/fixtures/branches'
 import { history } from '@/api/fixtures/history'
-import { currentUser } from '@/api/fixtures/people'
+import { chosenTaskTypes, currentUser, people } from '@/api/fixtures/people'
 import { createTasks } from '@/api/fixtures/tasks'
 import type {
   Animal,
   Branch,
   HistoryEvent,
+  NewTaskResult,
+  Person,
   Task,
-  TaskResult,
 } from '@/api/types'
+import type { Role } from '@/shell/role'
 
 // Imitates the future Symfony API: every function is one request. At the freeze,
 // real requests replace this file and the fixtures; the queries stay.
@@ -43,6 +45,9 @@ async function send<Data>(change: () => Data): Promise<Data> {
   if (!navigator.onLine) throw new TypeError('No network')
   return structuredClone(change())
 }
+
+/** GET /me */
+export const getCurrentUser = (): Promise<Person> => respond(() => currentUser)
 
 /** GET /animals */
 export const getAnimals = (): Promise<Animal[]> => respond(() => data.animals)
@@ -79,19 +84,49 @@ export const deleteNote = (animalId: string, noteId: string): Promise<void> =>
     )
   })
 
-/** GET /tasks?assignee=me&date=today */
-export const getMyTasks = (): Promise<Task[]> => respond(() => data.tasks)
+/**
+ * GET /tasks?date=today
+ *
+ * A volunteer gets only the allowed tasks of the chosen types. The real API knows
+ * the role of the user; here it comes from the demo panel.
+ */
+export const getTasks = (role: Role): Promise<Task[]> =>
+  respond(() =>
+    role === 'volunteer'
+      ? data.tasks.filter(
+          ({ isForVolunteers, type }) =>
+            isForVolunteers && chosenTaskTypes.includes(type),
+        )
+      : data.tasks,
+  )
+
+const changeTask = (taskId: string, change: Partial<Task>) => {
+  data.tasks = data.tasks.map((task) =>
+    task.id === taskId ? { ...task, ...change } : task,
+  )
+}
+
+/** PUT /tasks/{taskId}/owner, or DELETE when `personId` is null */
+export const setTaskOwner = (
+  taskId: string,
+  personId: string | null,
+): Promise<void> =>
+  send(() =>
+    changeTask(taskId, {
+      takenBy: Object.values(people).find(({ id }) => id === personId) ?? null,
+    }),
+  )
 
 /** PUT /tasks/{taskId}/result, or DELETE when `result` is null */
 export const setTaskResult = (
   taskId: string,
-  result: TaskResult | null,
+  result: NewTaskResult | null,
 ): Promise<void> =>
-  send(() => {
-    data.tasks = data.tasks.map((task) =>
-      task.id === taskId ? { ...task, result } : task,
-    )
-  })
+  send(() =>
+    changeTask(taskId, {
+      result: result && { ...result, author: currentUser },
+    }),
+  )
 
 /** Only for the demo: the real API does not have it. */
 export function restoreFixtures() {

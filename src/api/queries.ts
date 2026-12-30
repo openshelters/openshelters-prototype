@@ -4,12 +4,15 @@ import {
   deleteNote,
   getAnimals,
   getBranches,
+  getCurrentUser,
   getHistory,
-  getMyTasks,
+  getTasks,
   restoreFixtures,
+  setTaskOwner,
   setTaskResult,
 } from '@/api/fakeApi'
-import type { HistoryEvent, Task, TaskResult } from '@/api/types'
+import type { HistoryEvent, NewTaskResult, Person, Task } from '@/api/types'
+import type { Role } from '@/shell/role'
 
 // The only way for a screen to get and change data.
 
@@ -27,6 +30,9 @@ export const queryClient = new QueryClient({
     mutations: { networkMode: 'always' },
   },
 })
+
+export const useCurrentUser = () =>
+  useQuery({ queryKey: ['me'], queryFn: getCurrentUser })
 
 export const useAnimals = () =>
   useQuery({ queryKey: ['animals'], queryFn: getAnimals })
@@ -61,33 +67,47 @@ export const useDeleteNote = (animalId: string) =>
       ),
   })
 
-const myTasksKey = ['tasks', 'mine']
+const tasksKey = ['tasks']
 
-export const useMyTasks = () =>
-  useQuery({ queryKey: myTasksKey, queryFn: getMyTasks })
+/** The tasks that a person with this role can see. */
+export const useTasks = (role: Role) =>
+  useQuery({ queryKey: [...tasksKey, role], queryFn: () => getTasks(role) })
+
+/** Changes the loaded task in the list of every role. */
+const showTaskChange = (taskId: string, change: Partial<Task>) =>
+  queryClient.setQueriesData<Task[]>({ queryKey: tasksKey }, (tasks) =>
+    tasks?.map((task) => (task.id === taskId ? { ...task, ...change } : task)),
+  )
+
+/**
+ * Takes a task, or makes it free with null. It does not show the change before
+ * the answer: another person can be faster.
+ */
+export const useSetTaskOwner = (taskId: string) =>
+  useMutation({
+    mutationFn: (owner: Person | null) =>
+      setTaskOwner(taskId, owner?.id ?? null),
+    onSuccess: (_result, owner) => showTaskChange(taskId, { takenBy: owner }),
+  })
 
 /** Shows the new result at once. If the request fails, the old result returns. */
-export const useSetTaskResult = (taskId: string) => {
-  const showResult = (result: TaskResult | null) =>
-    queryClient.setQueryData<Task[]>(myTasksKey, (tasks) =>
-      tasks?.map((task) => (task.id === taskId ? { ...task, result } : task)),
-    )
-  return useMutation({
-    mutationFn: (result: TaskResult | null) => setTaskResult(taskId, result),
+export const useSetTaskResult = (taskId: string, author: Person) =>
+  useMutation({
+    mutationFn: (result: NewTaskResult | null) => setTaskResult(taskId, result),
     onMutate: async (result) => {
       // An answer that is on its way still has the old result.
-      await queryClient.cancelQueries({ queryKey: myTasksKey })
+      await queryClient.cancelQueries({ queryKey: tasksKey })
       const previous = queryClient
-        .getQueryData<Task[]>(myTasksKey)
-        ?.find(({ id }) => id === taskId)?.result
-      showResult(result)
+        .getQueriesData<Task[]>({ queryKey: tasksKey })
+        .flatMap(([, tasks]) => tasks ?? [])
+        .find(({ id }) => id === taskId)?.result
+      showTaskChange(taskId, { result: result && { ...result, author } })
       return { previous: previous ?? null }
     },
     onError: (_error, _result, context) => {
-      if (context) showResult(context.previous)
+      if (context) showTaskChange(taskId, { result: context.previous })
     },
   })
-}
 
 /** Demo: every screen loads the fixtures again. */
 export function resetData() {

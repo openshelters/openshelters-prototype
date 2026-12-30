@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- One Tasks screen for volunteers and staff, in place of the volunteer shift: take, return and release a task. Releasing a medication task needs a check that the dose was not given.
+
 ## Milestone 1: 2026-12-30
 
 - App shell for phones, tablets and desktops: navigation for the roles Volunteer and Staff, Menu, sheets, messages with Undo, and an error page.

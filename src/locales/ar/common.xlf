@@ -398,33 +398,9 @@
         <source>Meds</source>
         <target state="needs-review-translation">الأدوية</target>
       </trans-unit>
-      <trans-unit id="section.shift">
-        <source>Shift</source>
-        <target state="needs-review-translation">المناوبة</target>
-      </trans-unit>
       <trans-unit id="section.tasks">
         <source>Tasks</source>
         <target state="needs-review-translation">المهام</target>
-      </trans-unit>
-      <trans-unit id="shift.allFinished">
-        <source>All tasks are finished. Thank you!</source>
-        <target state="needs-review-translation">اكتملت جميع المهام. شكرًا لك!</target>
-      </trans-unit>
-      <trans-unit id="shift.cannotBeDone">
-        <source>Cannot be done: {count, number}</source>
-        <target state="needs-review-translation">تعذّر تنفيذها: {count, number}</target>
-      </trans-unit>
-      <trans-unit id="shift.notNeeded">
-        <source>Not needed: {count, number}</source>
-        <target state="needs-review-translation">غير مطلوبة: {count, number}</target>
-      </trans-unit>
-      <trans-unit id="shift.overdue">
-        <source>{count, plural, one {# task is overdue} other {# tasks are overdue}}</source>
-        <target state="needs-review-translation">{count, plural, zero {لا توجد مهام متأخرة} one {مهمة واحدة متأخرة} two {مهمتان متأخرتان} few {# مهام متأخرة} many {# مهمة متأخرة} other {# مهمة متأخرة}}</target>
-      </trans-unit>
-      <trans-unit id="shift.progress">
-        <source>{finished, number} of {total, number} tasks finished</source>
-        <target state="needs-review-translation">اكتملت {finished, number} من {total, number} من المهام</target>
       </trans-unit>
       <trans-unit id="species.cat">
         <source>Cat</source>
@@ -442,6 +418,10 @@
         <source>{task} · {name}</source>
         <target state="needs-review-translation">{task} · {name}</target>
       </trans-unit>
+      <trans-unit id="task.author">
+        <source>Result recorded by {name}</source>
+        <target state="needs-review-translation">سجّل النتيجة: {name}</target>
+      </trans-unit>
       <trans-unit id="task.change">
         <source>Change result</source>
         <target state="needs-review-translation">تغيير النتيجة</target>
@@ -453,6 +433,10 @@
       <trans-unit id="task.comment.notNeeded">
         <source>Comment (optional)</source>
         <target state="needs-review-translation">تعليق (اختياري)</target>
+      </trans-unit>
+      <trans-unit id="task.forVolunteers">
+        <source>For volunteers</source>
+        <target state="needs-review-translation">للمتطوعين</target>
       </trans-unit>
       <trans-unit id="task.notDone">
         <source>Not done</source>
@@ -469,6 +453,46 @@
       <trans-unit id="task.overdue">
         <source>Overdue</source>
         <target state="needs-review-translation">متأخرة</target>
+      </trans-unit>
+      <trans-unit id="task.owner">
+        <source>Taken by {name}</source>
+        <target state="needs-review-translation">المسؤول: {name}</target>
+      </trans-unit>
+      <trans-unit id="task.ownerIsYou">
+        <source>Your task</source>
+        <target state="needs-review-translation">مهمتك</target>
+      </trans-unit>
+      <trans-unit id="task.ownerNotSaved">
+        <source>The change was not saved. Check the internet connection.</source>
+        <target state="needs-review-translation">لم يتم حفظ التغيير. تحقق من الاتصال بالإنترنت.</target>
+      </trans-unit>
+      <trans-unit id="task.release">
+        <source>Release task</source>
+        <target state="needs-review-translation">إتاحة المهمة</target>
+      </trans-unit>
+      <trans-unit id="task.releaseDoseGiven">
+        <source>The dose was given</source>
+        <target state="needs-review-translation">تم إعطاء الجرعة</target>
+      </trans-unit>
+      <trans-unit id="task.releaseDoseGivenDescription">
+        <source>Save the task as done, so that nobody gives the dose again.</source>
+        <target state="needs-review-translation">احفظ المهمة كمكتملة حتى لا يعطي أحد الجرعة مرة أخرى.</target>
+      </trans-unit>
+      <trans-unit id="task.releaseDoseNotGiven">
+        <source>I asked, the dose was not given</source>
+        <target state="needs-review-translation">سألت، ولم يتم إعطاء الجرعة</target>
+      </trans-unit>
+      <trans-unit id="task.releaseDoseWarning">
+        <source>Ask {name} first. A second dose can be dangerous. You are responsible if you release this task.</source>
+        <target state="needs-review-translation">اسأل {name} أولًا. قد تكون الجرعة الثانية خطيرة. أنت المسؤول إذا أتحت هذه المهمة.</target>
+      </trans-unit>
+      <trans-unit id="task.releaseWarning">
+        <source>Talk to {name} first. You are responsible if you release this task.</source>
+        <target state="needs-review-translation">تحدث مع {name} أولًا. أنت المسؤول إذا أتحت هذه المهمة.</target>
+      </trans-unit>
+      <trans-unit id="task.released">
+        <source>Task released</source>
+        <target state="needs-review-translation">أصبحت المهمة متاحة</target>
       </trans-unit>
       <trans-unit id="task.removeResult">
         <source>Remove the result</source>
@@ -502,6 +526,14 @@
         <source>The situation has changed, so it no longer needs to be done.</source>
         <target state="needs-review-translation">تغيّر الوضع، ولم تعد هناك حاجة إلى تنفيذها.</target>
       </trans-unit>
+      <trans-unit id="task.return">
+        <source>Return task</source>
+        <target state="needs-review-translation">إرجاع المهمة</target>
+      </trans-unit>
+      <trans-unit id="task.returned">
+        <source>Task returned</source>
+        <target state="needs-review-translation">تم إرجاع المهمة</target>
+      </trans-unit>
       <trans-unit id="task.saved.cannotBeDone">
         <source>Saved: cannot be done</source>
         <target state="needs-review-translation">تم الحفظ: تعذّر تنفيذها</target>
@@ -517,6 +549,14 @@
       <trans-unit id="task.saved.removed">
         <source>Result removed</source>
         <target state="needs-review-translation">تمت إزالة النتيجة</target>
+      </trans-unit>
+      <trans-unit id="task.take">
+        <source>Take task</source>
+        <target state="needs-review-translation">أخذ المهمة</target>
+      </trans-unit>
+      <trans-unit id="task.taken">
+        <source>Task taken</source>
+        <target state="needs-review-translation">تم أخذ المهمة</target>
       </trans-unit>
       <trans-unit id="task.type.cleaning">
         <source>Clean</source>
@@ -534,6 +574,10 @@
         <source>Do the laundry</source>
         <target state="needs-review-translation">غسل الأغطية والمناشف</target>
       </trans-unit>
+      <trans-unit id="task.type.medication">
+        <source>Give medicine</source>
+        <target state="needs-review-translation">إعطاء الدواء</target>
+      </trans-unit>
       <trans-unit id="task.type.play">
         <source>Play</source>
         <target state="needs-review-translation">اللعب</target>
@@ -541,6 +585,26 @@
       <trans-unit id="task.type.walk">
         <source>Walk</source>
         <target state="needs-review-translation">المشي</target>
+      </trans-unit>
+      <trans-unit id="tasks.allFinished">
+        <source>All tasks are finished. Thank you!</source>
+        <target state="needs-review-translation">اكتملت جميع المهام. شكرًا لك!</target>
+      </trans-unit>
+      <trans-unit id="tasks.cannotBeDone">
+        <source>Cannot be done: {count, number}</source>
+        <target state="needs-review-translation">تعذّر تنفيذها: {count, number}</target>
+      </trans-unit>
+      <trans-unit id="tasks.notNeeded">
+        <source>Not needed: {count, number}</source>
+        <target state="needs-review-translation">غير مطلوبة: {count, number}</target>
+      </trans-unit>
+      <trans-unit id="tasks.overdue">
+        <source>{count, plural, one {# task is overdue} other {# tasks are overdue}}</source>
+        <target state="needs-review-translation">{count, plural, zero {لا توجد مهام متأخرة} one {مهمة واحدة متأخرة} two {مهمتان متأخرتان} few {# مهام متأخرة} many {# مهمة متأخرة} other {# مهمة متأخرة}}</target>
+      </trans-unit>
+      <trans-unit id="tasks.progress">
+        <source>{finished, number} of {total, number} tasks finished</source>
+        <target state="needs-review-translation">اكتملت {finished, number} من {total, number} من المهام</target>
       </trans-unit>
     </body>
   </file>

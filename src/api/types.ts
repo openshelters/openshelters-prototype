@@ -59,7 +59,7 @@ export type Animal = {
 
 /** The kinds of tasks with a name in every language: the text `task.type.<name>`. */
 export type TaskType =
-  'cleaning' | 'dishes' | 'feeding' | 'laundry' | 'play' | 'walk'
+  'cleaning' | 'dishes' | 'feeding' | 'laundry' | 'medication' | 'play' | 'walk'
 
 export const taskResultTypes = ['done', 'notNeeded', 'cannotBeDone'] as const
 export type TaskResultType = (typeof taskResultTypes)[number]
@@ -68,9 +68,14 @@ export type TaskResult = {
   type: TaskResultType
   /** The text that a person typed. It can be empty, but not for `cannotBeDone`. */
   comment: string
+  /** The person who recorded it. This can be another person than `takenBy`. */
+  author: Person
 }
 
-/** A task of the shift. It is about one animal or about no animal. */
+/** The server adds the author: it is the person who sends the result. */
+export type NewTaskResult = Omit<TaskResult, 'author'>
+
+/** A task of the shelter for today. It is about one animal or about no animal. */
 export type Task = {
   id: string
   type: TaskType
@@ -81,6 +86,10 @@ export type Task = {
   /** What is important to know, as the staff typed it. It can be empty. */
   instructions: string
   animal: Animal | null
+  /** Volunteers can do it too. It is always false for a medication task. */
+  isForVolunteers: boolean
+  /** null: the task is free. The person stays here after the task is finished. */
+  takenBy: Person | null
   /** null: nobody has recorded a result yet. */
   result: TaskResult | null
 }

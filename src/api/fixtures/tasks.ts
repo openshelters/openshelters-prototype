@@ -1,12 +1,12 @@
 import { animals } from '@/api/fixtures/animals'
+import { currentUser, people } from '@/api/fixtures/people'
 import type { Task } from '@/api/types'
 
 const animal = (id: string) => animals.find((item) => item.id === id) ?? null
 
 /**
- * The tasks of the current user for today, in the order of their time. The times
- * are counted from now, so that every demo has one overdue task and tasks for
- * later.
+ * The tasks of the shelter for today, in the order of their time. The times are
+ * counted from now, so that every demo has overdue tasks and tasks for later.
  */
 export function createTasks(): Task[] {
   const quarter = 15 * 60_000
@@ -22,7 +22,9 @@ export function createTasks(): Task[] {
       place: 'Dog wing',
       instructions: 'One bowl of dry food and fresh water.',
       animal: animal('bella'),
-      result: { type: 'done', comment: '' },
+      isForVolunteers: true,
+      takenBy: currentUser,
+      result: { type: 'done', comment: '', author: currentUser },
     },
     {
       id: 'dishes',
@@ -31,7 +33,13 @@ export function createTasks(): Task[] {
       place: 'Kitchen',
       instructions: '',
       animal: null,
-      result: { type: 'notNeeded', comment: 'There are no dirty bowls.' },
+      isForVolunteers: true,
+      takenBy: currentUser,
+      result: {
+        type: 'notNeeded',
+        comment: 'There are no dirty bowls.',
+        author: currentUser,
+      },
     },
     {
       id: 'walk-max',
@@ -40,6 +48,20 @@ export function createTasks(): Task[] {
       place: 'Park behind the shelter',
       instructions: '30 minutes. Do not let him eat anything outside.',
       animal: animal('max'),
+      isForVolunteers: true,
+      takenBy: currentUser,
+      result: null,
+    },
+    {
+      id: 'medicine-max',
+      type: 'medication',
+      dueAt: inMinutes(-30),
+      place: 'Dog wing',
+      instructions:
+        'One tablet from the box with his name. Never hide it in chicken.',
+      animal: animal('max'),
+      isForVolunteers: false,
+      takenBy: people.omar,
       result: null,
     },
     {
@@ -50,6 +72,8 @@ export function createTasks(): Task[] {
       instructions:
         'Clean only the floor in front of the cage. Do not open it.',
       animal: animal('rocky'),
+      isForVolunteers: true,
+      takenBy: null,
       result: null,
     },
     {
@@ -59,6 +83,19 @@ export function createTasks(): Task[] {
       place: 'Dog wing',
       instructions: 'Only the food from the box with his name.',
       animal: animal('max'),
+      isForVolunteers: true,
+      takenBy: people.tom,
+      result: null,
+    },
+    {
+      id: 'medicine-daisy',
+      type: 'medication',
+      dueAt: inMinutes(60),
+      place: 'Dog wing',
+      instructions: 'One tablet from the box with her name, before food.',
+      animal: animal('daisy'),
+      isForVolunteers: false,
+      takenBy: null,
       result: null,
     },
     {
@@ -68,6 +105,8 @@ export function createTasks(): Task[] {
       place: 'Laundry room',
       instructions: 'Blankets and towels from the dog wing.',
       animal: null,
+      isForVolunteers: true,
+      takenBy: null,
       result: null,
     },
     {
@@ -77,6 +116,8 @@ export function createTasks(): Task[] {
       place: 'Yard',
       instructions: '',
       animal: animal('bella'),
+      isForVolunteers: true,
+      takenBy: null,
       result: null,
     },
     {
@@ -87,6 +128,8 @@ export function createTasks(): Task[] {
       instructions:
         'Feed him after all other animals. Wear gloves, and wash your hands after that.',
       animal: animal('bim'),
+      isForVolunteers: false,
+      takenBy: null,
       result: null,
     },
   ]

@@ -15,68 +15,76 @@ import {
   Check,
   ClockAlert,
   Footprints,
+  HandHeart,
   MapPin,
+  Pill,
   SprayCan,
   Utensils,
   SoapDispenserDroplet,
+  UserRound,
   Volleyball,
   WashingMachine,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { useSetTaskResult } from '@/api/queries'
-import type { Animal, Task, TaskResult } from '@/api/types'
+import type { Animal, NewTaskResult, Person, Task } from '@/api/types'
 import { SafetyWarnings } from '@/components/SafetyWarnings'
 import { showToast, toaster } from '@/components/toast'
 import { useDraft } from '@/components/useDraft'
 import { useSheet } from '@/components/useSheet'
 import { useFormat } from '@/i18n/format'
 import { AnimalPhoto } from '@/pages/AnimalPhoto'
+import { taskButtonStyle } from '@/pages/taskButtonStyle'
+import { TaskReleaseSheet } from '@/pages/TaskReleaseSheet'
 import { TaskResultLabel } from '@/pages/TaskResultLabel'
 import { TaskResultSheet } from '@/pages/TaskResultSheet'
+import { useChangeTaskOwner } from '@/pages/useChangeTaskOwner'
+import { useRole } from '@/shell/role'
 
 const icons = {
   cleaning: SprayCan,
   dishes: SoapDispenserDroplet,
   feeding: Utensils,
   laundry: WashingMachine,
+  medication: Pill,
   play: Volleyball,
   walk: Footprints,
 }
 
-/** The buttons of all cards have the same place and height. */
-const buttonStyle = {
-  size: { base: 'lg', md: 'md', _pointerCoarse: 'lg' },
-  height: 'auto',
-  minH: { base: '11', md: '10', _pointerCoarse: '11' },
-  py: '1',
-  px: '3',
-  whiteSpace: 'normal',
-} as const
-
-/** One task of the shift, with its result or with the buttons to record it. */
+/**
+ * One task: free, taken or finished. Only the person who took it records its
+ * result. The staff can release a task of another person.
+ */
 export function TaskCard({
   task,
+  user,
   isOverdue,
 }: {
   task: Task
+  user: Person
   isOverdue: boolean
 }) {
   const { t } = useTranslation()
   const { formatTime } = useFormat()
   const titleId = useId()
-  const { id, type, dueAt, place, instructions, animal, result } = task
+  const { role } = useRole()
+  const { id, type, dueAt, place, instructions, animal, takenBy, result } = task
+  const isMine = takenBy?.id === user.id
+  const canRelease = role === 'staff' && takenBy && !isMine && !result
   const sheet = useSheet(
     `result:${id}`,
     `notNeeded:${id}`,
     `cannotBeDone:${id}`,
   )
   const draft = useDraft(`result:${id}`)
-  const setResult = useSetTaskResult(id)
+  const setResult = useSetTaskResult(id, user)
+  const releaseSheet = useSheet(`release:${id}`)
+  const owner = useChangeTaskOwner(task)
   const Icon = icons[type]
 
   /** Returns false when the result was not sent. */
-  const saveResult = async (next: TaskResult | null) => {
+  const saveResult = async (next: NewTaskResult | null) => {
     try {
       await setResult.mutateAsync(next)
     } catch {
@@ -95,7 +103,7 @@ export function TaskCard({
   const showError = () => showToast(t('task.notSaved'))
 
   /** For a result without a form, which could show the error. */
-  const saveAtOnce = async (next: TaskResult | null) => {
+  const saveAtOnce = async (next: NewTaskResult | null) => {
     if (!(await saveResult(next))) showError()
   }
 
@@ -107,6 +115,21 @@ export function TaskCard({
     sheet.open(`result:${id}`)
   }
 
+  const openReleaseSheet = () => {
+    toaster.dismiss()
+    setResult.reset()
+    owner.resetError()
+    releaseSheet.open(`release:${id}`)
+  }
+
+  const release = async () => {
+    if (await owner.change(null, 'released')) releaseSheet.close()
+  }
+
+  const saveDoseGiven = async () => {
+    if (await saveResult({ type: 'done', comment: '' })) releaseSheet.close()
+  }
+
   return (
     <Card.Root
       as="li"
@@ -116,12 +139,18 @@ export function TaskCard({
     >
       <Card.Body gap="3" p="4">
         <Stack gap="1">
-          <HStack gap="3" minH="7">
+          <HStack gap="2" minH="7" wrap="wrap">
             <Text fontWeight="semibold">{formatTime(new Date(dueAt))}</Text>
             {isOverdue && (
               <Badge colorPalette="red" size="lg" variant="surface">
                 <ClockAlert size="16" />
                 {t('task.overdue')}
+              </Badge>
+            )}
+            {role === 'staff' && task.isForVolunteers && (
+              <Badge size="lg" variant="outline">
+                <HandHeart size="16" />
+                {t('task.forVolunteers')}
               </Badge>
             )}
           </HStack>
@@ -144,6 +173,47 @@ export function TaskCard({
           </HStack>
           {instructions && <Text dir="auto">{instructions}</Text>}
         </Stack>
+        {takenBy && (
+          <HStack gap="2" justify="space-between">
+            <Stack gap="0" minW="0">
+              <HStack gap="2" fontWeight={isMine ? 'semibold' : undefined}>
+                <Box asChild flexShrink="0">
+                  <UserRound size="16" />
+                </Box>
+                <Text overflowWrap="anywhere">
+                  {isMine
+                    ? t('task.ownerIsYou')
+                    : t('task.owner', { name: takenBy.name })}
+                </Text>
+              </HStack>
+              {result && result.author.id !== takenBy.id && (
+                <Text color="fg.muted" textStyle="sm">
+                  {t('task.author', { name: result.author.name })}
+                </Text>
+              )}
+            </Stack>
+            {isMine && !result && (
+              <Button
+                {...taskButtonStyle}
+                variant="subtle"
+                loading={owner.isSaving}
+                onClick={() => void owner.changeAtOnce(null, 'returned')}
+              >
+                {t('task.return')}
+              </Button>
+            )}
+            {canRelease && (
+              <Button
+                {...taskButtonStyle}
+                variant="subtle"
+                aria-haspopup="dialog"
+                onClick={openReleaseSheet}
+              >
+                {t('task.release')}
+              </Button>
+            )}
+          </HStack>
+        )}
         {result?.comment && (
           <Text
             dir="auto"
@@ -155,42 +225,52 @@ export function TaskCard({
             {result.comment}
           </Text>
         )}
-        <Flex
-          gap="2"
-          align="center"
+        {!takenBy && (
+          <Button
+            {...taskButtonStyle}
+            alignSelf={{ md: 'flex-start' }}
+            loading={owner.isSaving}
+            onClick={() => void owner.changeAtOnce(user, 'taken')}
+          >
+            {t('task.take')}
+          </Button>
+        )}
+        {result && (
           // Long words of a result move the button to the next line.
-          wrap={result ? 'wrap' : undefined}
-          justify={result ? 'space-between' : undefined}
-        >
-          {result ? (
-            <>
-              <TaskResultLabel type={result.type} />
-              <Button {...buttonStyle} variant="outline" onClick={openSheet}>
-                {t('task.change')}
-              </Button>
-            </>
-          ) : (
-            <>
+          <Flex gap="2" align="center" wrap="wrap" justify="space-between">
+            <TaskResultLabel type={result.type} />
+            {(isMine || result.author.id === user.id) && (
               <Button
-                {...buttonStyle}
-                flex={{ base: '1', md: 'initial' }}
-                onClick={() => void saveAtOnce({ type: 'done', comment: '' })}
-              >
-                <Check />
-                {t('task.result.done')}
-              </Button>
-              <Button
-                {...buttonStyle}
-                flex={{ base: '1', md: 'initial' }}
+                {...taskButtonStyle}
                 variant="outline"
-                aria-haspopup="dialog"
                 onClick={openSheet}
               >
-                {t('task.notDone')}
+                {t('task.change')}
               </Button>
-            </>
-          )}
-        </Flex>
+            )}
+          </Flex>
+        )}
+        {isMine && !result && (
+          <Flex gap="2" align="center">
+            <Button
+              {...taskButtonStyle}
+              flex={{ base: '1', md: 'initial' }}
+              onClick={() => void saveAtOnce({ type: 'done', comment: '' })}
+            >
+              <Check />
+              {t('task.result.done')}
+            </Button>
+            <Button
+              {...taskButtonStyle}
+              flex={{ base: '1', md: 'initial' }}
+              variant="outline"
+              aria-haspopup="dialog"
+              onClick={openSheet}
+            >
+              {t('task.notDone')}
+            </Button>
+          </Flex>
+        )}
       </Card.Body>
       <TaskResultSheet
         task={task}
@@ -200,6 +280,15 @@ export function TaskCard({
         hasError={setResult.isError}
         onSave={saveResult}
         onSaveAtOnce={saveAtOnce}
+      />
+      <TaskReleaseSheet
+        task={task}
+        isOpen={releaseSheet.isOpen}
+        onClose={releaseSheet.close}
+        isSaving={owner.isSaving || setResult.isPending}
+        hasError={owner.hasError || setResult.isError}
+        onRelease={() => void release()}
+        onDoseGiven={() => void saveDoseGiven()}
       />
     </Card.Root>
   )

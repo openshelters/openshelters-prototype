@@ -22,12 +22,12 @@ test.each([
   ['other', 100, `${isolated('100')} مهمة متأخرة`],
 ])('uses the Arabic plural form "%s" for %i', async (_form, count, text) => {
   await i18n.changeLanguage('ar')
-  expect(i18n.t('shift.overdue', { count })).toBe(text)
+  expect(i18n.t('tasks.overdue', { count })).toBe(text)
 })
 
 test('uses Latin digits in Arabic', async () => {
   await i18n.changeLanguage('ar')
-  expect(i18n.t('shift.overdue', { count: 1500 })).toContain('1,500')
+  expect(i18n.t('tasks.overdue', { count: 1500 })).toContain('1,500')
 })
 
 test('the language selector changes and saves the language', async () => {

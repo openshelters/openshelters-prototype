@@ -2,7 +2,7 @@
 
 A clickable prototype of **OpenShelters**, a free, open-source app that helps animal shelter staff and volunteers run their daily work. It is a web app that can be installed on a phone (a PWA). It has no real backend: the data is fictional. We show it in shelters to collect feedback, and it will become the base of the real app.
 
-**Status:** early development. The first three screens work: the shift of a volunteer, the animal list and the animal profile. The other sections say "Coming soon".
+**Status:** early development. The first three screens work: the tasks of volunteers and staff, the animal list and the animal profile. The other sections say "Coming soon".
 
 ## Run it
 
