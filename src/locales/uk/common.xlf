@@ -22,6 +22,10 @@
         <source>Cyan</source>
         <target state="needs-review-translation">Блакитний</target>
       </trans-unit>
+      <trans-unit id="action.close">
+        <source>Close</source>
+        <target state="needs-review-translation">Закрити</target>
+      </trans-unit>
       <trans-unit id="colorMode.label">
         <source>Color mode</source>
         <target state="needs-review-translation">Режим кольорів</target>
@@ -37,6 +41,30 @@
       <trans-unit id="colorMode.dark">
         <source>Dark</source>
         <target state="needs-review-translation">Темний</target>
+      </trans-unit>
+      <trans-unit id="comingSoon.description">
+        <source>Coming soon. This part of the app is not ready yet.</source>
+        <target state="needs-review-translation">Незабаром. Ця частина застосунку ще не готова.</target>
+      </trans-unit>
+      <trans-unit id="demo.title">
+        <source>Demo</source>
+        <target state="needs-review-translation">Демо</target>
+      </trans-unit>
+      <trans-unit id="demo.description">
+        <source>These settings are only for the demo. They are saved on this device.</source>
+        <target state="needs-review-translation">Ці налаштування лише для демо. Вони зберігаються на цьому пристрої.</target>
+      </trans-unit>
+      <trans-unit id="error.title">
+        <source>Something went wrong</source>
+        <target state="needs-review-translation">Щось пішло не так</target>
+      </trans-unit>
+      <trans-unit id="error.description">
+        <source>Reload the app to continue.</source>
+        <target state="needs-review-translation">Перезавантажте застосунок, щоб продовжити.</target>
+      </trans-unit>
+      <trans-unit id="error.reload">
+        <source>Reload</source>
+        <target state="needs-review-translation">Перезавантажити</target>
       </trans-unit>
       <trans-unit id="example.greeting">
         <source>Hello, {name}!</source>
@@ -86,21 +114,69 @@
         <source>{count, plural, =0 {No overdue doses} one {# dose is overdue} other {# doses are overdue}}</source>
         <target state="needs-review-translation">{count, plural, =0 {Немає прострочених доз} one {# доза прострочена} few {# дози прострочені} many {# доз прострочено} other {# дози прострочено}}</target>
       </trans-unit>
+      <trans-unit id="menu.title">
+        <source>Menu</source>
+        <target state="needs-review-translation">Меню</target>
+      </trans-unit>
+      <trans-unit id="navigation.label">
+        <source>Main navigation</source>
+        <target state="needs-review-translation">Головна навігація</target>
+      </trans-unit>
       <trans-unit id="notFound.title">
         <source>Page not found</source>
         <target state="needs-review-translation">Сторінку не знайдено</target>
       </trans-unit>
       <trans-unit id="notFound.description">
-        <source>There is no page at this address. Check the address or open the home page.</source>
-        <target state="needs-review-translation">За цією адресою немає сторінки. Перевірте адресу або відкрийте головну сторінку.</target>
+        <source>There is no page at this address. Check the address or open the start page.</source>
+        <target state="needs-review-translation">За цією адресою немає сторінки. Перевірте адресу або відкрийте початкову сторінку.</target>
       </trans-unit>
-      <trans-unit id="page.home">
+      <trans-unit id="notFound.openStart">
+        <source>Open the start page</source>
+        <target state="needs-review-translation">Відкрити початкову сторінку</target>
+      </trans-unit>
+      <trans-unit id="role.label">
+        <source>Role</source>
+        <target state="needs-review-translation">Роль</target>
+      </trans-unit>
+      <trans-unit id="role.volunteer">
+        <source>Volunteer</source>
+        <target state="needs-review-translation">Волонтер</target>
+      </trans-unit>
+      <trans-unit id="role.staff">
+        <source>Staff</source>
+        <target state="needs-review-translation">Працівник</target>
+      </trans-unit>
+      <trans-unit id="section.animals">
+        <source>Animals</source>
+        <target state="needs-review-translation">Тварини</target>
+      </trans-unit>
+      <trans-unit id="section.board">
+        <source>Board</source>
+        <target state="needs-review-translation">Дошка</target>
+      </trans-unit>
+      <trans-unit id="section.help">
+        <source>Help</source>
+        <target state="needs-review-translation">Довідка</target>
+      </trans-unit>
+      <trans-unit id="section.home">
         <source>Home</source>
         <target state="needs-review-translation">Головна</target>
       </trans-unit>
-      <trans-unit id="page.settings">
-        <source>Settings</source>
-        <target state="needs-review-translation">Налаштування</target>
+      <trans-unit id="section.intake">
+        <source>Intake</source>
+        <target state="needs-review-translation">Прийом</target>
+      </trans-unit>
+      <trans-unit id="section.meds">
+        <source>Meds</source>
+        <target state="needs-review-translation">Ліки</target>
+      </trans-unit>
+      <trans-unit id="section.shift">
+        <source>Shift</source>
+        <target state="needs-review-translation">Зміна</target>
+      </trans-unit>
+      <trans-unit id="section.tasks">
+        <source>Tasks</source>
+        <target state="needs-review-translation">Завдання</target>
       </trans-unit>
     </body>
   </file>

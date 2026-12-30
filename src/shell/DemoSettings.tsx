@@ -1,0 +1,36 @@
+import { Stack, Text } from '@chakra-ui/react'
+import { useTranslation } from 'react-i18next'
+import { SelectField } from '@/components/SelectField'
+import { LanguageSelect } from '@/i18n/LanguageSelect'
+import { roles, useRole, type Role } from '@/shell/role'
+import { AccentColorSelect } from '@/theme/AccentColorSelect'
+import { ColorModeSelect } from '@/theme/ColorModeSelect'
+
+/** The content of the demo panel. */
+export function DemoSettings({
+  onRoleChange,
+}: {
+  onRoleChange: (role: Role) => void
+}) {
+  const { t } = useTranslation()
+  const { role } = useRole()
+  return (
+    <Stack gap="4">
+      <Text color="fg.muted">{t('demo.description')}</Text>
+      <SelectField
+        label={t('role.label')}
+        value={role}
+        onChange={(value) => onRoleChange(value as Role)}
+      >
+        {roles.map((option) => (
+          <option key={option} value={option}>
+            {t(`role.${option}`)}
+          </option>
+        ))}
+      </SelectField>
+      <LanguageSelect />
+      <ColorModeSelect />
+      <AccentColorSelect />
+    </Stack>
+  )
+}
