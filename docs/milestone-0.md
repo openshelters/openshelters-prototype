@@ -1,46 +1,50 @@
-# Milestone 0 — skeleton and delivery pipeline
+# Milestone 0: skeleton and delivery pipeline
 
-**Goal:** an almost empty app that already has every piece of the pipeline working end to end, so later milestones only add screens. **No real screens, no app shell yet** (the shell is milestone 1, after the detailed plan).
+**Goal:** an almost empty app in which every part of the pipeline already works from start to end, so that later milestones only add screens. **No real screens and no app shell yet**; the shell is milestone 1.
 
-Read `CLAUDE.md` and `docs/prototype-plan.md` first. Ask the owner before anything not listed here. Explain new frontend terms simply.
+First read `CLAUDE.md` and `docs/ui_rules.md`. This file lists only the tasks; for rules it links to `docs/ui_rules.md` instead of repeating them. Ask the owner before you do anything that is not listed here. Explain new frontend terms simply.
 
 ## Tasks
 
-1. **Scaffold** a Vite + React + TypeScript (strict) app in the repo root with npm. Keep the existing `LICENSE` (AGPL v3), `CLAUDE.md` and `docs/`.
-2. **Dependencies (latest supported versions; check each package's current docs):**
-   - Chakra UI v3 and what its Vite setup guide requires; fonts via `@fontsource-variable/inter` and `@fontsource/noto-sans-arabic` (stack `'Inter Variable', 'Noto Sans Arabic', sans-serif`, no CDN);
-   - React Router v7 (library mode), TanStack Query v5, React Hook Form, Zod, `@hookform/resolvers`;
+1. **Create the project:** a Vite + React + TypeScript (strict) app in the root of the repository, with npm. Keep the existing `LICENSE` (AGPL v3), `CLAUDE.md` and `docs/`.
+2. **Dependencies** (latest supported versions; check the current documentation of each package):
+   - Chakra UI v3 and what its Vite setup guide requires; fonts from `@fontsource-variable/inter` and `@fontsource/noto-sans-arabic` (see `docs/ui_rules.md` → Fonts);
+   - React Router v8 (data mode, no server rendering); import from `react-router` and `react-router/dom`, not `react-router-dom`; check its minimum Node and React versions; TanStack Query v5, React Hook Form, Zod, `@hookform/resolvers`;
    - i18next, react-i18next, ICU support for i18next;
-   - `vite-plugin-pwa`; an icon set with direction-neutral icons (e.g. `lucide-react`).
-3. **Quality tooling:**
-   - ESLint flat config with TypeScript, React hooks and `jsx-a11y` rules, plus a rule that **forbids physical direction props** in style props and CSS (`left`, `right`, `ml`, `mr`, `pl`, `pr`, `marginLeft`, `paddingRight`, `textAlign="left"`, etc.) and raw colour values in components;
+   - `vite-plugin-pwa`; an icon set with icons that have no direction (for example `lucide-react`);
+   - `wrangler` (the Cloudflare command-line tool) as a dev dependency, so that its version is fixed; see Deployment below.
+3. **Quality tools:**
+   - ESLint (flat config) with TypeScript, React hooks and `jsx-a11y` rules, and a rule that **bans physical direction properties** in style props and CSS (`left`, `right`, `ml`, `mr`, `pl`, `pr`, `marginLeft`, `paddingRight`, `textAlign="left"` and similar) and raw colour values in components;
    - Prettier;
    - Vitest + Testing Library (jsdom);
-   - Playwright with one **smoke test**: open every route in `en`, `uk`, `ar`, pseudo at 390×844 and 1280×800, fail on console errors, save screenshots as artifacts;
+   - Playwright with one **smoke test**: open every route in `en`, `ar` and the pseudo-locale at 390×844 and 1280×800; fail when the console shows errors; save the screenshots as artifacts;
    - npm scripts: `dev`, `build`, `preview`, `typecheck`, `lint`, `format`, `test`, `e2e`.
-4. **Theme:** Chakra system with the font stack; accent palettes limited to `gray` (default), `purple`, `teal`, `cyan`; light / dark / system colour mode as the Chakra docs describe. A custom condition for `pointer: coarse` (touch sizes) ready for later use.
-5. **i18n pipeline (foundation — with tests):**
-   - English source strings in XLIFF (`src/locales/en/common.xlf`); `uk` and `ar` XLIFF files machine-translated, marked `state="needs-review-translation"`;
-   - a build step (and dev watch) converting XLIFF → JSON for i18next; check that a maintained library exists for the conversion before writing one;
-   - pseudo-locale generated from English at build: accented letters, `[ ]` brackets, length-based padding (≤5 chars ×3, ≤10 ×2.2, ≤20 ×1.8, ≤50 ×1.5, else ×1.3), placeholders left untouched;
-   - ICU MessageFormat enabled; one plural example string to prove Ukrainian (3 forms) and Arabic (6 forms) work;
-   - interpolated values bidi-isolated centrally (FSI…PDI), not in each component;
-   - `<html lang dir>` set from the active language; language stored on the device; selector shows all four languages, pseudo labelled "Pseudo (testing)";
-   - a check script: all keys present in every language, placeholders match.
-6. **Routing:** React Router v7 with two placeholder routes (e.g. `/` and `/settings`) and a not-found route, to prove deep links work after deploy.
-7. **Placeholder page:** a minimal page using translated strings: greeting, the language selector, colour mode and accent switchers, one number/date/time formatted through `Intl` in the active locale, and one `Alert` per status colour next to an accent button. This proves theme, i18n, RTL and colours together.
-8. **PWA:** manifest (name, short name, icons from a placeholder SVG, standalone display), precaching of the built app so it opens without network; viewport meta with `viewport-fit=cover`.
-9. **CI (GitHub Actions):** on push and pull request: install, typecheck, lint, translation check, unit tests, build, Playwright smoke test (upload screenshots). Cache npm.
-10. **Docs:** `README.md` (what it is, how to run, how to deploy), empty `CHANGELOG.md`, tag nothing yet.
+4. **Theme:** a Chakra system with the font stack; accent colours and colour modes as in `docs/ui_rules.md` → Colours (set up the colour mode as the Chakra documentation describes). A custom condition for `pointer: coarse` (touch sizes), ready for later use.
+5. **i18n pipeline** (foundation, with tests):
+   - English source strings in XLIFF (`src/locales/en/common.xlf`); `uk` and `ar` XLIFF files machine-translated and marked `state="needs-review-translation"`;
+   - a build step (and a watch step in development) that converts XLIFF to JSON for i18next; before you write a converter, check if a maintained library already does it;
+   - the pseudo-locale, generated from English during the build, as `docs/ui_rules.md` → i18n describes;
+   - ICU MessageFormat turned on; one example string with plurals that proves that the Arabic plural forms (6 forms) work;
+   - direction isolation of values in strings, in one central place (`docs/ui_rules.md` → i18n);
+   - `<html lang dir>` set from the active language; the language saved on the device; the language selector shows all four languages;
+   - a check script: every key exists in every language, and the placeholders are the same.
+6. **Routing:** React Router v8 in data mode (`createBrowserRouter` + `RouterProvider`) with two placeholder routes (for example `/` and `/settings`) and a "not found" route, to prove that direct links work after deployment.
+7. **Placeholder page:** a small page with translated strings: a greeting, the language selector, switches for the colour mode and the accent colour, one number, date and time formatted with `Intl` in the active locale, and one `Alert` for each status colour next to a button in the accent colour. It proves that the theme, i18n, RTL and colours work together.
+8. **PWA:** a manifest (name, short name, icons from a placeholder SVG, standalone display) and precaching of the built app, so that it opens without a network; the viewport meta tag with `viewport-fit=cover`.
+9. **CI (GitHub Actions):** on push and on pull request: install, typecheck, lint, translation check, unit tests, build, Playwright smoke test (upload the screenshots). Cache npm.
+10. **Documents:** `README.md` (what it is, how to run it, how to deploy it), an empty `CHANGELOG.md`; no tags yet.
 
-## Deployment (the owner connects Cloudflare Pages in the dashboard)
+## Deployment (the owner connects Cloudflare Workers in its dashboard)
 
-Build command `npm run build`, output directory `dist`, production branch `main`. Make sure the build works in a clean environment (no global tools). After the first deploy, check that a deep link such as `/settings` opens directly, that a branch push gets its own preview URL, and that the app installs on a phone.
+The app is hosted on Cloudflare Workers as static assets, without a Worker script. Add `wrangler.jsonc` in the root with `name`, `compatibility_date`, `assets.directory` set to `./dist/` and `assets.not_found_handling` set to `single-page-application`, so that direct links open the app. The name of the Worker in the dashboard must be the same as `name` in this file, or the build fails.
+
+In the dashboard: build command `npm run build`, deploy command `npx wrangler deploy`, production branch `main`, and preview builds turned on for other branches. Preview URLs are public by default.
+
+Make sure that the build works in a clean environment, without globally installed tools. After the first deployment, check that a direct link such as `/settings` opens, that a push to a branch gets its own preview URL, and that the app can be installed on a phone.
 
 ## Definition of done
 
-- CI is green on a pull request.
-- The preview URL opens on a phone; the app can be installed and opens offline after the first visit.
-- Switching to Arabic flips the layout to RTL; the pseudo-locale shows `[…]` strings with no truncation on the placeholder page; numbers use Latin digits; time is 12-hour in `en-US`.
-- `chakra-ui-refactor` review of the theme and i18n code done; Critical issues fixed.
+- CI passes on a pull request.
+- The preview URL opens on a phone; the app can be installed and opens without a network after the first visit.
+- Arabic changes the layout to RTL; the pseudo-locale shows `[…]` strings without cut text on the placeholder page; numbers use Latin digits; time is 12-hour in `en-US`.
 - A short report to the owner: what was set up, what to check, open questions.
