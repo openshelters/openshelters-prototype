@@ -138,10 +138,6 @@
         <source>In shelter</source>
         <target state="needs-review-translation">У притулку</target>
       </trans-unit>
-      <trans-unit id="animals.clear">
-        <source>Clear search and filters</source>
-        <target state="needs-review-translation">Очистити пошук і фільтри</target>
-      </trans-unit>
       <trans-unit id="animals.count">
         <source>{count, plural, one {# animal} other {# animals}}</source>
         <target state="needs-review-translation">{count, plural, one {# тварина} few {# тварини} many {# тварин} other {# тварини}}</target>
@@ -149,10 +145,6 @@
       <trans-unit id="animals.notFound">
         <source>No animals found</source>
         <target state="needs-review-translation">Тварин не знайдено</target>
-      </trans-unit>
-      <trans-unit id="animals.notFoundDescription">
-        <source>Check the search text and the filters.</source>
-        <target state="needs-review-translation">Перевірте текст пошуку та фільтри.</target>
       </trans-unit>
       <trans-unit id="animals.search">
         <source>Name or cage</source>
@@ -165,14 +157,6 @@
       <trans-unit id="animals.selectDescription">
         <source>Its details will be here.</source>
         <target state="needs-review-translation">Тут буде інформація про неї.</target>
-      </trans-unit>
-      <trans-unit id="animals.showing">
-        <source>Showing {shown, number} of {total, number}</source>
-        <target state="needs-review-translation">Показано {shown, number} з {total, number}</target>
-      </trans-unit>
-      <trans-unit id="animals.showingFiltered">
-        <source>Showing {shown, number} of {total, number} · {filters}</source>
-        <target state="needs-review-translation">Показано {shown, number} з {total, number} · {filters}</target>
       </trans-unit>
       <trans-unit id="colorMode.label">
         <source>Color mode</source>
@@ -242,13 +226,41 @@
         <source>Branch</source>
         <target state="needs-review-translation">Філія</target>
       </trans-unit>
+      <trans-unit id="filter.clear">
+        <source>Clear search and filters</source>
+        <target state="needs-review-translation">Очистити пошук і фільтри</target>
+      </trans-unit>
+      <trans-unit id="filter.notFoundDescription">
+        <source>Check the search text and the filters.</source>
+        <target state="needs-review-translation">Перевірте текст пошуку та фільтри.</target>
+      </trans-unit>
       <trans-unit id="filter.option">
         <source>{name} · {count, number}</source>
         <target state="needs-review-translation">{name} · {count, number}</target>
       </trans-unit>
+      <trans-unit id="filter.owner">
+        <source>Who does it</source>
+        <target state="needs-review-translation">Хто виконує</target>
+      </trans-unit>
+      <trans-unit id="filter.owner.free">
+        <source>Free tasks</source>
+        <target state="needs-review-translation">Вільні завдання</target>
+      </trans-unit>
+      <trans-unit id="filter.owner.mine">
+        <source>Your tasks</source>
+        <target state="needs-review-translation">Ваші завдання</target>
+      </trans-unit>
       <trans-unit id="filter.show">
         <source>Show {count, number}</source>
         <target state="needs-review-translation">Показати {count, number}</target>
+      </trans-unit>
+      <trans-unit id="filter.showing">
+        <source>Showing {shown, number} of {total, number}</source>
+        <target state="needs-review-translation">Показано {shown, number} з {total, number}</target>
+      </trans-unit>
+      <trans-unit id="filter.showingFiltered">
+        <source>Showing {shown, number} of {total, number} · {filters}</source>
+        <target state="needs-review-translation">Показано {shown, number} з {total, number} · {filters}</target>
       </trans-unit>
       <trans-unit id="filter.species">
         <source>Species</source>
@@ -257,6 +269,10 @@
       <trans-unit id="filter.status">
         <source>Status</source>
         <target state="needs-review-translation">Статус</target>
+      </trans-unit>
+      <trans-unit id="filter.time">
+        <source>Time</source>
+        <target state="needs-review-translation">Час</target>
       </trans-unit>
       <trans-unit id="filter.title">
         <source>Filter</source>
@@ -602,6 +618,10 @@
         <source>Cannot be done: {count, number}</source>
         <target state="needs-review-translation">Неможливо виконати: {count, number}</target>
       </trans-unit>
+      <trans-unit id="tasks.notFound">
+        <source>No tasks found</source>
+        <target state="needs-review-translation">Завдань не знайдено</target>
+      </trans-unit>
       <trans-unit id="tasks.notNeeded">
         <source>Not needed: {count, number}</source>
         <target state="needs-review-translation">Не потрібно: {count, number}</target>
@@ -613,6 +633,10 @@
       <trans-unit id="tasks.progress">
         <source>{finished, number} of {total, number} tasks finished</source>
         <target state="needs-review-translation">Завершено завдань: {finished, number} з {total, number}</target>
+      </trans-unit>
+      <trans-unit id="tasks.search">
+        <source>Task, animal, person</source>
+        <target state="needs-review-translation">Завдання, тварина, людина</target>
       </trans-unit>
     </body>
   </file>

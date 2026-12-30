@@ -138,10 +138,6 @@
         <source>In shelter</source>
         <target state="needs-review-translation">في الملجأ</target>
       </trans-unit>
-      <trans-unit id="animals.clear">
-        <source>Clear search and filters</source>
-        <target state="needs-review-translation">مسح البحث والتصفية</target>
-      </trans-unit>
       <trans-unit id="animals.count">
         <source>{count, plural, one {# animal} other {# animals}}</source>
         <target state="needs-review-translation">{count, plural, zero {لا توجد حيوانات} one {حيوان واحد} two {حيوانان} few {# حيوانات} many {# حيوانًا} other {# حيوان}}</target>
@@ -149,10 +145,6 @@
       <trans-unit id="animals.notFound">
         <source>No animals found</source>
         <target state="needs-review-translation">لم يتم العثور على حيوانات</target>
-      </trans-unit>
-      <trans-unit id="animals.notFoundDescription">
-        <source>Check the search text and the filters.</source>
-        <target state="needs-review-translation">تحقق من نص البحث والتصفية.</target>
       </trans-unit>
       <trans-unit id="animals.search">
         <source>Name or cage</source>
@@ -165,14 +157,6 @@
       <trans-unit id="animals.selectDescription">
         <source>Its details will be here.</source>
         <target state="needs-review-translation">ستظهر تفاصيله هنا.</target>
-      </trans-unit>
-      <trans-unit id="animals.showing">
-        <source>Showing {shown, number} of {total, number}</source>
-        <target state="needs-review-translation">عرض {shown, number} من {total, number}</target>
-      </trans-unit>
-      <trans-unit id="animals.showingFiltered">
-        <source>Showing {shown, number} of {total, number} · {filters}</source>
-        <target state="needs-review-translation">عرض {shown, number} من {total, number} · {filters}</target>
       </trans-unit>
       <trans-unit id="colorMode.label">
         <source>Color mode</source>
@@ -242,13 +226,41 @@
         <source>Branch</source>
         <target state="needs-review-translation">الفرع</target>
       </trans-unit>
+      <trans-unit id="filter.clear">
+        <source>Clear search and filters</source>
+        <target state="needs-review-translation">مسح البحث والتصفية</target>
+      </trans-unit>
+      <trans-unit id="filter.notFoundDescription">
+        <source>Check the search text and the filters.</source>
+        <target state="needs-review-translation">تحقق من نص البحث والتصفية.</target>
+      </trans-unit>
       <trans-unit id="filter.option">
         <source>{name} · {count, number}</source>
         <target state="needs-review-translation">{name} · {count, number}</target>
       </trans-unit>
+      <trans-unit id="filter.owner">
+        <source>Who does it</source>
+        <target state="needs-review-translation">من ينفذها</target>
+      </trans-unit>
+      <trans-unit id="filter.owner.free">
+        <source>Free tasks</source>
+        <target state="needs-review-translation">مهام متاحة</target>
+      </trans-unit>
+      <trans-unit id="filter.owner.mine">
+        <source>Your tasks</source>
+        <target state="needs-review-translation">مهامك</target>
+      </trans-unit>
       <trans-unit id="filter.show">
         <source>Show {count, number}</source>
         <target state="needs-review-translation">عرض {count, number}</target>
+      </trans-unit>
+      <trans-unit id="filter.showing">
+        <source>Showing {shown, number} of {total, number}</source>
+        <target state="needs-review-translation">عرض {shown, number} من {total, number}</target>
+      </trans-unit>
+      <trans-unit id="filter.showingFiltered">
+        <source>Showing {shown, number} of {total, number} · {filters}</source>
+        <target state="needs-review-translation">عرض {shown, number} من {total, number} · {filters}</target>
       </trans-unit>
       <trans-unit id="filter.species">
         <source>Species</source>
@@ -257,6 +269,10 @@
       <trans-unit id="filter.status">
         <source>Status</source>
         <target state="needs-review-translation">الحالة</target>
+      </trans-unit>
+      <trans-unit id="filter.time">
+        <source>Time</source>
+        <target state="needs-review-translation">الوقت</target>
       </trans-unit>
       <trans-unit id="filter.title">
         <source>Filter</source>
@@ -602,6 +618,10 @@
         <source>Cannot be done: {count, number}</source>
         <target state="needs-review-translation">تعذّر تنفيذها: {count, number}</target>
       </trans-unit>
+      <trans-unit id="tasks.notFound">
+        <source>No tasks found</source>
+        <target state="needs-review-translation">لم يتم العثور على مهام</target>
+      </trans-unit>
       <trans-unit id="tasks.notNeeded">
         <source>Not needed: {count, number}</source>
         <target state="needs-review-translation">غير مطلوبة: {count, number}</target>
@@ -613,6 +633,10 @@
       <trans-unit id="tasks.progress">
         <source>{finished, number} of {total, number} tasks finished</source>
         <target state="needs-review-translation">اكتملت {finished, number} من {total, number} من المهام</target>
+      </trans-unit>
+      <trans-unit id="tasks.search">
+        <source>Task, animal, person</source>
+        <target state="needs-review-translation">مهمة أو حيوان أو شخص</target>
       </trans-unit>
     </body>
   </file>
