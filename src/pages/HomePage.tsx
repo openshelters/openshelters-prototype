@@ -1,5 +1,4 @@
 import {
-  Alert,
   Button,
   Container,
   DataList,
@@ -8,6 +7,7 @@ import {
   Text,
 } from '@chakra-ui/react'
 import { useTranslation } from 'react-i18next'
+import { StatusAlert } from '@/components/StatusAlert'
 import { LanguageSelect } from '@/i18n/LanguageSelect'
 import { useFormat } from '@/i18n/format'
 import { PageLink } from '@/pages/PageLink'
@@ -31,17 +31,12 @@ export function HomePage() {
     { label: t('example.time'), value: formatTime(exampleDate) },
   ]
 
-  // One message for each status colour: docs/ui_rules.md → Colours.
-  const alerts = [
-    { status: 'error', text: t('medication.overdueDoses', { count: 3 }) },
+  // One message for each status colour.
+  const messages = [
+    { status: 'danger', text: t('medication.overdueDoses', { count: 3 }) },
     { status: 'warning', text: t('example.cannotBeDone') },
-    // Chakra has no yellow status.
-    {
-      status: 'warning',
-      colorPalette: 'yellow',
-      text: t('example.lowStock'),
-    },
-    { status: 'success', text: t('example.done') },
+    { status: 'lowStock', text: t('example.lowStock') },
+    { status: 'done', text: t('example.done') },
     { status: 'info', text: t('example.information') },
   ] as const
 
@@ -65,11 +60,10 @@ export function HomePage() {
           {t('example.vaccination', { name: 'Max', day: exampleDate })}
         </Text>
         <Stack gap="3">
-          {alerts.map(({ text, ...colors }) => (
-            <Alert.Root key={text} {...colors}>
-              <Alert.Indicator />
-              <Alert.Title>{text}</Alert.Title>
-            </Alert.Root>
+          {messages.map(({ status, text }) => (
+            <StatusAlert key={status} status={status}>
+              {text}
+            </StatusAlert>
           ))}
           <Button
             alignSelf="start"
