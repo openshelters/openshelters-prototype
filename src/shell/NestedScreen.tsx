@@ -8,8 +8,8 @@ import { useGoBack } from '@/shell/useGoBack'
 
 type Actions = {
   onBack: () => void
-  mainAction: { label: string; onClick: () => void }
-  onOpenMore: () => void
+  mainAction?: { label: string; onClick: () => void }
+  onOpenMore?: () => void
 }
 
 /**
@@ -143,29 +143,33 @@ function HeaderBar({
         </Button>
         {children}
         <HStack ms="auto" minW="0" hideBelow="md">
-          <Button
-            size={size}
-            minW="0"
-            flexShrink="1"
-            height="auto"
-            minH={{ base: '10', _pointerCoarse: '11' }}
-            py="1"
-            whiteSpace="normal"
-            onClick={mainAction.onClick}
-          >
-            {mainAction.label}
-          </Button>
-          <Button
-            variant="outline"
-            size={size}
-            aria-haspopup="dialog"
-            aria-label={t('action.more')}
-            title={t('action.more')}
-            onClick={onOpenMore}
-          >
-            <Ellipsis />
-            <Span hideFrom="xl">{t('action.more')}</Span>
-          </Button>
+          {mainAction && (
+            <Button
+              size={size}
+              minW="0"
+              flexShrink="1"
+              height="auto"
+              minH={{ base: '10', _pointerCoarse: '11' }}
+              py="1"
+              whiteSpace="normal"
+              onClick={mainAction.onClick}
+            >
+              {mainAction.label}
+            </Button>
+          )}
+          {onOpenMore && (
+            <Button
+              variant="outline"
+              size={size}
+              aria-haspopup="dialog"
+              aria-label={t('action.more')}
+              title={t('action.more')}
+              onClick={onOpenMore}
+            >
+              <Ellipsis />
+              <Span hideFrom="xl">{t('action.more')}</Span>
+            </Button>
+          )}
         </HStack>
       </Flex>
     </Box>
@@ -200,22 +204,31 @@ function ActionBar({ onBack, mainAction, onOpenMore }: Actions) {
         <BackIcon />
         {t('action.back')}
       </NavItemButton>
-      <Button
-        flex="3"
-        minW="0"
-        height="auto"
-        minH="12"
-        py="2"
-        textStyle="md"
-        whiteSpace="normal"
-        onClick={mainAction.onClick}
-      >
-        {mainAction.label}
-      </Button>
-      <NavItemButton layout="column" flex="1" onClick={onOpenMore}>
-        <Ellipsis />
-        {t('action.more')}
-      </NavItemButton>
+      {/* Back has the same place on every screen, also without the others. */}
+      {mainAction ? (
+        <Button
+          flex="3"
+          minW="0"
+          height="auto"
+          minH="12"
+          py="2"
+          textStyle="md"
+          whiteSpace="normal"
+          onClick={mainAction.onClick}
+        >
+          {mainAction.label}
+        </Button>
+      ) : (
+        <Box flex="3" />
+      )}
+      {onOpenMore ? (
+        <NavItemButton layout="column" flex="1" onClick={onOpenMore}>
+          <Ellipsis />
+          {t('action.more')}
+        </NavItemButton>
+      ) : (
+        <Box flex="1" />
+      )}
     </Flex>
   )
 }

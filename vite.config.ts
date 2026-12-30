@@ -40,8 +40,8 @@ export default defineConfig({
           },
         ],
       },
-      // The fonts are needed without a network too.
-      workbox: { globPatterns: ['**/*.{js,css,html,svg,ico,woff2}'] },
+      // The fonts and the photos are needed without a network too.
+      workbox: { globPatterns: ['**/*.{js,css,html,svg,ico,woff2,webp}'] },
     }),
   ],
   // Makes the "@/..." imports from tsconfig work in Vite and Vitest.

@@ -11,6 +11,9 @@ import { useTranslation } from 'react-i18next'
  * - With `action` (the main button) it is a sheet with a form or a decision: it
  *   closes only with its buttons and with the Back button of Android.
  *
+ * A light sheet can have its own buttons (`footer`) in place of Close; one of them
+ * must close the sheet.
+ *
  * For a second level, change the title, the content and the action of the same
  * sheet: a sheet never opens on top of another sheet.
  */
@@ -19,6 +22,7 @@ export function Sheet({
   onClose,
   title,
   action,
+  footer,
   isFull = false,
   isPanel = false,
   children,
@@ -27,6 +31,7 @@ export function Sheet({
   onClose: () => void
   title: string
   action?: ReactNode
+  footer?: ReactNode
   /** The full height on a phone, not about 60%. */
   isFull?: boolean
   /** On a larger screen, a panel at the start side, not a dialog. */
@@ -84,14 +89,16 @@ export function Sheet({
               {children}
             </Drawer.Body>
             <Drawer.Footer ref={footerRef} px="4" pt="3">
-              <Button
-                variant="outline"
-                size={{ base: 'lg', md: 'md', _pointerCoarse: 'lg' }}
-                flex="1"
-                onClick={onClose}
-              >
-                {t(isLight ? 'action.close' : 'action.cancel')}
-              </Button>
+              {footer ?? (
+                <Button
+                  variant="outline"
+                  size={{ base: 'lg', md: 'md', _pointerCoarse: 'lg' }}
+                  flex="1"
+                  onClick={onClose}
+                >
+                  {t(isLight ? 'action.close' : 'action.cancel')}
+                </Button>
+              )}
               {action}
             </Drawer.Footer>
           </Drawer.Content>

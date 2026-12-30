@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Box, Flex } from '@chakra-ui/react'
+import { Flex } from '@chakra-ui/react'
 import { useOutlet } from 'react-router'
 
 /**
@@ -7,18 +7,39 @@ import { useOutlet } from 'react-router'
  * to each other; a smaller screen shows the nested screen instead of the list.
  * The nested screens are the child routes of the list. docs/ui_rules.md → Layouts.
  */
-export function ListDetail({ children }: { children: ReactNode }) {
+export function ListDetail({
+  children,
+  emptyDetail,
+}: {
+  children: ReactNode
+  /**
+   * For a desktop, in place of the nested screen when no item is selected: the
+   * list does not change its width when the user selects an item.
+   */
+  emptyDetail?: ReactNode
+}) {
   const detail = useOutlet()
   return (
     <Flex as="main" flex="1" minW="0">
       {/* Hidden, not removed: the list keeps its search and filters. */}
-      <Box flex="1" minW="0" hideBelow={detail ? 'xl' : undefined}>
+      <Flex
+        direction="column"
+        flex="1"
+        minW="0"
+        hideBelow={detail ? 'xl' : undefined}
+        // It scrolls on its own: it stays where it is when an item opens.
+        position={{ xl: 'sticky' }}
+        top={{ xl: '0' }}
+        height={{ xl: '100dvh' }}
+        overflowY={{ xl: 'auto' }}
+      >
         {children}
-      </Box>
-      {detail && (
+      </Flex>
+      {(detail ?? emptyDetail) && (
         <Flex
           flex="1"
           minW="0"
+          hideBelow={detail ? undefined : 'xl'}
           // As high as its content, so that the header stays at the top during
           // the whole scroll. On a phone, the action bar needs the full height.
           alignItems={{ base: 'stretch', xl: 'flex-start' }}
@@ -28,7 +49,7 @@ export function ListDetail({ children }: { children: ReactNode }) {
           overflowY={{ xl: 'auto' }}
           borderStartWidth={{ xl: '1px' }}
         >
-          {detail}
+          {detail ?? emptyDetail}
         </Flex>
       )}
     </Flex>

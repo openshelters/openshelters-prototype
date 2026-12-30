@@ -6,6 +6,7 @@ const routes = [
   { name: 'shift', path: '/shift' },
   { name: 'home', path: '/home' },
   { name: 'animals', path: '/animals' },
+  { name: 'animal', path: '/animals/max' },
   { name: 'tasks', path: '/tasks' },
   { name: 'meds', path: '/meds' },
   { name: 'intake', path: '/intake' },
@@ -43,6 +44,8 @@ for (const { name, path } of routes) {
       await expect(page.getByRole('heading', { level: 1 }).last()).toBeVisible()
       await expect(page.locator('html')).toHaveAttribute('lang', code)
       await expect(page.locator('html')).toHaveAttribute('dir', dir)
+      // The data is loaded.
+      await expect(page.locator('[aria-busy=true]')).toHaveCount(0)
       await page.screenshot({
         path: `screenshots/${name}-${code}-${testInfo.project.name}.png`,
         fullPage: true,
