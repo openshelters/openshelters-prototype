@@ -1,11 +1,12 @@
 import { Badge, Wrap } from '@chakra-ui/react'
-import { OctagonAlert, ShieldAlert, WheatOff } from 'lucide-react'
+import { Ban, OctagonAlert, ShieldAlert } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import type { SafetyWarning } from '@/api/types'
 
 const icons = {
   bites: OctagonAlert,
-  allergy: WheatOff,
+  // A general sign: an allergy can be to food, a drug or an insect sting.
+  allergy: Ban,
   quarantine: ShieldAlert,
 }
 
