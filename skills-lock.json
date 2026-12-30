@@ -15,6 +15,14 @@
       "skillPath": "skills/chakra-ui-refactor/SKILL.md",
       "source": "chakra-ui/chakra-ui",
       "sourceType": "github"
+    },
+    "react-router": {
+      "commit": "30e51948fba1cbb78ea9f0744b2b439b046e8707",
+      "computedHash": "06bbe1a320650078d6ad064c38ebe71589bde0775fe2d4417c38929a198c4d60",
+      "installMode": "copy",
+      "skillPath": ".agents/skills/react-router/SKILL.md",
+      "source": "remix-run/react-router",
+      "sourceType": "github"
     }
   },
   "version": 2

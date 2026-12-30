@@ -31,6 +31,8 @@ Vite, React, TypeScript (strict), Chakra UI v3, React Router v8 (data mode, no s
 
 **Always use the latest supported versions.** Check the current version and its documentation before you use a library API; do not trust your memory of library APIs.
 
+- Before you use a library, look for its documentation in its own package first (for example `node_modules/react-router/docs`): it matches the installed version.
+
 ## Project decisions for the code
 
 - **Data:** screens get data only through TanStack Query hooks on top of a fake API. The fake API has the same interface as the future Symfony API. The data comes from fixtures and stays in memory during the session; "Reset demo" restores the fixtures. At the freeze, only this layer is replaced by real API calls.
