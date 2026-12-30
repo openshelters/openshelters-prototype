@@ -119,20 +119,25 @@ export function AnimalsPage() {
         isOpen={sheet.isOpen}
         onClose={sheet.close}
         title={t('filter.title')}
-        footer={
-          <>
-            <Button
-              variant="outline"
-              size={buttonSize}
-              disabled={filterCount === 0}
-              onClick={() => setFilters(noFilters)}
-            >
-              {t('action.reset')}
-            </Button>
-            <Button flex="1" size={buttonSize} onClick={sheet.close}>
-              {t('filter.show', { count: found?.length ?? 0 })}
-            </Button>
-          </>
+        isLight
+        headerAction={
+          <Button
+            variant="ghost"
+            size={buttonSize}
+            // The sheet does not get higher because of this button.
+            my="-2"
+            px="2"
+            me="-2"
+            disabled={filterCount === 0}
+            onClick={() => setFilters(noFilters)}
+          >
+            {t('action.reset')}
+          </Button>
+        }
+        action={
+          <Button flex="1" size={buttonSize} onClick={sheet.close}>
+            {t('filter.show', { count: found?.length ?? 0 })}
+          </Button>
         }
       >
         <AnimalFilterGroups
