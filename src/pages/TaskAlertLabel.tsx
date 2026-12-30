@@ -16,7 +16,14 @@ export function TaskAlertLabel({ alert }: { alert: TaskAlert }) {
   const { t } = useTranslation()
   const { colorPalette, Icon } = alerts[alert]
   return (
-    <Badge colorPalette={colorPalette} size="lg" variant="solid">
+    <Badge
+      colorPalette={colorPalette}
+      size="lg"
+      variant="solid"
+      // A long word in some languages uses more lines.
+      height="auto"
+      whiteSpace="normal"
+    >
       <Icon size="16" />
       {t(`task.${alert}`)}
     </Badge>

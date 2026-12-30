@@ -6,7 +6,6 @@ import {
   Flex,
   Grid,
   Heading,
-  SimpleGrid,
   Spinner,
   Stack,
   Text,
@@ -33,22 +32,21 @@ import {
   taskOwners,
   type TaskFilters,
 } from '@/pages/taskFilters'
-import { BoardCard } from '@/pages/variants/BoardCard'
 import {
   groupTasks,
   taskGroups,
   type TaskGroup,
 } from '@/pages/variants/groupTasks'
-import { InboxRow, TableRow } from '@/pages/variants/TaskRow'
-import { FocusPanel, SidePanel } from '@/pages/variants/TaskPanel'
+import { TaskPanel } from '@/pages/variants/TaskPanel'
+import { TaskRow } from '@/pages/variants/TaskRow'
 import { useRole } from '@/shell/role'
 
 /**
- * Three desktop layouts of the task list, to choose one of them:
- * a: a wide list and a panel; b: columns; c: a narrow list and a wide panel.
- * A smaller screen shows the cards of the real page in the new order.
+ * Two desktop layouts of the task list, to choose one of them. Only the rows are
+ * different: lines of one table, or higher separate cards. A smaller screen shows
+ * the cards of the real page in groups.
  */
-export function TaskVariantPage({ layout }: { layout: 'a' | 'b' | 'c' }) {
+export function TaskVariantPage({ rows }: { rows: 'lines' | 'cards' }) {
   const { t } = useTranslation()
   const { formatDate, formatList } = useFormat()
   const { role } = useRole()
@@ -100,13 +98,9 @@ export function TaskVariantPage({ layout }: { layout: 'a' | 'b' | 'c' }) {
     others: t('tasks.group.others'),
     finished: t('tasks.group.finished'),
   }
-  const clear = () => {
-    setSearch('')
-    setFilters(noFilters)
-  }
 
   const title = (
-    <Box>
+    <Box flexShrink="0">
       <Heading as="h1" size="2xl">
         {t('section.tasks')}
       </Heading>
@@ -125,6 +119,7 @@ export function TaskVariantPage({ layout }: { layout: 'a' | 'b' | 'c' }) {
       onSearch={setSearch}
       filterCount={filterCount}
       onOpenFilters={() => filterSheet.open('filter')}
+      isInHeader
     />
   )
   const overdueAlert = overdueCount > 0 && (
@@ -152,14 +147,16 @@ export function TaskVariantPage({ layout }: { layout: 'a' | 'b' | 'c' }) {
     </Text>
   )
   const nothingFound = found.length === 0 && (
-    <NothingFound title={t('tasks.notFound')} onClear={clear} />
+    <NothingFound
+      title={t('tasks.notFound')}
+      onClear={() => {
+        setSearch('')
+        setFilters(noFilters)
+      }}
+    />
   )
-
-  const renderGroups = (
-    renderTasks: (tasks: Task[]) => ReactNode,
-    shown: readonly TaskGroup[] = taskGroups,
-  ) =>
-    shown
+  const renderGroups = (renderTasks: (tasks: Task[]) => ReactNode) =>
+    taskGroups
       .filter((group) => groups[group].length > 0)
       .map((group) => (
         <Group
@@ -174,236 +171,132 @@ export function TaskVariantPage({ layout }: { layout: 'a' | 'b' | 'c' }) {
         </Group>
       ))
 
-  const rowProps = (task: Task) => ({
-    task,
-    user,
-    alert: getAlert(task, now),
-    isSelected: task.id === selected?.id,
-    onSelect: () => setSelectedId(task.id),
-  })
-  const panelProps = selected && {
-    task: selected,
-    tasks,
-    user,
-    now,
-    onSelect: setSelectedId,
-  }
-
-  let content: ReactNode
-  if (!isDesktop) {
-    content = (
-      <Flex direction="column" flex="1" minW="0">
-        <Box px="4" pt="4">
-          {title}
-        </Box>
-        {queryBar}
-        <Stack flex="1" maxW="3xl" gap="4" px="4" py="4">
-          {overdueAlert}
-          {urgentAlert}
-          {progress}
-          {summary}
-          {nothingFound}
-          {renderGroups((groupTasks) => (
-            <Stack as="ul" gap="3" listStyleType="none">
-              {groupTasks.map((task) => (
-                <TaskCard
-                  key={task.id}
-                  task={task}
-                  user={user}
-                  alert={getAlert(task, now)}
-                  isLinked={false}
-                />
-              ))}
-            </Stack>
-          ))}
-        </Stack>
-      </Flex>
-    )
-  } else if (layout === 'a') {
-    content = (
-      <>
-        <ScrollColumn flex="1">
-          <Grid
-            templateColumns="minmax(0, 1fr) minmax(0, 1fr)"
-            gap="3"
-            px="4"
-            pt="4"
+  return (
+    // On a very wide screen, the columns stop to grow.
+    <Flex as="main" flex="1" minW="0" maxW={{ xl: '140rem' }}>
+      {isDesktop ? (
+        <>
+          <Flex
+            direction="column"
+            flex="1"
+            minW="0"
+            position="sticky"
+            top="0"
+            height="100dvh"
+            overflowY="auto"
           >
-            {title}
-            {progress}
-          </Grid>
-          {queryBar}
-          <Stack gap="5" px="4" pt="1" pb="6">
-            {(overdueAlert || urgentAlert) && (
-              <SimpleGrid minChildWidth="16rem" gap="3">
+            {/* The search stays visible during the scroll. */}
+            <Flex
+              position="sticky"
+              top="0"
+              zIndex="docked"
+              align="center"
+              justify="space-between"
+              gap="6"
+              px="6"
+              pt="5"
+              pb="4"
+              bg="bg"
+            >
+              {title}
+              <Box flex="1" maxW="lg">
+                {queryBar}
+              </Box>
+            </Flex>
+            <Stack gap="6" px="6" pb="8">
+              {/* All blocks have the same width and height. */}
+              <Grid
+                autoFlow="column"
+                autoColumns="minmax(0, 1fr)"
+                alignItems="stretch"
+                gap="4"
+              >
+                <Box px="4" py="3" bg="bg.muted" rounded="l3">
+                  {progress}
+                </Box>
                 {overdueAlert}
                 {urgentAlert}
-              </SimpleGrid>
-            )}
-            {summary}
-            {nothingFound}
-            {renderGroups((groupTasks) => (
-              <RowList>
-                {groupTasks.map((task) => (
-                  <TableRow key={task.id} {...rowProps(task)} />
-                ))}
-              </RowList>
-            ))}
-          </Stack>
-        </ScrollColumn>
-        <Flex
-          position="sticky"
-          top="0"
-          height="100dvh"
-          flexShrink="0"
-          width={{ base: '22rem', '2xl': '34rem' }}
-          borderStartWidth="1px"
-        >
-          {/* The panel of another task starts with its own state. */}
-          {panelProps && <SidePanel key={panelProps.task.id} {...panelProps} />}
-        </Flex>
-      </>
-    )
-  } else if (layout === 'b') {
-    const renderCards = (groupTasks: Task[]) => (
-      <Stack as="ul" gap="3" listStyleType="none">
-        {groupTasks.map((task) => (
-          <BoardCard
-            key={task.id}
-            task={task}
-            user={user}
-            alert={getAlert(task, now)}
-          />
-        ))}
-      </Stack>
-    )
-    const byAlert = (alert: TaskAlert) =>
-      groups.urgent.filter((task) => getAlert(task, now) === alert)
-    const columns = ['mine', 'free', 'others'] as const
-    content = (
-      <Flex direction="column" flex="1" minW="0">
-        <Grid
-          templateColumns="minmax(0, 1fr) minmax(0, 1fr)"
-          gap="6"
-          px="4"
-          pt="4"
-        >
-          {title}
-          {progress}
-        </Grid>
-        {queryBar}
-        <Stack gap="6" px="4" pt="1" pb="6">
-          {summary}
-          {nothingFound}
-          <SimpleGrid columns={{ base: 3, '2xl': 4 }} gap="4" rowGap="6">
-            {groups.urgent.length > 0 && (
-              // A row above the columns, or the first column of a wide screen.
-              <Stack gap="3" gridColumn={{ base: '1 / -1', '2xl': 'auto' }}>
-                <GroupHeading>
-                  {t('filter.option', {
-                    name: groupNames.urgent,
-                    count: groups.urgent.length,
-                  })}
-                </GroupHeading>
-                <SimpleGrid
-                  columns={{
-                    base: overdueAlert && urgentAlert ? 2 : 1,
-                    '2xl': 1,
-                  }}
-                  gap="4"
+              </Grid>
+              {summary}
+              {nothingFound}
+              {renderGroups((groupTasks) => (
+                <Stack
+                  as="ul"
+                  listStyleType="none"
+                  {...(rows === 'lines'
+                    ? {
+                        gap: '0',
+                        borderWidth: '1px',
+                        rounded: 'l3',
+                        overflow: 'hidden',
+                        divideY: '1px',
+                      }
+                    : { gap: '3' })}
                 >
-                  {overdueAlert && (
-                    <Stack gap="3">
-                      {overdueAlert}
-                      {renderCards(byAlert('overdue'))}
-                    </Stack>
-                  )}
-                  {urgentAlert && (
-                    <Stack gap="3">
-                      {urgentAlert}
-                      {renderCards(byAlert('urgent'))}
-                    </Stack>
-                  )}
-                </SimpleGrid>
-              </Stack>
+                  {groupTasks.map((task) => (
+                    <TaskRow
+                      key={task.id}
+                      isCard={rows === 'cards'}
+                      task={task}
+                      user={user}
+                      alert={getAlert(task, now)}
+                      isSelected={task.id === selected?.id}
+                      onSelect={() => setSelectedId(task.id)}
+                    />
+                  ))}
+                </Stack>
+              ))}
+            </Stack>
+          </Flex>
+          <Flex
+            position="sticky"
+            top="0"
+            height="100dvh"
+            flexShrink="0"
+            width="clamp(20rem, 25vw, 32rem)"
+            borderStartWidth="1px"
+          >
+            {selected && (
+              // The panel of another task starts with its own state.
+              <TaskPanel
+                key={selected.id}
+                task={selected}
+                tasks={tasks}
+                user={user}
+                now={now}
+                onSelect={setSelectedId}
+              />
             )}
-            {columns.map((group) => (
-              <Stack key={group} gap="3">
-                <GroupHeading>
-                  {t('filter.option', {
-                    name: groupNames[group],
-                    count: groups[group].length,
-                  })}
-                </GroupHeading>
-                {renderCards(groups[group])}
-              </Stack>
-            ))}
-            <Box gridColumn="1 / -1">
-              {renderGroups(
-                (groupTasks) => (
-                  <SimpleGrid
-                    as="ul"
-                    columns={{ base: 3, '2xl': 4 }}
-                    gap="3"
-                    listStyleType="none"
-                  >
-                    {groupTasks.map((task) => (
-                      <BoardCard
-                        key={task.id}
-                        task={task}
-                        user={user}
-                        alert={null}
-                      />
-                    ))}
-                  </SimpleGrid>
-                ),
-                ['finished'],
-              )}
-            </Box>
-          </SimpleGrid>
-        </Stack>
-      </Flex>
-    )
-  } else {
-    content = (
-      <>
-        <ScrollColumn
-          flexShrink="0"
-          width={{ base: '25rem', '2xl': '30rem' }}
-          borderEndWidth="1px"
-        >
+          </Flex>
+        </>
+      ) : (
+        <Flex direction="column" flex="1" minW="0">
           <Box px="4" pt="4">
             {title}
           </Box>
           {queryBar}
-          <Stack gap="4" px="4" pt="1" pb="6">
+          <Stack flex="1" maxW="3xl" gap="4" px="4" py="4">
             {overdueAlert}
             {urgentAlert}
             {progress}
             {summary}
             {nothingFound}
             {renderGroups((groupTasks) => (
-              <RowList>
+              <Stack as="ul" gap="3" listStyleType="none">
                 {groupTasks.map((task) => (
-                  <InboxRow key={task.id} {...rowProps(task)} />
+                  <TaskCard
+                    key={task.id}
+                    task={task}
+                    user={user}
+                    alert={getAlert(task, now)}
+                    isLinked={false}
+                  />
                 ))}
-              </RowList>
+              </Stack>
             ))}
           </Stack>
-        </ScrollColumn>
-        <ScrollColumn flex="1">
-          {panelProps && (
-            <FocusPanel key={panelProps.task.id} {...panelProps} />
-          )}
-        </ScrollColumn>
-      </>
-    )
-  }
-
-  return (
-    // On a very wide screen, the columns stop to grow.
-    <Flex as="main" flex="1" minW="0" maxW={{ xl: '140rem' }}>
-      {content}
+        </Flex>
+      )}
       <FilterSheet
         isOpen={filterSheet.isOpen}
         onClose={filterSheet.close}
@@ -438,55 +331,6 @@ export function TaskVariantPage({ layout }: { layout: 'a' | 'b' | 'c' }) {
   )
 }
 
-/** A column of a desktop that scrolls on its own. */
-function ScrollColumn({
-  children,
-  ...props
-}: {
-  children: ReactNode
-  flex?: string
-  flexShrink?: string
-  width?: { base: string; '2xl': string }
-  borderEndWidth?: string
-}) {
-  return (
-    <Flex
-      direction="column"
-      minW="0"
-      position="sticky"
-      top="0"
-      height="100dvh"
-      overflowY="auto"
-      {...props}
-    >
-      {children}
-    </Flex>
-  )
-}
-
-function RowList({ children }: { children: ReactNode }) {
-  return (
-    <Box
-      as="ul"
-      listStyleType="none"
-      borderWidth="1px"
-      rounded="l3"
-      overflow="hidden"
-      divideY="1px"
-    >
-      {children}
-    </Box>
-  )
-}
-
-function GroupHeading({ children }: { children: ReactNode }) {
-  return (
-    <Heading as="h2" size="sm" color="fg.muted">
-      {children}
-    </Heading>
-  )
-}
-
 /** The finished tasks are closed at first: nobody has to do anything there. */
 function Group({
   name,
@@ -497,10 +341,15 @@ function Group({
   isCollapsible: boolean
   children: ReactNode
 }) {
+  const heading = (
+    <Heading as="h2" size="md">
+      {name}
+    </Heading>
+  )
   if (!isCollapsible) {
     return (
-      <Stack as="section" gap="2">
-        <GroupHeading>{name}</GroupHeading>
+      <Stack as="section" gap="3">
+        {heading}
         {children}
       </Stack>
     )
@@ -511,21 +360,21 @@ function Group({
         display="flex"
         alignItems="center"
         gap="2"
-        minH={{ base: '11', md: '8', _pointerCoarse: '11' }}
+        minH={{ base: '11', md: '6', _pointerCoarse: '11' }}
         cursor="pointer"
         rounded="l2"
         focusVisibleRing="outside"
       >
-        <GroupHeading>{name}</GroupHeading>
+        {heading}
         <Collapsible.Indicator
           color="fg.muted"
           transition="transform 0.2s"
           _open={{ transform: 'rotate(180deg)' }}
         >
-          <ChevronDown size="16" />
+          <ChevronDown size="20" />
         </Collapsible.Indicator>
       </Collapsible.Trigger>
-      <Collapsible.Content pt="2">{children}</Collapsible.Content>
+      <Collapsible.Content pt="3">{children}</Collapsible.Content>
     </Collapsible.Root>
   )
 }

@@ -38,9 +38,8 @@ const router = createBrowserRouter([
           })),
           { path: sections.tasks.path, Component: TasksPage },
           // Variants of the desktop layout, until the owner chooses one.
-          { path: '/tasks/a', element: <TaskVariantPage layout="a" /> },
-          { path: '/tasks/b', element: <TaskVariantPage layout="b" /> },
-          { path: '/tasks/c', element: <TaskVariantPage layout="c" /> },
+          { path: '/tasks/a1', element: <TaskVariantPage rows="lines" /> },
+          { path: '/tasks/a2', element: <TaskVariantPage rows="cards" /> },
           {
             path: sections.animals.path,
             Component: AnimalsPage,

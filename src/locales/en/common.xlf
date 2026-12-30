@@ -526,6 +526,14 @@
         <source>The change was not saved. Check the internet connection.</source>
         <note>Message after the user took a task, returned it or released it. Nothing has changed.</note>
       </trans-unit>
+      <trans-unit id="task.ownerLabel">
+        <source>Taken by</source>
+        <note>Label. Under it or next to it is the name of the person who took the task.</note>
+      </trans-unit>
+      <trans-unit id="task.placeLabel">
+        <source>Place</source>
+        <note>Label. Next to it is the place of the task, for example "Kitchen".</note>
+      </trans-unit>
       <trans-unit id="task.release">
         <source>Release task</source>
         <note>Button on a task that another person took, and the title of the panel that it opens. The task becomes free, and everyone who can do it can take it.</note>
@@ -657,6 +665,10 @@
       <trans-unit id="task.urgent">
         <source>Urgent</source>
         <note>Orange label on an important task, for example a medicine: it must be done soon, and nobody has taken it. Keep it short.</note>
+      </trans-unit>
+      <trans-unit id="task.you">
+        <source>You</source>
+        <note>In place of the name of the person who took the task: it is the user.</note>
       </trans-unit>
       <trans-unit id="tasks.allFinished">
         <source>All tasks are finished. Thank you!</source>
