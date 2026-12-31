@@ -51,7 +51,7 @@ import { useRole } from '@/shell/role'
 export function TaskVariantPage({
   rows,
 }: {
-  rows: 'lines' | 'cards' | 'k' | 'kPanel'
+  rows: 'lines' | 'cards' | 'k' | 'kPanel' | 'kBeside'
 }) {
   const { t } = useTranslation()
   const { formatDate, formatList } = useFormat()
@@ -197,7 +197,7 @@ export function TaskVariantPage({
       {urgentAlert}
     </Grid>
   )
-  const isK = rows === 'k' || rows === 'kPanel'
+  const isK = rows === 'k' || rows === 'kPanel' || rows === 'kBeside'
   const hasPanel = isDesktop && rows !== 'k'
   const renderCards = (
     cards: Task[],
@@ -229,6 +229,7 @@ export function TaskVariantPage({
               onSelect={withPanel ? () => setSelectedId(task.id) : undefined}
               // The panel has the sheets of its task.
               hasSheets={!isSelected}
+              isFooterBesidePhoto={rows === 'kBeside'}
             />
           )
         })}

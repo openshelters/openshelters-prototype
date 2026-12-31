@@ -107,6 +107,22 @@ const layout: SystemStyleObject = {
   },
 }
 
+// The idea for two narrow columns on a tablet: the footer is beside the photo, as
+// on a wide card.
+const footerBesidePhoto: SystemStyleObject = {
+  '@container (min-width: 29rem) and (max-width: 36.99rem)': {
+    gridTemplateColumns: '11.5rem minmax(0, 1fr)',
+    gridTemplateAreas: '"photo main" "photo text" "photo foot"',
+    columnGap: '0',
+    '& [data-main]': { ps: '3', pt: '3', pe: '3' },
+    '& [data-text]': { ps: '3', pe: '3', pb: '3' },
+    '& [data-foot]': { px: '3', py: '2' },
+    '& [data-end] > *': { minWidth: '0' },
+    // Three buttons fit in one line without the icon.
+    '&[data-mine] [data-end] svg': { display: 'none' },
+  },
+}
+
 /**
  * One card for every size. On a phone, a small photo is beside the text; on a
  * larger card, a square photo is at the edge. The actions are always in a footer
@@ -119,6 +135,7 @@ export function TaskCardK({
   isSelected = false,
   onSelect,
   hasSheets = true,
+  isFooterBesidePhoto = false,
 }: {
   task: Task
   user: Person
@@ -128,6 +145,7 @@ export function TaskCardK({
   onSelect?: () => void
   /** false: another component on the page has the sheets of this task. */
   hasSheets?: boolean
+  isFooterBesidePhoto?: boolean
 }) {
   const { t } = useTranslation()
   const { formatTime } = useFormat()
@@ -338,7 +356,10 @@ export function TaskCardK({
           bg="colorPalette.solid"
         />
       )}
-      <Box data-mine={isMine && !result ? '' : undefined} css={layout}>
+      <Box
+        data-mine={isMine && !result ? '' : undefined}
+        css={isFooterBesidePhoto ? [layout, footerBesidePhoto] : layout}
+      >
         <Box
           data-photo
           gridArea="photo"

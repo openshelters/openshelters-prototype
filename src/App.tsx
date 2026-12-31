@@ -46,6 +46,10 @@ const router = createBrowserRouter([
             path: '/tasks/k-panel',
             element: <TaskVariantPage rows="kPanel" />,
           },
+          {
+            path: '/tasks/k-beside',
+            element: <TaskVariantPage rows="kBeside" />,
+          },
           { path: '/tasks/cards', Component: CardGallery },
           {
             path: sections.animals.path,
