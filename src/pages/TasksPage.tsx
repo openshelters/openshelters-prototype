@@ -365,25 +365,11 @@ export function TasksPage() {
   )
 }
 
-/** The cards are in two columns when each column has space for a large photo. */
 function CardList({ children }: { children: ReactNode }) {
   return (
-    <Box containerType="inline-size">
-      <Grid
-        as="ul"
-        gap={{ base: '3', md: '4' }}
-        listStyleType="none"
-        css={{
-          '@container (min-width: 64rem)': {
-            gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
-            // Without a hole next to the last card of an odd number.
-            '& > li:last-of-type:nth-of-type(odd)': { gridColumn: '1 / -1' },
-          },
-        }}
-      >
-        {children}
-      </Grid>
-    </Box>
+    <Stack as="ul" gap={{ base: '3', md: '4' }} listStyleType="none">
+      {children}
+    </Stack>
   )
 }
 

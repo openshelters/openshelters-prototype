@@ -33,10 +33,10 @@ const borderColors = {
   late: undefined,
 }
 
-// The width of the card decides its layout, not the width of the screen: a card is
-// alone in a row or in two columns.
-const medium = '@container (min-width: 29rem)'
-const wide = '@container (min-width: 37rem)'
+// The width of the card decides its layout, not the width of the screen: on a
+// desktop, the side panel takes a part of the screen.
+const medium = '@container (min-width: 37rem)'
+const wide = '@container (min-width: 56rem)'
 
 const layout: SystemStyleObject = {
   display: 'grid',
@@ -76,13 +76,10 @@ const layout: SystemStyleObject = {
   '@container (max-width: 21.75rem)': {
     '&[data-mine] [data-end] svg': { display: 'none' },
   },
-  '@container (min-width: 29rem) and (max-width: 36.99rem)': {
-    '&[data-mine] [data-end] svg': { display: 'none' },
-  },
 
-  // Tablet and desktop: a large photo at the edge, and the footer beside it.
+  // A large photo at the edge, and the footer beside it.
   [medium]: {
-    gridTemplateColumns: '11.5rem minmax(0, 1fr)',
+    gridTemplateColumns: '13rem minmax(0, 1fr)',
     gridTemplateAreas: '"photo main" "photo text" "photo foot"',
     columnGap: '0',
     '& [data-photo]': {
@@ -90,25 +87,30 @@ const layout: SystemStyleObject = {
       mt: '0',
       width: 'full',
       height: 'full',
-      minHeight: '12rem',
+      minHeight: '13rem',
       rounded: 'none',
       // Without a photo, this place has the same colour as the footer.
       borderEndWidth: '1px',
       '& svg': { boxSize: '35%' },
     },
-    '& [data-main]': { ps: '3' },
-    '& [data-text]': { pb: '3' },
-    '& [data-foot]': { mt: '0', py: '2' },
+    '& [data-main]': { px: '4' },
+    '& [data-text]': { px: '4', pb: '3' },
+    '& [data-foot]': { mt: '0', px: '4', py: '2' },
+    '& [data-end] > *': { minWidth: '6.5rem' },
     '& [data-end]:only-child, & [data-end]:only-child > *': {
       flex: '0 0 auto',
     },
   },
+  // The instructions are next to the name of the task, so that a very wide card is
+  // low and has no large empty place.
   [wide]: {
-    gridTemplateColumns: '13rem minmax(0, 1fr)',
-    '& [data-photo]': { minHeight: '13rem' },
-    '& [data-main]': { ps: '4', pe: '4' },
-    '& [data-text], & [data-foot]': { px: '4' },
-    '& [data-end] > *': { minWidth: '6.5rem' },
+    gridTemplateColumns: '11rem minmax(0, 1fr) minmax(0, 1fr)',
+    gridTemplateAreas: '"photo main text" "photo foot foot"',
+    gridTemplateRows: '1fr auto',
+    '& [data-photo]': { minHeight: '11rem' },
+    '& [data-main]': { pb: '3' },
+    '& [data-text]': { pt: '3', pe: '24' },
+    '& [data-time]': { position: 'absolute', top: '3', insetEnd: '4' },
   },
 }
 
@@ -147,6 +149,7 @@ export function TaskCard({
   const Icon = taskIcons[type]
   const time = (
     <Text
+      data-time
       flexShrink="0"
       fontWeight="semibold"
       fontVariantNumeric="tabular-nums"
