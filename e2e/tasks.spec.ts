@@ -14,6 +14,9 @@ const choose = (page: Page, name: string) =>
   panel(page).getByText(name, { exact: true }).click()
 const answer = (page: Page, name: string) =>
   panel(page).getByRole('radio', { name })
+/** The finished tasks are in a closed group at the end of the list. */
+const openFinished = (page: Page) =>
+  page.getByRole('button', { name: /Finished tasks/ }).click()
 
 test('each result can be set, changed and undone', async ({ page }) => {
   await page.goto('/tasks')
@@ -35,6 +38,8 @@ test('each result can be set, changed and undone', async ({ page }) => {
   await panel(page).getByLabel('Why can it not be done?').fill('Heavy rain')
   await button(panel(page), 'Save').click()
   await expect(panel(page)).toBeHidden()
+  await expect(walk(page)).toHaveCount(0)
+  await openFinished(page)
   await expect(walk(page).getByText('Heavy rain')).toBeVisible()
   await expect(page.getByText(/Cannot be done: .1./)).toBeVisible()
 
@@ -100,8 +105,9 @@ test('without a network no result is saved and the text is kept', async ({
     await expect(button(walk(page), 'Done')).toBeVisible()
   }
 
-  // The first task has the result "Done" from the start.
-  const food = page.getByRole('listitem', { name: 'Give food' }).first()
+  // The first finished task has the result "Done" from the start.
+  await openFinished(page)
+  const food = task(page, 'Give food', 'Bella')
   await button(food, 'Change result').click()
   await choose(page, 'Remove the result')
   await save.click()
@@ -146,10 +152,10 @@ test('a volunteer sees only the allowed and chosen tasks', async ({ page }) => {
   await expect(task(page, 'Give medicine')).toHaveCount(0)
   await expect(task(page, 'Do the laundry')).toHaveCount(0)
   await expect(page.getByText('For volunteers')).toHaveCount(0)
-  // The task of another person: visible, but without buttons.
+  // The task of another person: visible, but without actions.
   const food = task(page, 'Give food', 'Tom Baker')
-  await expect(food.getByText(/^Taken by .Tom Baker.$/)).toBeVisible()
-  await expect(food.getByRole('button')).toHaveCount(0)
+  await expect(food.getByText('Taken by')).toBeVisible()
+  await expect(food.getByRole('button', { name: /task|done/i })).toHaveCount(0)
 })
 
 test('the staff see all tasks and which ones are for volunteers', async ({
@@ -171,7 +177,7 @@ test('a free task can be taken and returned', async ({ page, context }) => {
   const play = task(page, 'Play')
   await expect(button(play, 'Done')).toHaveCount(0)
   await button(play, 'Take task').click()
-  await expect(play.getByText('Your task')).toBeVisible()
+  await expect(button(play, 'Return task')).toBeVisible()
   await expect(button(play, 'Done')).toBeVisible()
   await button(page, 'Undo').click()
   await expect(button(play, 'Take task')).toBeVisible()
@@ -180,12 +186,12 @@ test('a free task can be taken and returned', async ({ page, context }) => {
   await button(play, 'Return task').click()
   await expect(button(play, 'Take task')).toBeVisible()
   await button(page, 'Undo').click()
-  await expect(play.getByText('Your task')).toBeVisible()
+  await expect(button(play, 'Return task')).toBeVisible()
 
   await context.setOffline(true)
   await button(play, 'Return task').click()
   await expect(page.getByText('The change was not saved')).toBeVisible()
-  await expect(play.getByText('Your task')).toBeVisible()
+  await expect(button(play, 'Return task')).toBeVisible()
 })
 
 test('the staff can release a task of another person', async ({ page }) => {
@@ -243,6 +249,8 @@ test('a dose that another person gave is recorded as done', async ({
   page,
 }) => {
   await openAsStaff(page)
+  // First, because the message with Undo covers the end of the page.
+  await openFinished(page)
   const medicine = task(page, 'Give medicine', 'Max')
   await button(medicine, 'Release task').click()
   await choose(page, 'Yes, it was given')
@@ -260,7 +268,8 @@ test('a dose that another person gave is recorded as done', async ({
   await expect(button(medicine, 'Release task')).toBeVisible()
 })
 
-const tasks = (page: Page) => page.getByRole('main').getByRole('listitem')
+// Only the cards: the panel of a desktop also has a list of tasks.
+const tasks = (page: Page) => page.locator('main li[id]')
 const filter = (page: Page, name: RegExp) =>
   panel(page).getByRole('button', { name })
 
@@ -285,6 +294,8 @@ test('the filters and the search work together', async ({ page }) => {
   await page.getByRole('searchbox').fill('Tom')
   await expect(page.getByText('No tasks found')).toBeVisible()
   await button(page, 'Clear search and filters').click()
+  await expect(tasks(page)).toHaveCount(8)
+  await openFinished(page)
   await expect(tasks(page)).toHaveCount(10)
   for (const [text, count] of [
     ['tom', 1],
@@ -351,8 +362,8 @@ test('each task has the alert of its kind', async ({ page }) => {
   await expect(urgent.getByText('Urgent', { exact: true })).toBeVisible()
   await expect(page.getByText(/^.1. urgent task/)).toBeVisible()
   await button(urgent, 'Take task').click()
-  await expect(urgent.getByText('Your task')).toBeVisible()
-  await expect(page.getByText(/urgent/i)).toHaveCount(0)
+  await expect(button(urgent, 'Return task')).toBeVisible()
+  await expect(page.getByText(/urgent task:/)).toHaveCount(0)
   await expect(page.getByText(/^.1. task is overdue$/)).toBeVisible()
 })
 
@@ -378,6 +389,53 @@ test('a notification shows its task, also when a filter hides it', async ({
       }),
     ),
   )
-  await expect(tasks(page)).toHaveCount(10)
+  await expect(tasks(page)).toHaveCount(8)
   await expect(medicine).toBeInViewport()
+})
+
+test('the tasks are in groups, and an action moves a task', async ({
+  page,
+}) => {
+  await openAsStaff(page)
+  const groups = page.getByRole('heading', { level: 2, name: /tasks|others/ })
+  await expect(groups).toHaveText([
+    /Urgent tasks.* · .2/,
+    /Your tasks.* · .1/,
+    /Free tasks.* · .4/,
+    /Taken by others.* · .1/,
+    /Finished tasks.* · .2/,
+  ])
+  await button(task(page, 'Play'), 'Take task').click()
+  await expect(groups.nth(1)).toHaveText(/Your tasks.* · .2/)
+  await expect(groups.nth(2)).toHaveText(/Free tasks.* · .3/)
+})
+
+test('the panel of a desktop shows the selected task', async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop')
+  await openAsStaff(page)
+  const aside = page.getByRole('complementary')
+  // The most urgent task is open from the start.
+  await expect(aside.getByRole('heading', { level: 2 })).toHaveText(
+    'Give medicine',
+  )
+  await button(walk(page), 'Walk').click()
+  await expect(aside.getByRole('heading', { level: 2 })).toHaveText('Walk')
+  // The sheet opens once, and the text is the same in the card and in the panel.
+  await button(walk(page), 'Not done').click()
+  await expect(panel(page)).toHaveCount(1)
+  await choose(page, 'Not needed')
+  await panel(page).getByLabel('Comment (optional)').fill('Heavy rain')
+  await button(panel(page), 'Cancel').click()
+  await expect(panel(page)).toBeHidden()
+  await aside.getByRole('button', { name: /Give medicine/ }).click()
+  await button(walk(page), 'Not done').click()
+  await choose(page, 'Not needed')
+  await expect(panel(page).getByLabel('Comment (optional)')).toHaveValue(
+    'Heavy rain',
+  )
+  await button(panel(page), 'Save').click()
+  await expect(panel(page)).toBeHidden()
+  await expect(page.getByText(/^.3. of .10. tasks finished$/)).toBeVisible()
 })

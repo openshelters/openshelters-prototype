@@ -486,6 +486,10 @@
         <source>For volunteers</source>
         <target state="needs-review-translation">Для волонтерів</target>
       </trans-unit>
+      <trans-unit id="task.instructions">
+        <source>Instructions</source>
+        <target state="needs-review-translation">Вказівки</target>
+      </trans-unit>
       <trans-unit id="task.late">
         <source>Late</source>
         <target state="needs-review-translation">Запізнюється</target>
@@ -502,6 +506,10 @@
         <source>The result was not sent. Your text is saved on this device. Check the internet connection and try again.</source>
         <target state="needs-review-translation">Результат не надіслано. Ваш текст збережено на цьому пристрої. Перевірте з’єднання з інтернетом і спробуйте ще раз.</target>
       </trans-unit>
+      <trans-unit id="task.otherForAnimal">
+        <source>Other tasks for {name} today</source>
+        <target state="needs-review-translation">Інші завдання на сьогодні: {name}</target>
+      </trans-unit>
       <trans-unit id="task.overdue">
         <source>Overdue</source>
         <target state="needs-review-translation">Прострочено</target>
@@ -517,6 +525,14 @@
       <trans-unit id="task.ownerNotSaved">
         <source>The change was not saved. Check the internet connection.</source>
         <target state="needs-review-translation">Зміну не збережено. Перевірте з’єднання з інтернетом.</target>
+      </trans-unit>
+      <trans-unit id="task.ownerLabel">
+        <source>Taken by</source>
+        <target state="needs-review-translation">Виконавець</target>
+      </trans-unit>
+      <trans-unit id="task.placeLabel">
+        <source>Place</source>
+        <target state="needs-review-translation">Місце</target>
       </trans-unit>
       <trans-unit id="task.release">
         <source>Release task</source>
@@ -610,6 +626,10 @@
         <source>Result removed</source>
         <target state="needs-review-translation">Результат прибрано</target>
       </trans-unit>
+      <trans-unit id="task.staffOnly">
+        <source>Only for staff</source>
+        <target state="needs-review-translation">Тільки для персоналу</target>
+      </trans-unit>
       <trans-unit id="task.take">
         <source>Take task</source>
         <target state="needs-review-translation">Взяти завдання</target>
@@ -650,6 +670,10 @@
         <source>Urgent</source>
         <target state="needs-review-translation">Терміново</target>
       </trans-unit>
+      <trans-unit id="task.you">
+        <source>You</source>
+        <target state="needs-review-translation">Ви</target>
+      </trans-unit>
       <trans-unit id="tasks.allFinished">
         <source>All tasks are finished. Thank you!</source>
         <target state="needs-review-translation">Усі завдання завершено. Дякуємо!</target>
@@ -657,6 +681,18 @@
       <trans-unit id="tasks.cannotBeDone">
         <source>Cannot be done: {count, number}</source>
         <target state="needs-review-translation">Неможливо виконати: {count, number}</target>
+      </trans-unit>
+      <trans-unit id="tasks.group.finished">
+        <source>Finished tasks</source>
+        <target state="needs-review-translation">Завершені завдання</target>
+      </trans-unit>
+      <trans-unit id="tasks.group.others">
+        <source>Taken by others</source>
+        <target state="needs-review-translation">Виконують інші</target>
+      </trans-unit>
+      <trans-unit id="tasks.group.urgent">
+        <source>Urgent tasks</source>
+        <target state="needs-review-translation">Термінові завдання</target>
       </trans-unit>
       <trans-unit id="tasks.late">
         <source>Late: {count, number}</source>

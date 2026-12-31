@@ -11,8 +11,6 @@ import { MedicalRecordPage } from '@/pages/MedicalRecordPage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
 import { StartPage } from '@/pages/StartPage'
 import { TasksPage } from '@/pages/TasksPage'
-import { CardGallery } from '@/pages/variants/CardGallery'
-import { TaskVariantPage } from '@/pages/variants/TaskVariantPage'
 import { AppShell } from '@/shell/AppShell'
 import { RoleProvider } from '@/shell/RoleProvider'
 import { sections, type SectionId } from '@/shell/sections'
@@ -38,19 +36,6 @@ const router = createBrowserRouter([
             element: <ComingSoonPage section={section} />,
           })),
           { path: sections.tasks.path, Component: TasksPage },
-          // Variants of the desktop layout, until the owner chooses one.
-          { path: '/tasks/a1', element: <TaskVariantPage rows="lines" /> },
-          { path: '/tasks/a2', element: <TaskVariantPage rows="cards" /> },
-          { path: '/tasks/k', element: <TaskVariantPage rows="k" /> },
-          {
-            path: '/tasks/k-panel',
-            element: <TaskVariantPage rows="kPanel" />,
-          },
-          {
-            path: '/tasks/k-beside',
-            element: <TaskVariantPage rows="kBeside" />,
-          },
-          { path: '/tasks/cards', Component: CardGallery },
           {
             path: sections.animals.path,
             Component: AnimalsPage,

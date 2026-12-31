@@ -164,6 +164,11 @@ export function TaskPanel({
             </Fact>
           )}
         </DataList.Root>
+        {result && result.author.id !== takenBy?.id && (
+          <Text color="fg.muted">
+            {t('task.author', { name: result.author.name })}
+          </Text>
+        )}
         {instructions && (
           <Section title={t('task.instructions')}>
             <Text dir="auto" textStyle="lg">
