@@ -5,6 +5,7 @@
 - One Tasks screen for volunteers and staff, in place of the volunteer shift: take, return and release a task. Before a medication task is released, the user says whether the dose was given.
 - Search and filters for tasks: your tasks, free tasks, overdue tasks.
 - Alerts for the time of a task: overdue, urgent and late. Red is only for important tasks, for example a medicine.
+- The tasks are in groups: urgent, yours, free, taken by others and finished. A new card for each task uses the space better, on a tablet and a desktop with a large photo. A desktop also shows the selected task in a side panel.
 - Demo panel: an example of a notification of the system. A tap on it opens the task.
 
 ## Milestone 1: 2026-12-30

@@ -50,7 +50,7 @@ export function StatusAlert({
       >
         <Icon />
       </Alert.Indicator>
-      <Alert.Content p="4">
+      <Alert.Content p="4" justifyContent="center">
         <Alert.Title>{children}</Alert.Title>
       </Alert.Content>
     </Alert.Root>

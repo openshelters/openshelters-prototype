@@ -252,7 +252,8 @@ test('an early tap on Undo does nothing, a later tap reverts the action', async 
   const undo = button(page, 'Undo')
   await expect(undo).toBeDisabled()
   await undo.click({ force: true })
-  await expect(button(walk, 'Change result')).toBeVisible()
+  // The task is finished: it is in the closed group.
+  await expect(walk).toHaveCount(0)
 
   await undo.click()
   await expect(button(walk, 'Done')).toBeVisible()

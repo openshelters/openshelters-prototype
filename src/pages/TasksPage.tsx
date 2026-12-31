@@ -1,13 +1,17 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import {
   Box,
+  Collapsible,
   Flex,
+  Grid,
   Heading,
   Progress,
   Skeleton,
   Stack,
   Text,
+  useBreakpointValue,
 } from '@chakra-ui/react'
+import { ChevronDown } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router'
 import { useCurrentUser, useTasks } from '@/api/queries'
@@ -29,9 +33,14 @@ import {
   type TaskFilters,
 } from '@/pages/taskFilters'
 import { getAlert, taskAlerts, type TaskAlert } from '@/pages/taskAlerts'
+import { getGroup, taskGroups, type TaskGroup } from '@/pages/taskGroups'
+import { TaskPanel } from '@/pages/TaskPanel'
 import { useRole } from '@/shell/role'
 
-/** The tasks that the user can see today, in the order of their time. */
+/**
+ * The tasks that the user can see today, in groups. In a group, they are in the
+ * order of their time. A desktop also has a panel with the selected task.
+ */
 export function TasksPage() {
   const { t } = useTranslation()
   const { formatDate, formatList } = useFormat()
@@ -42,6 +51,12 @@ export function TasksPage() {
   const sheet = useSheet('filter')
   const [search, setSearch] = useHistoryState('taskSearch', '')
   const [filters, setFilters] = useHistoryState('taskFilters', noFilters)
+  const [selectedId, setSelectedId] = useHistoryState<string | null>(
+    'selectedTask',
+    null,
+  )
+  const isDesktop =
+    useBreakpointValue({ base: false, xl: true }, { ssr: false }) === true
   // The name of an open sheet of a task ends with the id of the task (TaskCard).
   const { state, hash, key } = useLocation()
   const openTaskId = String(state?.sheet).split(':')[1]
@@ -55,6 +70,7 @@ export function TasksPage() {
     setLastVisit(visit)
     setSearch('')
     setFilters(noFilters)
+    setSelectedId(linkedTaskId)
   }
 
   const find = (chosen: TaskFilters) =>
@@ -69,6 +85,51 @@ export function TasksPage() {
   const shown = tasks?.filter(
     (task) => found.includes(task) || task.id === openTaskId,
   )
+
+  // A result or a new owner moves a task to another group. Its card stays in its
+  // place while its sheet is open, because the sheet is a part of the card and can
+  // still show an error.
+  const [openTask, setOpenTask] = useState<{
+    id: string
+    group: TaskGroup
+  } | null>(null)
+  const taskWithSheet =
+    user && tasks ? tasks.find(({ id }) => id === openTaskId) : undefined
+  if (user && taskWithSheet?.id !== openTask?.id) {
+    setOpenTask(
+      taskWithSheet
+        ? { id: taskWithSheet.id, group: getGroup(taskWithSheet, user.id, now) }
+        : null,
+    )
+  }
+  const groups = taskGroups.map((group) => ({
+    group,
+    tasks:
+      (user &&
+        shown?.filter(
+          (task) =>
+            group ===
+            (task.id === openTask?.id
+              ? openTask.group
+              : getGroup(task, user.id, now)),
+        )) ??
+      [],
+  }))
+  const groupNames: Record<TaskGroup, string> = {
+    urgent: t('tasks.group.urgent'),
+    mine: t('filter.owner.mine'),
+    free: t('filter.owner.free'),
+    others: t('tasks.group.others'),
+    finished: t('tasks.group.finished'),
+  }
+
+  // The most urgent task is open in the panel from the start. It stays there when
+  // a result moves it to another group.
+  const selected =
+    tasks?.find(({ id }) => id === selectedId) ??
+    groups.flatMap((group) => group.tasks)[0]
+  if (selected && selected.id !== selectedId) setSelectedId(selected.id)
+
   const countAlerts = (alert: TaskAlert) =>
     tasks?.filter((task) => getAlert(task, now) === alert).length ?? 0
   const overdueCount = countAlerts('overdue')
@@ -100,75 +161,176 @@ export function TasksPage() {
   }
 
   return (
-    <Flex as="main" direction="column" flex="1" minW="0">
-      <Box px="4" pt="4">
-        <Heading as="h1" size="2xl">
-          {t('section.tasks')}
-        </Heading>
-        <Text color="fg.muted">
-          {formatDate(now, { weekday: 'long', day: 'numeric', month: 'long' })}
-        </Text>
-      </Box>
-      <QueryBar
-        label={t('tasks.search')}
-        search={search}
-        onSearch={setSearch}
-        filterCount={filterCount}
-        onOpenFilters={() => sheet.open('filter')}
-      />
-      <Stack
-        flex="1"
-        maxW="3xl"
-        gap="4"
-        px="4"
-        pt={{ base: '4', md: '1' }}
-        pb="4"
-        aria-busy={!isLoaded}
-      >
-        {overdueCount > 0 && (
-          <StatusAlert status="overdue">
-            {t('tasks.overdue', { count: overdueCount })}
-          </StatusAlert>
-        )}
-        {urgentCount > 0 && (
-          <StatusAlert status="urgent">
-            {t('tasks.urgent', { count: urgentCount })}
-          </StatusAlert>
-        )}
-        {tasks ? (
-          <TasksProgress tasks={tasks} lateCount={countAlerts('late')} />
-        ) : (
-          <Skeleton height="12" />
-        )}
-        <Text aria-live="polite" color="fg.muted" _empty={{ srOnly: true }}>
-          {tasks && getSummary(tasks.length)}
-        </Text>
-        {shown?.length === 0 ? (
-          <NothingFound
-            title={t('tasks.notFound')}
-            onClear={() => {
-              setSearch('')
-              setFilters(noFilters)
-            }}
-          />
-        ) : (
-          <Stack as="ul" gap="3" listStyleType="none">
-            {shown && user
-              ? shown.map((task) => (
-                  <TaskCard
-                    key={task.id}
-                    task={task}
-                    user={user}
-                    alert={getAlert(task, now)}
-                    isLinked={task.id === linkedTaskId}
-                  />
-                ))
-              : Array.from({ length: 4 }, (_, index) => (
-                  <Skeleton as="li" key={index} height="48" />
-                ))}
-          </Stack>
-        )}
-      </Stack>
+    // On a very wide screen, the list and the panel stop to grow.
+    <Flex as="main" flex="1" minW="0" maxW={{ xl: '140rem' }}>
+      <Flex direction="column" flex="1" minW="0">
+        {/* On a phone, the search is at the bottom of the page (QueryBar), so the
+            title and the search have no common box. */}
+        <Flex
+          display={{ base: 'contents', md: 'flex' }}
+          position="sticky"
+          top="0"
+          zIndex="docked"
+          align="center"
+          justify="space-between"
+          gap="6"
+          px="6"
+          pt="5"
+          pb="4"
+          bg="bg"
+        >
+          <Box
+            flexShrink="0"
+            px={{ base: '4', md: '0' }}
+            pt={{ base: '4', md: '0' }}
+          >
+            <Heading as="h1" size="2xl">
+              {t('section.tasks')}
+            </Heading>
+            <Text color="fg.muted">
+              {formatDate(now, {
+                weekday: 'long',
+                day: 'numeric',
+                month: 'long',
+              })}
+            </Text>
+          </Box>
+          <Box display={{ base: 'contents', md: 'block' }} flex="1" maxW="lg">
+            <QueryBar
+              label={t('tasks.search')}
+              search={search}
+              onSearch={setSearch}
+              filterCount={filterCount}
+              onOpenFilters={() => sheet.open('filter')}
+              isInHeader
+            />
+          </Box>
+        </Flex>
+        <Stack
+          flex="1"
+          gap={{ base: '4', md: '6' }}
+          px={{ base: '4', md: '6' }}
+          pt={{ base: '4', md: '0' }}
+          pb={{ base: '4', md: '8' }}
+          aria-busy={!isLoaded}
+        >
+          {/* Blocks of the same size in one row; on a phone, one after another. */}
+          <Grid
+            autoFlow={{ md: 'column' }}
+            autoColumns={{ md: 'minmax(0, 1fr)' }}
+            gap="4"
+          >
+            <Box
+              // On a phone, the alerts are more important.
+              order={{ base: '1', md: '0' }}
+              px={{ md: '4' }}
+              py={{ md: '3' }}
+              bg={{ md: 'bg.muted' }}
+              rounded="l3"
+            >
+              {tasks ? (
+                <TasksProgress tasks={tasks} lateCount={countAlerts('late')} />
+              ) : (
+                <Skeleton height="14" />
+              )}
+            </Box>
+            {overdueCount > 0 && (
+              <StatusAlert status="overdue">
+                {t('tasks.overdue', { count: overdueCount })}
+              </StatusAlert>
+            )}
+            {urgentCount > 0 && (
+              <StatusAlert status="urgent">
+                {t('tasks.urgent', { count: urgentCount })}
+              </StatusAlert>
+            )}
+          </Grid>
+          <Text aria-live="polite" color="fg.muted" _empty={{ srOnly: true }}>
+            {tasks && getSummary(tasks.length)}
+          </Text>
+          {shown?.length === 0 && (
+            <NothingFound
+              title={t('tasks.notFound')}
+              onClear={() => {
+                setSearch('')
+                setFilters(noFilters)
+              }}
+            />
+          )}
+          {!isLoaded && (
+            <CardList>
+              {Array.from({ length: 4 }, (_, index) => (
+                <Skeleton as="li" key={index} height="52" />
+              ))}
+            </CardList>
+          )}
+          {user &&
+            groups
+              .filter(({ tasks }) => tasks.length > 0)
+              .map(({ group, tasks }) => (
+                <Group
+                  key={group}
+                  name={t('filter.option', {
+                    name: groupNames[group],
+                    count: tasks.length,
+                  })}
+                  // Nobody has to do anything there. A search or a filter opens it,
+                  // because the user looks for something.
+                  isClosed={
+                    group === 'finished' &&
+                    !search.trim() &&
+                    filterCount === 0 &&
+                    !tasks.some(({ id }) => id === linkedTaskId)
+                  }
+                  isCollapsible={group === 'finished'}
+                >
+                  <CardList>
+                    {tasks.map((task) => {
+                      const isSelected = isDesktop && task.id === selected?.id
+                      return (
+                        <TaskCard
+                          key={task.id}
+                          task={task}
+                          user={user}
+                          alert={getAlert(task, now)}
+                          isLinked={task.id === linkedTaskId}
+                          isSelected={isSelected}
+                          onSelect={
+                            isDesktop ? () => setSelectedId(task.id) : undefined
+                          }
+                          // The panel has the sheets of its task.
+                          hasSheets={!isSelected}
+                        />
+                      )
+                    })}
+                  </CardList>
+                </Group>
+              ))}
+        </Stack>
+      </Flex>
+      {isDesktop && (
+        <Flex
+          as="aside"
+          position="sticky"
+          top="0"
+          height="100dvh"
+          flexShrink="0"
+          width="clamp(20rem, 25vw, 32rem)"
+          borderStartWidth="1px"
+        >
+          {tasks && user && selected && (
+            <TaskPanel
+              // The panel of another task starts at its top.
+              key={selected.id}
+              task={selected}
+              tasks={tasks}
+              user={user}
+              now={now}
+              onSelect={setSelectedId}
+            />
+          )}
+        </Flex>
+      )}
       <FilterSheet
         isOpen={sheet.isOpen}
         onClose={sheet.close}
@@ -200,6 +362,75 @@ export function TasksPage() {
         </Stack>
       </FilterSheet>
     </Flex>
+  )
+}
+
+function CardList({ children }: { children: ReactNode }) {
+  return (
+    <Stack as="ul" gap={{ base: '3', md: '4' }} listStyleType="none">
+      {children}
+    </Stack>
+  )
+}
+
+function Group({
+  name,
+  isCollapsible,
+  isClosed,
+  children,
+}: {
+  name: string
+  isCollapsible: boolean
+  /** Only at first: the user can open and close the group. */
+  isClosed: boolean
+  children: ReactNode
+}) {
+  const [isOpen, setIsOpen] = useState(!isClosed)
+  const [wasClosed, setWasClosed] = useState(isClosed)
+  if (isClosed !== wasClosed) {
+    setWasClosed(isClosed)
+    setIsOpen(!isClosed)
+  }
+  const heading = (
+    <Heading as="h2" size="md">
+      {name}
+    </Heading>
+  )
+  if (!isCollapsible) {
+    return (
+      <Stack as="section" gap="3">
+        {heading}
+        {children}
+      </Stack>
+    )
+  }
+  return (
+    <Collapsible.Root
+      open={isOpen}
+      onOpenChange={({ open }) => setIsOpen(open)}
+      lazyMount
+      unmountOnExit
+    >
+      <Collapsible.Trigger
+        display="flex"
+        alignItems="center"
+        gap="2"
+        minH={{ base: '11', md: '6', _pointerCoarse: '11' }}
+        cursor="pointer"
+        rounded="l2"
+        focusVisibleRing="outside"
+      >
+        {heading}
+        <Collapsible.Indicator
+          color="fg.muted"
+          transition="transform 0.2s"
+          _open={{ transform: 'rotate(180deg)' }}
+        >
+          <ChevronDown size="20" />
+        </Collapsible.Indicator>
+      </Collapsible.Trigger>
+      <Collapsible.Content pt="3">{children}</Collapsible.Content>
+    </Collapsible.Root>
   )
 }
 
