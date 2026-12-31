@@ -41,9 +41,11 @@ const router = createBrowserRouter([
           // Variants of the desktop layout, until the owner chooses one.
           { path: '/tasks/a1', element: <TaskVariantPage rows="lines" /> },
           { path: '/tasks/a2', element: <TaskVariantPage rows="cards" /> },
-          { path: '/tasks/k1', element: <TaskVariantPage rows="k1" /> },
-          { path: '/tasks/k2', element: <TaskVariantPage rows="k2" /> },
-          { path: '/tasks/k3', element: <TaskVariantPage rows="k3" /> },
+          { path: '/tasks/k', element: <TaskVariantPage rows="k" /> },
+          {
+            path: '/tasks/k-panel',
+            element: <TaskVariantPage rows="kPanel" />,
+          },
           { path: '/tasks/cards', Component: CardGallery },
           {
             path: sections.animals.path,

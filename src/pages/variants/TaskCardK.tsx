@@ -11,7 +11,7 @@ import {
   Text,
   type SystemStyleObject,
 } from '@chakra-ui/react'
-import { Check, HandHeart, MapPin, UserRound } from 'lucide-react'
+import { Check, HandHeart, IdCard, MapPin, UserRound } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import type { Animal, Person, Task } from '@/api/types'
@@ -26,8 +26,6 @@ import { taskIcons } from '@/pages/taskIcons'
 import { useTaskActions } from '@/pages/useTaskActions'
 import { useRole } from '@/shell/role'
 
-export type CardKind = 'k1' | 'k2' | 'k3'
-
 const borderColors = {
   overdue: 'border.error',
   urgent: 'border.warning',
@@ -37,68 +35,105 @@ const borderColors = {
 // The width of the card decides its layout, not the width of the screen: the same
 // card is on a phone, in two columns and alone in a row.
 const medium = '@container (min-width: 29rem)'
-const wide = '@container (min-width: 56rem)'
+const wide = '@container (min-width: 44rem)'
 
-const layouts: Record<CardKind, SystemStyleObject> = {
-  k1: {
-    gridTemplateColumns: '4rem minmax(0, 1fr) auto',
-    gridTemplateAreas: '"photo main main" "text text text" "foot foot foot"',
-    gridTemplateRows: 'auto 1fr auto',
-    // Nothing to say next to the button: it goes next to the text.
-    '&[data-alone]': {
-      gridTemplateAreas: '"photo main main" "text text foot"',
-      gridTemplateRows: 'auto 1fr',
-      '& [data-foot]': { alignSelf: 'end' },
+const strip = { bg: 'bg.muted', borderTopWidth: '1px', px: '3', py: '2.5' }
+const noStrip = { bg: 'transparent', borderTopWidth: '0', px: '0', py: '0' }
+
+const layout: SystemStyleObject = {
+  display: 'grid',
+  height: 'full',
+  // Phone: a small photo beside the text, and the actions in a footer.
+  gridTemplateColumns: '4.25rem minmax(0, 1fr)',
+  gridTemplateAreas: '"photo main" "text text" "foot foot"',
+  gridTemplateRows: 'auto 1fr auto',
+  columnGap: '3',
+  '& [data-photo]': { ms: '3', mt: '3', width: '14', height: '14' },
+  '& [data-main]': { pt: '3', pe: '3' },
+  '& [data-text]': { ps: '3', pe: '3', pt: '2.5' },
+  '& [data-foot]': {
+    ...strip,
+    mt: '3',
+    display: 'flex',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: '2',
+  },
+  '& [data-end]': { display: 'flex', gap: '2', ms: 'auto' },
+  '& [data-end]:only-child': { flex: '1' },
+  '& [data-end]:only-child > *': { flex: '1' },
+  // Your task: only the results are in the footer. The person and "Return task"
+  // are above its line.
+  '&[data-mine] [data-foot]': { ...noStrip, display: 'block', mt: '1' },
+  '&[data-mine] [data-who]': { px: '3', pb: '1' },
+  '&[data-mine] [data-end]': strip,
+  '&[data-mine] [data-end] > *': { flex: '1' },
+
+  // Tablet: a large square photo at the edge, and one footer for everything.
+  [medium]: {
+    gridTemplateColumns: '12rem minmax(0, 1fr)',
+    gridTemplateAreas: '"photo main" "photo text" "foot foot"',
+    columnGap: '4',
+    '& [data-photo]': {
+      ms: '0',
+      mt: '0',
+      width: 'full',
+      height: 'full',
+      minHeight: '12rem',
+      rounded: 'none',
+      '& svg': { boxSize: '35%' },
     },
-    [medium]: {
-      gridTemplateColumns: '5rem minmax(0, 1fr) auto',
-      gridTemplateAreas:
-        '"photo main main" "photo text text" "photo foot foot"',
-      gridTemplateRows: 'auto auto 1fr',
-      columnGap: '4',
+    '& [data-main]': { pt: '4', pe: '4' },
+    '& [data-text]': { ps: '0', pe: '4', pt: '2.5', pb: '4' },
+    '& [data-foot], &[data-mine] [data-foot]': {
+      ...strip,
+      display: 'flex',
+      px: '4',
+      py: '3',
+      mt: '0',
+    },
+    '&[data-mine] [data-who]': { px: '0', pb: '0', gap: '3' },
+    '&[data-mine] [data-end]': noStrip,
+    '&[data-mine] [data-end] > *': { flex: '0 0 auto', minWidth: '6.5rem' },
+    '& [data-end]:only-child, & [data-end]:only-child > *': {
+      flex: '0 0 auto',
+    },
+  },
+
+  // Desktop: the footer is a column at the end side, so the card is low.
+  [wide]: {
+    gridTemplateColumns: '11rem minmax(0, 1fr) 15.5rem',
+    gridTemplateAreas: '"photo main foot" "photo text foot"',
+    gridTemplateRows: 'auto 1fr',
+    '& [data-photo]': { minHeight: '11rem' },
+    '& [data-main], & [data-text]': { pe: '0' },
+    '& [data-foot], &[data-mine] [data-foot]': {
+      borderTopWidth: '0',
+      borderStartWidth: '1px',
       p: '4',
-      '& [data-foot]': { alignSelf: 'end' },
-      '& [data-who]': { flex: '0 1 auto' },
-      '& [data-end]': { flex: '0 0 auto' },
-      '& [data-end] > *': { flexShrink: '0' },
-      '& [data-end] button': { minWidth: '6rem' },
-      '&[data-alone]': {
-        gridTemplateAreas: '"photo main main" "photo text foot"',
-        gridTemplateRows: 'auto 1fr',
-      },
+      flexDirection: 'column',
+      flexWrap: 'nowrap',
+      alignItems: 'stretch',
     },
-    // One card in the place of two: its halves are in line with the cards above.
-    [wide]: {
-      gridTemplateColumns: '5rem calc(50% - 5.5rem) minmax(0, 1fr)',
-      '&, &[data-alone]': {
-        gridTemplateAreas: '"photo main text" "photo main foot"',
-        gridTemplateRows: 'auto 1fr',
-      },
-      '& [data-main]': { paddingInlineEnd: '8' },
+    // On the line of the title, with a button or without it.
+    '&[data-mine] [data-who]': { mt: '-2' },
+    '& [data-end]': { ms: '0', mt: 'auto' },
+    '& [data-end] > *, &[data-mine] [data-end] > *': {
+      flex: '1',
+      minWidth: '0',
     },
-  },
-  k2: {
-    gridTemplateColumns: '6rem minmax(0, 1fr)',
-    gridTemplateAreas: '"photo main" "photo text" "photo foot"',
-    gridTemplateRows: 'auto 1fr auto',
-    [medium]: { gridTemplateColumns: '9rem minmax(0, 1fr)', columnGap: '4' },
-  },
-  k3: {
-    gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)',
-    gridTemplateAreas: '"main animal" "text text" "foot foot"',
-    gridTemplateRows: 'auto 1fr auto',
-    '&:not(:has([data-animal])) [data-main]': { gridColumn: '1 / -1' },
+    '& [data-end]:only-child': { flex: '0 0 auto' },
+    '& [data-end]:only-child > *': { flex: '1' },
   },
 }
 
 /**
- * Variants of the card of a task that use the space better:
- * k1: a photo beside the text; the person and the button share the last line.
- * k2: a photo as high as the card at its edge.
- * k3: what to do at the start side, the animal with its warnings at the end side.
+ * One card for every size. On a phone, a small photo is beside the text; on a
+ * larger card, a square photo is at the edge. The actions are always in a footer
+ * with its own background.
  */
 export function TaskCardK({
-  kind,
   task,
   user,
   alert,
@@ -106,7 +141,6 @@ export function TaskCardK({
   onSelect,
   hasSheets = true,
 }: {
-  kind: CardKind
   task: Task
   user: Person
   alert: TaskAlert | null
@@ -165,57 +199,38 @@ export function TaskCardK({
     </Heading>
   )
 
-  let main: ReactNode
-  if (kind === 'k3') {
-    main = (
-      <Stack gap="1.5">
-        <HStack gap="2" align="flex-start">
-          <Box asChild flexShrink="0" mt="0.5">
-            <Icon size="20" />
-          </Box>
+  const main = (
+    <Stack gap="1">
+      <HStack gap="3" align="flex-start" justify="space-between">
+        <HStack gap="2" align="flex-start" minW="0">
+          {animal && (
+            <Box asChild flexShrink="0" mt="0.5">
+              <Icon size="20" />
+            </Box>
+          )}
           {title}
         </HStack>
-        <HStack gap="1.5" wrap="wrap">
-          {time}
-          {alert && <TaskAlertLabel alert={alert} />}
-        </HStack>
-        <Place place={place} />
-      </Stack>
-    )
-  } else {
-    main = (
-      <Stack gap="1">
-        <HStack gap="3" align="flex-start" justify="space-between">
-          <HStack gap="2" align="flex-start" minW="0">
-            {animal && (
-              <Box asChild flexShrink="0" mt="0.5">
-                <Icon size="20" />
-              </Box>
+        {time}
+      </HStack>
+      <HStack columnGap="2" rowGap="0" wrap="wrap" color="fg.muted">
+        {animal && (
+          <Text>
+            <AnimalLink animal={animal} />
+            {animal.cage && (
+              <Span ms="2">{t('animal.cage', { cage: animal.cage })}</Span>
             )}
-            {title}
-          </HStack>
-          {time}
-        </HStack>
-        <HStack columnGap="2" rowGap="0" wrap="wrap" color="fg.muted">
-          {animal && (
-            <Text>
-              <AnimalLink animal={animal} />
-              {animal.cage && (
-                <Span ms="2">{t('animal.cage', { cage: animal.cage })}</Span>
-              )}
-            </Text>
-          )}
-          <Place place={place} />
-        </HStack>
-        {(alert || (animal && animal.warnings.length > 0)) && (
-          <HStack gap="1.5" wrap="wrap" mt="1">
-            {alert && <TaskAlertLabel alert={alert} />}
-            {animal && <SafetyWarnings warnings={animal.warnings} />}
-          </HStack>
+          </Text>
         )}
-      </Stack>
-    )
-  }
+        <Place place={place} />
+      </HStack>
+      {(alert || (animal && animal.warnings.length > 0)) && (
+        <HStack gap="1.5" wrap="wrap" mt="1">
+          {alert && <TaskAlertLabel alert={alert} />}
+          {animal && <SafetyWarnings warnings={animal.warnings} />}
+        </HStack>
+      )}
+    </Stack>
+  )
 
   let who: ReactNode = null
   if (result) {
@@ -235,11 +250,13 @@ export function TaskCardK({
         )}
       </IconText>
     )
-  } else if (role === 'staff' && task.isForVolunteers) {
-    who = (
+  } else if (role === 'staff') {
+    who = task.isForVolunteers ? (
       <IconText icon={<HandHeart size="18" />}>
         {t('task.forVolunteers')}
       </IconText>
+    ) : (
+      <IconText icon={<IdCard size="18" />}>{t('task.staffOnly')}</IconText>
     )
   }
 
@@ -272,13 +289,12 @@ export function TaskCardK({
   } else if (isMine) {
     end = (
       <>
-        <Button {...taskButtonStyle} flex="1" onClick={actions.markDone}>
+        <Button {...taskButtonStyle} onClick={actions.markDone}>
           <Check />
           {t('task.result.done')}
         </Button>
         <Button
           {...taskButtonStyle}
-          flex="1"
           variant="outline"
           bg="bg"
           aria-haspopup="dialog"
@@ -325,174 +341,76 @@ export function TaskCardK({
           bg="colorPalette.solid"
         />
       )}
-      <Box
-        display="grid"
-        height="full"
-        columnGap="3"
-        rowGap="2.5"
-        p={kind === 'k2' ? '0' : '3'}
-        data-alone={who || !end ? undefined : ''}
-        css={layouts[kind]}
-      >
-        {kind !== 'k3' && (
-          <Picture task={task} isAtEdge={kind === 'k2'}>
-            <Icon size="28" />
-          </Picture>
-        )}
+      <Box data-mine={hasResultButtons ? '' : undefined} css={layout}>
         <Box
-          data-main
-          gridArea="main"
-          minW="0"
-          pt={kind === 'k2' ? '3' : undefined}
-          pe={kind === 'k2' ? '3' : undefined}
+          data-photo
+          gridArea="photo"
+          position="relative"
+          overflow="hidden"
+          rounded="l2"
+          bg="bg.muted"
         >
+          {animal ? (
+            // A large target for the finger. A screen reader reads the link with
+            // the name.
+            <Box asChild position="absolute" inset="0">
+              <Link to={`/animals/${animal.id}`} tabIndex={-1} aria-hidden>
+                <AnimalPhoto animal={animal} boxSize="full" rounded="none" />
+              </Link>
+            </Box>
+          ) : (
+            <Center boxSize="full" color="fg.muted">
+              <Icon size="40%" strokeWidth="1.5" />
+            </Center>
+          )}
+        </Box>
+        <Box data-main gridArea="main" minW="0">
           {main}
         </Box>
-        {kind === 'k3' && animal && (
-          <Stack
-            data-animal
-            gridArea="animal"
-            gap="2"
-            p="2"
-            bg="bg.muted"
-            rounded="l2"
-          >
-            <HStack gap="2.5">
-              <PhotoLink animal={animal} boxSize="11" />
-              <Box minW="0" lineHeight="1.25rem">
-                <AnimalLink animal={animal} />
-                {animal.cage && (
-                  <Text color="fg.muted" textStyle="sm">
-                    {t('animal.cage', { cage: animal.cage })}
-                  </Text>
-                )}
-              </Box>
-            </HStack>
-            <SafetyWarnings warnings={animal.warnings} />
-          </Stack>
-        )}
         {text && (
-          <Text
-            gridArea="text"
-            dir="auto"
-            pe={kind === 'k2' ? '3' : undefined}
-            whiteSpace="pre-wrap"
-            overflowWrap="anywhere"
-          >
-            {text}
-          </Text>
+          // The text can have another direction than the card, so the space
+          // around it belongs to the box.
+          <Box data-text gridArea="text" minW="0">
+            <Text dir="auto" whiteSpace="pre-wrap" overflowWrap="anywhere">
+              {text}
+            </Text>
+          </Box>
         )}
-        <Flex
-          data-foot
-          gridArea="foot"
-          align="center"
-          justify="space-between"
-          wrap="wrap"
-          gap="2"
-          pe={kind === 'k2' ? '3' : undefined}
-          pb={kind === 'k2' ? '3' : undefined}
-        >
-          <Flex
-            data-who
-            hidden={!who}
-            align="center"
-            justify="space-between"
-            gap="3"
-            minW="0"
-            flexGrow={hasResultButtons ? '1' : undefined}
-            flexBasis={hasResultButtons ? 'full' : undefined}
-          >
-            {who}
-            {/* Away from the results, so that nobody returns a task by
-                accident. */}
-            {hasResultButtons && (
-              <Button
-                {...taskButtonStyle}
-                variant="outline"
-                bg="bg"
-                position="relative"
-                loading={actions.isSavingOwner}
-                onClick={actions.giveBack}
-              >
-                {t('task.return')}
-              </Button>
-            )}
-          </Flex>
-          {end && (
+        <Box data-foot gridArea="foot">
+          {who && (
             <Flex
-              data-end
-              // Above the button that fills the card.
-              position="relative"
+              data-who
+              align="center"
+              justify="space-between"
+              wrap="wrap"
               gap="2"
-              ms="auto"
-              flexGrow={hasResultButtons ? '1' : undefined}
+              minW="0"
             >
-              {end}
+              {who}
+              {hasResultButtons && (
+                <Button
+                  {...taskButtonStyle}
+                  variant="ghost"
+                  // Its text ends where the other texts of the card end.
+                  me="-3"
+                  position="relative"
+                  loading={actions.isSavingOwner}
+                  onClick={actions.giveBack}
+                >
+                  {t('task.return')}
+                </Button>
+              )}
             </Flex>
           )}
-        </Flex>
+          {end && (
+            // Above the button that fills the card.
+            <Box data-end position="relative">
+              {end}
+            </Box>
+          )}
+        </Box>
       </Box>
       {hasSheets && actions.sheets}
-    </Box>
-  )
-}
-
-/** The photo of the animal, or the icon of the task when it is about no animal. */
-function Picture({
-  task: { animal },
-  isAtEdge,
-  children,
-}: {
-  task: Task
-  isAtEdge: boolean
-  children: ReactNode
-}) {
-  const style = isAtEdge
-    ? ({ width: 'full', height: 'full', rounded: 'none' } as const)
-    : ({ width: 'full', aspectRatio: 'square', rounded: 'l2' } as const)
-  return (
-    <Box gridArea="photo" position="relative" minW="0">
-      {animal ? (
-        <PhotoLink animal={animal} {...style} isAtEdge={isAtEdge} />
-      ) : (
-        <Center {...style} bg="bg.muted" color="fg.muted">
-          {children}
-        </Center>
-      )}
-    </Box>
-  )
-}
-
-/** A large target for the finger. A screen reader reads the link with the name. */
-function PhotoLink({
-  animal,
-  isAtEdge = false,
-  ...props
-}: {
-  animal: Animal
-  isAtEdge?: boolean
-  boxSize?: string
-  width?: string
-  height?: string
-  aspectRatio?: string
-  rounded?: string
-}) {
-  return (
-    <Box
-      asChild
-      display="block"
-      flexShrink="0"
-      position={isAtEdge ? 'absolute' : 'relative'}
-      inset={isAtEdge ? '0' : undefined}
-      {...props}
-    >
-      <Link to={`/animals/${animal.id}`} tabIndex={-1} aria-hidden>
-        <AnimalPhoto
-          animal={animal}
-          boxSize="full"
-          rounded={props.rounded ?? 'l2'}
-        />
-      </Link>
     </Box>
   )
 }

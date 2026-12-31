@@ -13,7 +13,7 @@ const examples = [
   'clean-rocky',
   'dishes',
 ]
-const kinds = ['now', 'k1', 'k2', 'k3'] as const
+const kinds = ['now', 'k1'] as const
 
 /** The cards of today and the new ones next to each other, as wide as on a phone. */
 export function CardGallery() {
@@ -22,7 +22,7 @@ export function CardGallery() {
   const now = useNow()
   return (
     <Box as="main" flex="1" p={{ base: '4', md: '6' }}>
-      <SimpleGrid minChildWidth="358px" gap="6">
+      <SimpleGrid columns={{ base: 1, md: 2 }} gap="6" maxW="740px">
         {kinds.map((kind) => (
           <Stack key={kind} data-kind={kind} gap="3" maxW="358px">
             <Heading as="h1" size="xl">
@@ -39,7 +39,7 @@ export function CardGallery() {
                   <TaskCardK
                     key={id}
                     {...props}
-                    kind={kind}
+
                     hasSheets={false}
                   />
                 )

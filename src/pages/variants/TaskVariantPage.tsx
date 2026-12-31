@@ -38,7 +38,7 @@ import {
   taskGroups,
   type TaskGroup,
 } from '@/pages/variants/groupTasks'
-import { TaskCardK, type CardKind } from '@/pages/variants/TaskCardK'
+import { TaskCardK } from '@/pages/variants/TaskCardK'
 import { TaskPanel } from '@/pages/variants/TaskPanel'
 import { TaskRow } from '@/pages/variants/TaskRow'
 import { useRole } from '@/shell/role'
@@ -51,7 +51,7 @@ import { useRole } from '@/shell/role'
 export function TaskVariantPage({
   rows,
 }: {
-  rows: 'lines' | 'cards' | CardKind
+  rows: 'lines' | 'cards' | 'k' | 'kPanel'
 }) {
   const { t } = useTranslation()
   const { formatDate, formatList } = useFormat()
@@ -197,8 +197,9 @@ export function TaskVariantPage({
       {urgentAlert}
     </Grid>
   )
+  const isK = rows === 'k' || rows === 'kPanel'
+  const hasPanel = isDesktop && rows !== 'k'
   const renderCards = (
-    kind: CardKind,
     cards: Task[],
     { withPanel }: { withPanel: boolean },
   ) => (
@@ -208,7 +209,8 @@ export function TaskVariantPage({
         gap={{ base: '3', md: '4' }}
         listStyleType="none"
         css={{
-          '@container (min-width: 45rem)': {
+          // Each column has space for the square photo.
+          '@container (min-width: 60rem)': {
             gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
             // Without a hole next to the last card of an odd number.
             '& > li:last-of-type:nth-of-type(odd)': { gridColumn: '1 / -1' },
@@ -220,7 +222,6 @@ export function TaskVariantPage({
           return (
             <TaskCardK
               key={task.id}
-              kind={kind}
               task={task}
               user={user}
               alert={getAlert(task, now)}
@@ -253,7 +254,7 @@ export function TaskVariantPage({
   return (
     // On a very wide screen, the columns stop to grow.
     <Flex as="main" flex="1" minW="0" maxW={{ xl: '140rem' }}>
-      {isDesktop ? (
+      {hasPanel ? (
         <>
           <Flex
             direction="column"
@@ -270,8 +271,8 @@ export function TaskVariantPage({
               {summary}
               {nothingFound}
               {renderGroups((groupTasks) =>
-                rows !== 'lines' && rows !== 'cards' ? (
-                  renderCards(rows, groupTasks, { withPanel: true })
+                isK ? (
+                  renderCards(groupTasks, { withPanel: true })
                 ) : (
                   <Stack
                     as="ul"
@@ -354,8 +355,8 @@ export function TaskVariantPage({
             {summary}
             {nothingFound}
             {renderGroups((groupTasks) =>
-              rows !== 'lines' && rows !== 'cards' ? (
-                renderCards(rows, groupTasks, { withPanel: false })
+              isK ? (
+                renderCards(groupTasks, { withPanel: false })
               ) : (
                 <SimpleGrid
                   as="ul"

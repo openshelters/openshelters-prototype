@@ -626,6 +626,10 @@
         <source>Result removed</source>
         <note>Short message after the user removed the result of a task. The button "Undo" is next to it.</note>
       </trans-unit>
+      <trans-unit id="task.staffOnly">
+        <source>Only for staff</source>
+        <note>On a free task that volunteers cannot do. Only the staff see it. Keep it short.</note>
+      </trans-unit>
       <trans-unit id="task.take">
         <source>Take task</source>
         <note>Button on a free task: the user is going to do it, now or later.</note>
