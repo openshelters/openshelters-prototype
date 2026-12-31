@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import {
+  Badge,
   Box,
   Button,
   Center,
@@ -35,10 +36,9 @@ const borderColors = {
 // The width of the card decides its layout, not the width of the screen: the same
 // card is on a phone, in two columns and alone in a row.
 const medium = '@container (min-width: 29rem)'
-const wide = '@container (min-width: 44rem)'
+const wide = '@container (min-width: 37rem)'
 
 const strip = { bg: 'bg.muted', borderTopWidth: '1px', px: '3', py: '2.5' }
-const noStrip = { bg: 'transparent', borderTopWidth: '0', px: '0', py: '0' }
 
 const layout: SystemStyleObject = {
   display: 'grid',
@@ -61,14 +61,13 @@ const layout: SystemStyleObject = {
     gap: '2',
   },
   '& [data-end]': { display: 'flex', gap: '2', ms: 'auto' },
+  '& [data-end] > *': { flexShrink: '1' },
   '& [data-end]:only-child': { flex: '1' },
   '& [data-end]:only-child > *': { flex: '1' },
-  // Your task: only the results are in the footer. The person and "Return task"
-  // are above its line.
-  '&[data-mine] [data-foot]': { ...noStrip, display: 'block', mt: '1' },
-  '&[data-mine] [data-who]': { px: '3', pb: '1' },
-  '&[data-mine] [data-end]': strip,
-  '&[data-mine] [data-end] > *': { flex: '1' },
+  // Three buttons fit in one line of a narrow phone without the icon.
+  '@container (max-width: 21.75rem)': {
+    '&[data-mine] [data-end] svg': { display: 'none' },
+  },
 
   // Tablet: a large square photo at the edge, and one footer for everything.
   [medium]: {
@@ -82,49 +81,29 @@ const layout: SystemStyleObject = {
       height: 'full',
       minHeight: '12rem',
       rounded: 'none',
+      // Without a photo, this place has the same colour as the footer.
+      borderEndWidth: '1px',
       '& svg': { boxSize: '35%' },
     },
     '& [data-main]': { pt: '4', pe: '4' },
     '& [data-text]': { ps: '0', pe: '4', pt: '2.5', pb: '4' },
-    '& [data-foot], &[data-mine] [data-foot]': {
-      ...strip,
-      display: 'flex',
-      px: '4',
-      py: '3',
-      mt: '0',
-    },
-    '&[data-mine] [data-who]': { px: '0', pb: '0', gap: '3' },
-    '&[data-mine] [data-end]': noStrip,
-    '&[data-mine] [data-end] > *': { flex: '0 0 auto', minWidth: '6.5rem' },
+    '& [data-foot]': { px: '4', py: '3', mt: '0' },
+    '& [data-end] > *': { minWidth: '6.5rem' },
     '& [data-end]:only-child, & [data-end]:only-child > *': {
       flex: '0 0 auto',
     },
   },
 
-  // Desktop: the footer is a column at the end side, so the card is low.
+  // A wide card: the footer is beside the photo, so the card is lower.
   [wide]: {
-    gridTemplateColumns: '11rem minmax(0, 1fr) 15.5rem',
-    gridTemplateAreas: '"photo main foot" "photo text foot"',
-    gridTemplateRows: 'auto 1fr',
-    '& [data-photo]': { minHeight: '11rem' },
-    '& [data-main], & [data-text]': { pe: '0' },
-    '& [data-foot], &[data-mine] [data-foot]': {
-      borderTopWidth: '0',
-      borderStartWidth: '1px',
-      p: '4',
-      flexDirection: 'column',
-      flexWrap: 'nowrap',
-      alignItems: 'stretch',
-    },
-    // On the line of the title, with a button or without it.
-    '&[data-mine] [data-who]': { mt: '-2' },
-    '& [data-end]': { ms: '0', mt: 'auto' },
-    '& [data-end] > *, &[data-mine] [data-end] > *': {
-      flex: '1',
-      minWidth: '0',
-    },
-    '& [data-end]:only-child': { flex: '0 0 auto' },
-    '& [data-end]:only-child > *': { flex: '1' },
+    gridTemplateColumns: '13rem minmax(0, 1fr)',
+    gridTemplateAreas: '"photo main" "photo text" "photo foot"',
+    // The background of the footer starts at the photo.
+    columnGap: '0',
+    '& [data-photo]': { minHeight: '13rem' },
+    '& [data-main]': { ps: '4', pt: '3', pe: '4' },
+    '& [data-text]': { ps: '4', pb: '3' },
+    '& [data-foot]': { py: '2' },
   },
 }
 
@@ -226,28 +205,46 @@ export function TaskCardK({
       {(alert || (animal && animal.warnings.length > 0)) && (
         <HStack gap="1.5" wrap="wrap" mt="1">
           {alert && <TaskAlertLabel alert={alert} />}
+          {isMine && alert === 'overdue' && (
+            // In the group of urgent tasks, the name of the group does not say it.
+            <Badge size="lg" variant="outline">
+              <UserRound size="16" />
+              {t('task.ownerIsYou')}
+            </Badge>
+          )}
           {animal && <SafetyWarnings warnings={animal.warnings} />}
         </HStack>
       )}
     </Stack>
   )
 
+  // At the start of the footer: the result, the person or who can do the task.
   let who: ReactNode = null
   if (result) {
     who = <TaskResultLabel type={result.type} />
+  } else if (isMine) {
+    // Away from the results, so that nobody returns a task by accident. The name
+    // of the group already says that it is the task of the user.
+    who = (
+      <Button
+        {...taskButtonStyle}
+        variant="outline"
+        bg="bg"
+        // Above the button that fills the card.
+        position="relative"
+        loading={actions.isSavingOwner}
+        onClick={actions.giveBack}
+      >
+        {t('task.return')}
+      </Button>
+    )
   } else if (takenBy) {
     who = (
       <IconText icon={<UserRound size="18" />}>
-        {isMine ? (
-          t('task.ownerIsYou')
-        ) : (
-          <>
-            <Span display="block" color="fg.muted" textStyle="xs">
-              {t('task.ownerLabel')}
-            </Span>
-            <bdi>{takenBy.name}</bdi>
-          </>
-        )}
+        <Span display="block" color="fg.muted" textStyle="xs">
+          {t('task.ownerLabel')}
+        </Span>
+        <bdi>{takenBy.name}</bdi>
       </IconText>
     )
   } else if (role === 'staff') {
@@ -289,10 +286,6 @@ export function TaskCardK({
   } else if (isMine) {
     end = (
       <>
-        <Button {...taskButtonStyle} onClick={actions.markDone}>
-          <Check />
-          {t('task.result.done')}
-        </Button>
         <Button
           {...taskButtonStyle}
           variant="outline"
@@ -301,6 +294,11 @@ export function TaskCardK({
           onClick={actions.openResult}
         >
           {t('task.notDone')}
+        </Button>
+        {/* The main button is the last one on every card. */}
+        <Button {...taskButtonStyle} onClick={actions.markDone}>
+          <Check />
+          {t('task.result.done')}
         </Button>
       </>
     )
@@ -317,7 +315,6 @@ export function TaskCardK({
       </Button>
     )
   }
-  const hasResultButtons = isMine && !result
 
   return (
     <Box
@@ -327,7 +324,7 @@ export function TaskCardK({
       containerType="inline-size"
       borderWidth="1px"
       rounded="l3"
-      bg={isSelected ? 'bg.muted' : result ? 'bg.subtle' : 'bg.panel'}
+      bg={isSelected || result ? 'bg.subtle' : 'bg.panel'}
       borderColor={alert ? borderColors[alert] : undefined}
       _hover={onSelect && !isSelected ? { bg: 'bg.subtle' } : undefined}
     >
@@ -341,7 +338,7 @@ export function TaskCardK({
           bg="colorPalette.solid"
         />
       )}
-      <Box data-mine={hasResultButtons ? '' : undefined} css={layout}>
+      <Box data-mine={isMine && !result ? '' : undefined} css={layout}>
         <Box
           data-photo
           gridArea="photo"
@@ -378,28 +375,8 @@ export function TaskCardK({
         )}
         <Box data-foot gridArea="foot">
           {who && (
-            <Flex
-              data-who
-              align="center"
-              justify="space-between"
-              wrap="wrap"
-              gap="2"
-              minW="0"
-            >
+            <Flex data-who direction="column" minW="0">
               {who}
-              {hasResultButtons && (
-                <Button
-                  {...taskButtonStyle}
-                  variant="ghost"
-                  // Its text ends where the other texts of the card end.
-                  me="-3"
-                  position="relative"
-                  loading={actions.isSavingOwner}
-                  onClick={actions.giveBack}
-                >
-                  {t('task.return')}
-                </Button>
-              )}
             </Flex>
           )}
           {end && (
