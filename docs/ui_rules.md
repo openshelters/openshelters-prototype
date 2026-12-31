@@ -111,6 +111,7 @@ People hold the phone in one hand and tap with the thumb. The thumb reaches the 
 ## Checking a screen
 
 - Beauty is as important as function. Before you show a screen or a sketch, look at its phone, tablet and desktop versions and fix what looks careless in each: elements on one grid, equal spacing, clear groups, good proportions, no large empty areas.
-- Check every changed screen in English, in the pseudo-locale and in Arabic.
+- Sketch mode, until the owner approves the look: English only, light theme, no tests. It must still look polished on a phone, a tablet and a desktop.
+- Full mode, after the approval and before the merge: check every changed screen in English, in the pseudo-locale and in Arabic, in light and dark theme, and run all the tests.
 - **Problems from the pseudo-locale or RTL** (overflow, wrapping, cut text, cut panels, actions moved below the first screen): in the foundation, fix them at once if your task changes that component, because they repeat on every screen; otherwise list them first in your reply. On draft screens, list them and fix only what the owner asks for. Errors in your own code are always fixed.
 - Checklist: no UI text in the code; `Intl` for numbers, dates and times; data not translated and isolated; numeric expressions isolated as LTR; only logical properties; no icons with a direction except Back; phone ergonomics followed; the accent is one of the four colours; no raw colour values.
