@@ -96,6 +96,46 @@ export type Task = {
   result: TaskResult | null
 }
 
+/** An animal that needs more attention now, and the reason. */
+export type WatchedAnimal = {
+  animal: Animal
+} & (
+  | {
+      reason: 'new' | 'didNotEat' | 'drinksLittle' | 'newTreatment'
+      /** As the staff typed it. */
+      text: string
+    }
+  | {
+      reason: 'lostWeight'
+      /** In kilograms. */
+      weight: number
+      previousWeight: number
+      /** Date and time in the ISO format. */
+      previousWeightAt: string
+    }
+)
+
+/** A note from the board. It is about an animal or about a place. */
+export type BoardNote = {
+  id: string
+  text: string
+  /** Date and time in the ISO format. */
+  createdAt: string
+  author: Person
+} & (
+  | { animal: Animal }
+  /** The type of work in this place gives the note its icon. */
+  | { animal: null; place: string; taskType: TaskType }
+)
+
+/** A person who works in the shelter now. */
+export type ShiftMember = {
+  person: Person
+  role: 'staff' | 'veterinarian' | 'volunteer'
+  /** Where to find the person, as the staff typed it. */
+  place: string
+}
+
 /** What happened to an animal. A note is the only event with a typed text. */
 export type HistoryEvent = {
   id: string

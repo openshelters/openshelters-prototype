@@ -41,8 +41,7 @@ export const navigation: Record<Role, RoleNavigation> = {
   staff: {
     main: ['home', 'animals', 'tasks', 'meds'],
     other: ['intake', 'board', 'help'],
-    // Until Home is built.
-    start: 'animals',
+    start: 'home',
   },
 }
 

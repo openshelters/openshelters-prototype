@@ -162,7 +162,7 @@ test('the staff see all tasks and which ones are for volunteers', async ({
   page,
 }) => {
   await openAsStaff(page)
-  await expect(page.getByText(/^.2. of .10. tasks finished$/)).toBeVisible()
+  await expect(page.getByText(/^.2. of .12. tasks finished$/)).toBeVisible()
   await expect(task(page, 'Give medicine')).toHaveCount(2)
   await expect(
     task(page, 'Give medicine').getByText('For volunteers'),
@@ -286,7 +286,7 @@ test('the filters and the search work together', async ({ page }) => {
   await expect(tasks(page)).toHaveCount(1)
   await expect(walk(page)).toBeVisible()
   await expect(
-    page.getByText(/^Showing .1. of .10. · .+Your tasks.+Late/),
+    page.getByText(/^Showing .1. of .12. · .+Your tasks.+Late/),
   ).toBeVisible()
   // The important count is about all tasks.
   await expect(page.getByText(/^.1. task is overdue$/)).toBeVisible()
@@ -294,9 +294,9 @@ test('the filters and the search work together', async ({ page }) => {
   await page.getByRole('searchbox').fill('Tom')
   await expect(page.getByText('No tasks found')).toBeVisible()
   await button(page, 'Clear search and filters').click()
-  await expect(tasks(page)).toHaveCount(8)
-  await openFinished(page)
   await expect(tasks(page)).toHaveCount(10)
+  await openFinished(page)
+  await expect(tasks(page)).toHaveCount(12)
   for (const [text, count] of [
     ['tom', 1],
     ['medicine', 2],
@@ -378,7 +378,7 @@ test('a notification shows its task, also when a filter hides it', async ({
   await filter(page, /Your tasks/).click()
   await button(panel(page), 'Close').click()
   await expect(panel(page)).toBeHidden()
-  await expect(tasks(page)).toHaveCount(3)
+  await expect(tasks(page)).toHaveCount(5)
   await expect(medicine).toHaveCount(0)
 
   // The same message as from public/notification-click.js.
@@ -389,7 +389,7 @@ test('a notification shows its task, also when a filter hides it', async ({
       }),
     ),
   )
-  await expect(tasks(page)).toHaveCount(8)
+  await expect(tasks(page)).toHaveCount(10)
   await expect(medicine).toBeInViewport()
 })
 
@@ -400,13 +400,13 @@ test('the tasks are in groups, and an action moves a task', async ({
   const groups = page.getByRole('heading', { level: 2, name: /tasks|others/ })
   await expect(groups).toHaveText([
     /Urgent tasks.* · .2/,
-    /Your tasks.* · .1/,
+    /Your tasks.* · .3/,
     /Free tasks.* · .4/,
     /Taken by others.* · .1/,
     /Finished tasks.* · .2/,
   ])
   await button(task(page, 'Play'), 'Take task').click()
-  await expect(groups.nth(1)).toHaveText(/Your tasks.* · .2/)
+  await expect(groups.nth(1)).toHaveText(/Your tasks.* · .4/)
   await expect(groups.nth(2)).toHaveText(/Free tasks.* · .3/)
 })
 
@@ -437,5 +437,5 @@ test('the panel of a desktop shows the selected task', async ({
   )
   await button(panel(page), 'Save').click()
   await expect(panel(page)).toBeHidden()
-  await expect(page.getByText(/^.3. of .10. tasks finished$/)).toBeVisible()
+  await expect(page.getByText(/^.3. of .12. tasks finished$/)).toBeVisible()
 })

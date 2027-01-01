@@ -1,15 +1,19 @@
 import { animals } from '@/api/fixtures/animals'
 import { branches } from '@/api/fixtures/branches'
 import { history } from '@/api/fixtures/history'
+import { boardNotes, shift, watchedAnimals } from '@/api/fixtures/home'
 import { chosenTaskTypes, currentUser, people } from '@/api/fixtures/people'
 import { createTasks } from '@/api/fixtures/tasks'
 import type {
   Animal,
+  BoardNote,
   Branch,
   HistoryEvent,
   NewTaskResult,
   Person,
+  ShiftMember,
   Task,
+  WatchedAnimal,
 } from '@/api/types'
 import type { Role } from '@/shell/role'
 
@@ -22,9 +26,12 @@ let data = createData()
 function createData() {
   return structuredClone({
     animals,
+    boardNotes,
     branches,
     history,
+    shift,
     tasks: createTasks(),
+    watchedAnimals,
   })
 }
 
@@ -58,6 +65,17 @@ export const getBranches = (): Promise<Branch[]> => respond(() => data.branches)
 /** GET /animals/{animalId}/history */
 export const getHistory = (animalId: string): Promise<HistoryEvent[]> =>
   respond(() => data.history[animalId] ?? [])
+
+/** GET /animals/watched */
+export const getWatchedAnimals = (): Promise<WatchedAnimal[]> =>
+  respond(() => data.watchedAnimals)
+
+/** GET /notes: the notes that are still important. */
+export const getBoardNotes = (): Promise<BoardNote[]> =>
+  respond(() => data.boardNotes)
+
+/** GET /shift: the other people who work now. */
+export const getShift = (): Promise<ShiftMember[]> => respond(() => data.shift)
 
 /** POST /animals/{animalId}/notes */
 export const addNote = (
