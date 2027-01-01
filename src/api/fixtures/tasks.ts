@@ -111,6 +111,18 @@ export function createTasks(): Task[] {
       result: null,
     },
     {
+      id: 'feed-milo',
+      type: 'feeding',
+      dueAt: inMinutes(60),
+      isImportant: false,
+      place: 'Cat room',
+      instructions: 'Wear thick gloves. Fill the water bowl too.',
+      animal: animal('milo'),
+      isForVolunteers: false,
+      takenBy: currentUser,
+      result: null,
+    },
+    {
       id: 'laundry',
       type: 'laundry',
       dueAt: inMinutes(75),
@@ -132,6 +144,19 @@ export function createTasks(): Task[] {
       animal: animal('bella'),
       isForVolunteers: true,
       takenBy: null,
+      result: null,
+    },
+    {
+      id: 'clean-bim',
+      type: 'cleaning',
+      dueAt: inMinutes(120),
+      isImportant: false,
+      place: 'Quarantine room',
+      instructions:
+        'Clean his cage after all other cages. Wear gloves, and wash your hands after that.',
+      animal: animal('bim'),
+      isForVolunteers: false,
+      takenBy: currentUser,
       result: null,
     },
     {

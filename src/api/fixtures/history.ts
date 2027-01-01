@@ -4,7 +4,7 @@ import type { HistoryEvent } from '@/api/types'
 const { anna, maria, olha, omar } = people
 
 /** Counted from today, so that the history never looks old. */
-function daysAgo(days: number, time: string) {
+export function daysAgo(days: number, time: string) {
   const date = new Date()
   const [hours, minutes] = time.split(':').map(Number)
   date.setDate(date.getDate() - days)
@@ -64,7 +64,7 @@ export const history: Record<string, HistoryEvent[]> = {
     {
       id: 'kiwi-1',
       type: 'arrived',
-      createdAt: daysAgo(9, '14:45'),
+      createdAt: daysAgo(2, '14:45'),
       author: maria,
     },
   ],

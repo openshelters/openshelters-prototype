@@ -7,6 +7,7 @@ import { AnimalPage } from '@/pages/AnimalPage'
 import { AnimalsPage } from '@/pages/AnimalsPage'
 import { ComingSoonPage } from '@/pages/ComingSoonPage'
 import { ErrorPage } from '@/pages/ErrorPage'
+import { HomePage } from '@/pages/HomePage'
 import { MedicalRecordPage } from '@/pages/MedicalRecordPage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
 import { StartPage } from '@/pages/StartPage'
@@ -16,7 +17,7 @@ import { RoleProvider } from '@/shell/RoleProvider'
 import { sections, type SectionId } from '@/shell/sections'
 
 // A section moves out of this list when its real page is ready.
-const comingSoon: SectionId[] = ['home', 'meds', 'intake', 'board', 'help']
+const comingSoon: SectionId[] = ['meds', 'intake', 'board', 'help']
 
 // Add every new route to e2e/smoke.spec.ts too.
 const router = createBrowserRouter([
@@ -35,6 +36,7 @@ const router = createBrowserRouter([
             path: sections[section].path,
             element: <ComingSoonPage section={section} />,
           })),
+          { path: sections.home.path, Component: HomePage },
           { path: sections.tasks.path, Component: TasksPage },
           {
             path: sections.animals.path,

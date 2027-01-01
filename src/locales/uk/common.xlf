@@ -326,6 +326,90 @@
         <source>Went to foster care: {name}</source>
         <target state="needs-review-translation">Передано на перетримку: {name}</target>
       </trans-unit>
+      <trans-unit id="home.animals">
+        <source>Animals to watch</source>
+        <target state="needs-review-translation">Тварини під наглядом</target>
+      </trans-unit>
+      <trans-unit id="home.animalsEmpty">
+        <source>All animals are well. None of them needs extra attention now.</source>
+        <target state="needs-review-translation">З усіма тваринами все добре. Зараз жодна не потребує особливої уваги.</target>
+      </trans-unit>
+      <trans-unit id="home.greeting.afternoon">
+        <source>Good afternoon, {name}</source>
+        <target state="needs-review-translation">Добрий день, {name}</target>
+      </trans-unit>
+      <trans-unit id="home.greeting.evening">
+        <source>Good evening, {name}</source>
+        <target state="needs-review-translation">Добрий вечір, {name}</target>
+      </trans-unit>
+      <trans-unit id="home.greeting.morning">
+        <source>Good morning, {name}</source>
+        <target state="needs-review-translation">Доброго ранку, {name}</target>
+      </trans-unit>
+      <trans-unit id="home.late">
+        <source>{count, plural, one {# task is late} other {# tasks are late}}</source>
+        <target state="needs-review-translation">{count, plural, one {# завдання запізнюється} few {# завдання запізнюються} many {# завдань запізнюються} other {# завдання запізнюються}}</target>
+      </trans-unit>
+      <trans-unit id="home.left">
+        <source>{count, plural, =0 {Nothing left for today} one {# left for today} other {# left for today}}</source>
+        <target state="needs-review-translation">{count, plural, =0 {На сьогодні все} one {На сьогодні залишилося: #} few {На сьогодні залишилося: #} many {На сьогодні залишилося: #} other {На сьогодні залишилося: #}}</target>
+      </trans-unit>
+      <trans-unit id="home.needAction">
+        <source>{count, plural, one {# task needs action now} other {# tasks need action now}}</source>
+        <target state="needs-review-translation">{count, plural, one {# завдання потребує дій зараз} few {# завдання потребують дій зараз} many {# завдань потребують дій зараз} other {# завдання потребують дій зараз}}</target>
+      </trans-unit>
+      <trans-unit id="home.nextTasks">
+        <source>Your next tasks</source>
+        <target state="needs-review-translation">Ваші наступні завдання</target>
+      </trans-unit>
+      <trans-unit id="home.nextTasksEmpty">
+        <source>You have no tasks now. You can take a free one in Tasks.</source>
+        <target state="needs-review-translation">Зараз у вас немає завдань. Вільне завдання можна взяти в розділі «Завдання».</target>
+      </trans-unit>
+      <trans-unit id="home.noTasks">
+        <source>No tasks for today</source>
+        <target state="needs-review-translation">На сьогодні завдань немає</target>
+      </trans-unit>
+      <trans-unit id="home.noteInfo">
+        <source>{name} · {day},&#160;{time}</source>
+        <target state="needs-review-translation">{name} · {day},&#160;{time}</target>
+      </trans-unit>
+      <trans-unit id="home.notes">
+        <source>Notes from the board</source>
+        <target state="needs-review-translation">Нотатки з дошки</target>
+      </trans-unit>
+      <trans-unit id="home.notesEmpty">
+        <source>There are no new notes.</source>
+        <target state="needs-review-translation">Нових нотаток немає.</target>
+      </trans-unit>
+      <trans-unit id="home.ofTotal">
+        <source>of {total, number} finished</source>
+        <target state="needs-review-translation">з {total, number} завершено</target>
+      </trans-unit>
+      <trans-unit id="home.onTime">
+        <source>Everything is on time</source>
+        <target state="needs-review-translation">Усе вчасно</target>
+      </trans-unit>
+      <trans-unit id="home.openBoard">
+        <source>Open board</source>
+        <target state="needs-review-translation">Відкрити дошку</target>
+      </trans-unit>
+      <trans-unit id="home.openTasks">
+        <source>Open tasks</source>
+        <target state="needs-review-translation">Відкрити завдання</target>
+      </trans-unit>
+      <trans-unit id="home.shift">
+        <source>On shift with you</source>
+        <target state="needs-review-translation">З вами на зміні</target>
+      </trans-unit>
+      <trans-unit id="home.shiftEmpty">
+        <source>Nobody else is on shift now.</source>
+        <target state="needs-review-translation">Зараз на зміні більше нікого немає.</target>
+      </trans-unit>
+      <trans-unit id="home.yesterday">
+        <source>Yesterday</source>
+        <target state="needs-review-translation">Вчора</target>
+      </trans-unit>
       <trans-unit id="language.label">
         <source>Language</source>
         <target state="needs-review-translation">Мова</target>
@@ -417,6 +501,10 @@
       <trans-unit id="role.staff">
         <source>Staff</source>
         <target state="needs-review-translation">Працівник</target>
+      </trans-unit>
+      <trans-unit id="role.veterinarian">
+        <source>Veterinarian</source>
+        <target state="needs-review-translation">Ветеринар</target>
       </trans-unit>
       <trans-unit id="search.clear">
         <source>Clear the search text</source>
@@ -721,6 +809,30 @@
       <trans-unit id="tasks.urgent">
         <source>{count, plural, one {# urgent task: nobody has taken it} other {# urgent tasks: nobody has taken them}}</source>
         <target state="needs-review-translation">{count, plural, one {# термінове завдання ще ніхто не взяв} few {# термінові завдання ще ніхто не взяв} many {# термінових завдань ще ніхто не взяв} other {# термінового завдання ще ніхто не взяв}}</target>
+      </trans-unit>
+      <trans-unit id="watch.didNotEat">
+        <source>Did not eat</source>
+        <target state="needs-review-translation">Не їсть</target>
+      </trans-unit>
+      <trans-unit id="watch.drinksLittle">
+        <source>Drinks little</source>
+        <target state="needs-review-translation">Мало п’є</target>
+      </trans-unit>
+      <trans-unit id="watch.lostWeight">
+        <source>Lost weight</source>
+        <target state="needs-review-translation">Втрата ваги</target>
+      </trans-unit>
+      <trans-unit id="watch.new">
+        <source>New</source>
+        <target state="needs-review-translation">Новий мешканець</target>
+      </trans-unit>
+      <trans-unit id="watch.newTreatment">
+        <source>New treatment</source>
+        <target state="needs-review-translation">Нове лікування</target>
+      </trans-unit>
+      <trans-unit id="watch.weight">
+        <source>{weight} today, {previousWeight} on {day}.</source>
+        <target state="needs-review-translation">Сьогодні {weight}, {day}: {previousWeight}.</target>
       </trans-unit>
     </body>
   </file>

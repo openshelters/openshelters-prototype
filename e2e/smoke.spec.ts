@@ -65,7 +65,7 @@ const roles = [
   },
   {
     name: 'Staff',
-    start: '/animals',
+    start: '/home',
     bar: ['Home', 'Animals', 'Tasks', 'Meds'],
     all: ['Home', 'Animals', 'Tasks', 'Meds', 'Intake', 'Board', 'Help'],
   },
@@ -111,7 +111,10 @@ for (const { name, start, bar, all } of roles) {
       } else {
         await navigation.getByRole('link', { name: section }).click()
       }
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText(section)
+      // Home greets the user in place of its name.
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+        section === 'Home' ? /^Good .+James/ : section,
+      )
       if (!isInMenu) {
         await expect(
           navigation.getByRole('link', { name: section }),

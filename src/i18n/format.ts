@@ -51,6 +51,15 @@ export function createFormat(language: string) {
       value: Date,
       options: Intl.DateTimeFormatOptions = { timeStyle: 'short' },
     ) => isolateNumeric(new Intl.DateTimeFormat(locale, options).format(value)),
+    /** The data has kilograms; people in the US see pounds. */
+    formatWeight: (kilograms: number) => {
+      const isInPounds = new Intl.Locale(locale).region === 'US'
+      return new Intl.NumberFormat(locale, {
+        style: 'unit',
+        unit: isInPounds ? 'pound' : 'kilogram',
+        maximumFractionDigits: 1,
+      }).format(isInPounds ? kilograms / 0.45359237 : kilograms)
+    },
     /** "Dog, Main shelter". Each item keeps its own direction. */
     formatList: (items: string[]) =>
       new Intl.ListFormat(locale, { type: 'unit', style: 'short' }).format(

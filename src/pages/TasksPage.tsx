@@ -32,7 +32,8 @@ import {
   taskOwners,
   type TaskFilters,
 } from '@/pages/taskFilters'
-import { getAlert, taskAlerts, type TaskAlert } from '@/pages/taskAlerts'
+import { getAlert, taskAlerts } from '@/pages/taskAlerts'
+import { countTasks, type TaskCounts } from '@/pages/taskCounts'
 import { getGroup, taskGroups, type TaskGroup } from '@/pages/taskGroups'
 import { TaskPanel } from '@/pages/TaskPanel'
 import { useRole } from '@/shell/role'
@@ -130,10 +131,7 @@ export function TasksPage() {
     groups.flatMap((group) => group.tasks)[0]
   if (selected && selected.id !== selectedId) setSelectedId(selected.id)
 
-  const countAlerts = (alert: TaskAlert) =>
-    tasks?.filter((task) => getAlert(task, now) === alert).length ?? 0
-  const overdueCount = countAlerts('overdue')
-  const urgentCount = countAlerts('urgent')
+  const counts = countTasks(tasks ?? [], now)
 
   // <ScrollRestoration> scrolls to the task of a notification, but only when the
   // tasks are already loaded.
@@ -229,19 +227,19 @@ export function TasksPage() {
               rounded="l3"
             >
               {tasks ? (
-                <TasksProgress tasks={tasks} lateCount={countAlerts('late')} />
+                <TasksProgress tasks={tasks} counts={counts} />
               ) : (
                 <Skeleton height="14" />
               )}
             </Box>
-            {overdueCount > 0 && (
+            {counts.overdue > 0 && (
               <StatusAlert status="overdue">
-                {t('tasks.overdue', { count: overdueCount })}
+                {t('tasks.overdue', { count: counts.overdue })}
               </StatusAlert>
             )}
-            {urgentCount > 0 && (
+            {counts.urgent > 0 && (
               <StatusAlert status="urgent">
-                {t('tasks.urgent', { count: urgentCount })}
+                {t('tasks.urgent', { count: counts.urgent })}
               </StatusAlert>
             )}
           </Grid>
@@ -434,19 +432,16 @@ function Group({
   )
 }
 
-/** Every result finishes a task; the tasks that were not done are also counted. */
 function TasksProgress({
   tasks,
-  lateCount,
+  counts: { total, finished, late },
 }: {
   tasks: Task[]
-  lateCount: number
+  counts: TaskCounts
 }) {
   const { t } = useTranslation()
-  const total = tasks.length
   const count = (type: string) =>
     tasks.filter(({ result }) => result?.type === type).length
-  const finished = tasks.filter(({ result }) => result).length
   const notNeeded = count('notNeeded')
   const cannotBeDone = count('cannotBeDone')
   const summary =
@@ -461,7 +456,7 @@ function TasksProgress({
         {/* The place is always there: the tasks below do not move. */}
         <Text color="fg.muted" textStyle="sm" minH="5">
           {[
-            lateCount > 0 && t('tasks.late', { count: lateCount }),
+            late > 0 && t('tasks.late', { count: late }),
             notNeeded > 0 && t('tasks.notNeeded', { count: notNeeded }),
             cannotBeDone > 0 &&
               t('tasks.cannotBeDone', { count: cannotBeDone }),

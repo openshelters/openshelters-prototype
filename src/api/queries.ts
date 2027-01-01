@@ -3,10 +3,13 @@ import {
   addNote,
   deleteNote,
   getAnimals,
+  getBoardNotes,
   getBranches,
   getCurrentUser,
   getHistory,
+  getShift,
   getTasks,
+  getWatchedAnimals,
   restoreFixtures,
   setTaskOwner,
   setTaskResult,
@@ -39,6 +42,15 @@ export const useAnimals = () =>
 
 export const useBranches = () =>
   useQuery({ queryKey: ['branches'], queryFn: getBranches })
+
+export const useWatchedAnimals = () =>
+  useQuery({ queryKey: ['watchedAnimals'], queryFn: getWatchedAnimals })
+
+export const useBoardNotes = () =>
+  useQuery({ queryKey: ['boardNotes'], queryFn: getBoardNotes })
+
+export const useShift = () =>
+  useQuery({ queryKey: ['shift'], queryFn: getShift })
 
 const historyKey = (animalId: string) => ['animals', animalId, 'history']
 

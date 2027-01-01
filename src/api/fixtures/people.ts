@@ -7,7 +7,9 @@ const person = (id: string, name: string): Person => ({
 })
 
 export const people = {
+  alexandra: person('alexandra', 'Alexandra Papadopoulos'),
   anna: person('anna', 'Anna Smith'),
+  daniel: person('daniel', 'Daniel Reyes'),
   james: person('james', 'James Miller'),
   maria: person('maria', 'Maria Garcia'),
   olha: person('olha', 'Olha Kovalenko'),

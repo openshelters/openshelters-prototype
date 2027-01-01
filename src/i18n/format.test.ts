@@ -34,6 +34,15 @@ test.each([
   expect(plain(format.formatTime(day))).toBe(time)
 })
 
+test.each([
+  ['en', '8.6 lb'],
+  ['uk', '3,9 кг'],
+  ['ar', '3.9 كغم'],
+])('formats a weight in the unit of the region in %s', (language, weight) => {
+  const text = createFormat(language).formatWeight(3.9)
+  expect(text.replace(/\s/g, ' ')).toBe(weight)
+})
+
 test('keeps numeric values in the left-to-right order in Arabic', () => {
   const { formatNumber, formatDate } = createFormat('ar')
   expect(formatDate(day)).toBe(leftToRight('30/12/2026'))

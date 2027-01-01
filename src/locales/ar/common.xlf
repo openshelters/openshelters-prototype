@@ -326,6 +326,90 @@
         <source>Went to foster care: {name}</source>
         <target state="needs-review-translation">الانتقال إلى رعاية مؤقتة: {name}</target>
       </trans-unit>
+      <trans-unit id="home.animals">
+        <source>Animals to watch</source>
+        <target state="needs-review-translation">حيوانات تحتاج إلى متابعة</target>
+      </trans-unit>
+      <trans-unit id="home.animalsEmpty">
+        <source>All animals are well. None of them needs extra attention now.</source>
+        <target state="needs-review-translation">جميع الحيوانات بخير. لا يحتاج أي منها إلى اهتمام إضافي الآن.</target>
+      </trans-unit>
+      <trans-unit id="home.greeting.afternoon">
+        <source>Good afternoon, {name}</source>
+        <target state="needs-review-translation">مساء الخير، {name}</target>
+      </trans-unit>
+      <trans-unit id="home.greeting.evening">
+        <source>Good evening, {name}</source>
+        <target state="needs-review-translation">مساء الخير، {name}</target>
+      </trans-unit>
+      <trans-unit id="home.greeting.morning">
+        <source>Good morning, {name}</source>
+        <target state="needs-review-translation">صباح الخير، {name}</target>
+      </trans-unit>
+      <trans-unit id="home.late">
+        <source>{count, plural, one {# task is late} other {# tasks are late}}</source>
+        <target state="needs-review-translation">{count, plural, zero {لا توجد مهام فات وقتها} one {مهمة واحدة فات وقتها} two {مهمتان فات وقتهما} few {# مهام فات وقتها} many {# مهمة فات وقتها} other {# مهمة فات وقتها}}</target>
+      </trans-unit>
+      <trans-unit id="home.left">
+        <source>{count, plural, =0 {Nothing left for today} one {# left for today} other {# left for today}}</source>
+        <target state="needs-review-translation">{count, plural, =0 {لم يتبق شيء لهذا اليوم} zero {لم يتبق شيء لهذا اليوم} one {المتبقي لهذا اليوم: #} two {المتبقي لهذا اليوم: #} few {المتبقي لهذا اليوم: #} many {المتبقي لهذا اليوم: #} other {المتبقي لهذا اليوم: #}}</target>
+      </trans-unit>
+      <trans-unit id="home.needAction">
+        <source>{count, plural, one {# task needs action now} other {# tasks need action now}}</source>
+        <target state="needs-review-translation">{count, plural, zero {لا توجد مهام تحتاج إلى إجراء الآن} one {مهمة واحدة تحتاج إلى إجراء الآن} two {مهمتان تحتاجان إلى إجراء الآن} few {# مهام تحتاج إلى إجراء الآن} many {# مهمة تحتاج إلى إجراء الآن} other {# مهمة تحتاج إلى إجراء الآن}}</target>
+      </trans-unit>
+      <trans-unit id="home.nextTasks">
+        <source>Your next tasks</source>
+        <target state="needs-review-translation">مهامك التالية</target>
+      </trans-unit>
+      <trans-unit id="home.nextTasksEmpty">
+        <source>You have no tasks now. You can take a free one in Tasks.</source>
+        <target state="needs-review-translation">ليست لديك مهام الآن. يمكنك أخذ مهمة متاحة من قسم «المهام».</target>
+      </trans-unit>
+      <trans-unit id="home.noTasks">
+        <source>No tasks for today</source>
+        <target state="needs-review-translation">لا توجد مهام لهذا اليوم</target>
+      </trans-unit>
+      <trans-unit id="home.noteInfo">
+        <source>{name} · {day},&#160;{time}</source>
+        <target state="needs-review-translation">{name} · {day}،&#160;{time}</target>
+      </trans-unit>
+      <trans-unit id="home.notes">
+        <source>Notes from the board</source>
+        <target state="needs-review-translation">ملاحظات من لوحة الإعلانات</target>
+      </trans-unit>
+      <trans-unit id="home.notesEmpty">
+        <source>There are no new notes.</source>
+        <target state="needs-review-translation">لا توجد ملاحظات جديدة.</target>
+      </trans-unit>
+      <trans-unit id="home.ofTotal">
+        <source>of {total, number} finished</source>
+        <target state="needs-review-translation">من {total, number} مكتملة</target>
+      </trans-unit>
+      <trans-unit id="home.onTime">
+        <source>Everything is on time</source>
+        <target state="needs-review-translation">كل شيء في وقته</target>
+      </trans-unit>
+      <trans-unit id="home.openBoard">
+        <source>Open board</source>
+        <target state="needs-review-translation">فتح اللوحة</target>
+      </trans-unit>
+      <trans-unit id="home.openTasks">
+        <source>Open tasks</source>
+        <target state="needs-review-translation">فتح المهام</target>
+      </trans-unit>
+      <trans-unit id="home.shift">
+        <source>On shift with you</source>
+        <target state="needs-review-translation">معك في المناوبة</target>
+      </trans-unit>
+      <trans-unit id="home.shiftEmpty">
+        <source>Nobody else is on shift now.</source>
+        <target state="needs-review-translation">لا يوجد أحد آخر في المناوبة الآن.</target>
+      </trans-unit>
+      <trans-unit id="home.yesterday">
+        <source>Yesterday</source>
+        <target state="needs-review-translation">أمس</target>
+      </trans-unit>
       <trans-unit id="language.label">
         <source>Language</source>
         <target state="needs-review-translation">اللغة</target>
@@ -417,6 +501,10 @@
       <trans-unit id="role.staff">
         <source>Staff</source>
         <target state="needs-review-translation">موظف</target>
+      </trans-unit>
+      <trans-unit id="role.veterinarian">
+        <source>Veterinarian</source>
+        <target state="needs-review-translation">طبيب بيطري</target>
       </trans-unit>
       <trans-unit id="search.clear">
         <source>Clear the search text</source>
@@ -721,6 +809,30 @@
       <trans-unit id="tasks.urgent">
         <source>{count, plural, one {# urgent task: nobody has taken it} other {# urgent tasks: nobody has taken them}}</source>
         <target state="needs-review-translation">{count, plural, zero {لا توجد مهام عاجلة} one {مهمة عاجلة واحدة لم يأخذها أحد} two {مهمتان عاجلتان لم يأخذهما أحد} few {# مهام عاجلة لم يأخذها أحد} many {# مهمة عاجلة لم يأخذها أحد} other {# مهمة عاجلة لم يأخذها أحد}}</target>
+      </trans-unit>
+      <trans-unit id="watch.didNotEat">
+        <source>Did not eat</source>
+        <target state="needs-review-translation">لم يأكل</target>
+      </trans-unit>
+      <trans-unit id="watch.drinksLittle">
+        <source>Drinks little</source>
+        <target state="needs-review-translation">يشرب قليلاً</target>
+      </trans-unit>
+      <trans-unit id="watch.lostWeight">
+        <source>Lost weight</source>
+        <target state="needs-review-translation">فقد الوزن</target>
+      </trans-unit>
+      <trans-unit id="watch.new">
+        <source>New</source>
+        <target state="needs-review-translation">جديد</target>
+      </trans-unit>
+      <trans-unit id="watch.newTreatment">
+        <source>New treatment</source>
+        <target state="needs-review-translation">علاج جديد</target>
+      </trans-unit>
+      <trans-unit id="watch.weight">
+        <source>{weight} today, {previousWeight} on {day}.</source>
+        <target state="needs-review-translation">{weight} اليوم، و{previousWeight} يوم {day}.</target>
       </trans-unit>
     </body>
   </file>
