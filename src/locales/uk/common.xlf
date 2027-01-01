@@ -383,8 +383,8 @@
         <target state="needs-review-translation">Нових нотаток немає.</target>
       </trans-unit>
       <trans-unit id="home.ofTotal">
-        <source>of {total, number} done</source>
-        <target state="needs-review-translation">з {total, number} виконано</target>
+        <source>of {total, number} finished</source>
+        <target state="needs-review-translation">з {total, number} завершено</target>
       </trans-unit>
       <trans-unit id="home.onTime">
         <source>Everything is on time</source>
@@ -397,10 +397,6 @@
       <trans-unit id="home.openTasks">
         <source>Open tasks</source>
         <target state="needs-review-translation">Відкрити завдання</target>
-      </trans-unit>
-      <trans-unit id="home.progress">
-        <source>{finished, number} of {total, number} tasks done</source>
-        <target state="needs-review-translation">Виконано завдань: {finished, number} з {total, number}</target>
       </trans-unit>
       <trans-unit id="home.shift">
         <source>On shift with you</source>

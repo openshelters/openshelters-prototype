@@ -70,13 +70,15 @@ export function HomePage() {
             lg: '"summary tasks" "animals animals" "notes shift"',
             xl: '"start end"',
           }}
-          alignItems={{ base: 'stretch', xl: 'start' }}
         >
-          {/* On a desktop, two columns with their own heights. On other sizes,
-              the blocks are direct items of the grid. */}
+          {/* On a desktop, two columns. The second one is at least as high as the
+              first one, so that they end on one line. On other sizes, the blocks
+              are direct items of the grid. */}
           <Grid
             display={{ base: 'contents', xl: 'grid' }}
             gridArea="start"
+            // Not stretched: its cards would have large empty places.
+            alignSelf="start"
             gap={gap}
             templateAreas='"summary" "tasks"'
             templateColumns="minmax(0, 1fr)"
@@ -100,6 +102,7 @@ export function HomePage() {
             gridArea="end"
             gap={gap}
             templateAreas='"animals animals" "notes shift"'
+            templateRows="auto 1fr"
             templateColumns={{
               xl: 'minmax(0, 1.25fr) minmax(0, 1fr)',
               '2xl': 'repeat(2, minmax(0, 1fr))',

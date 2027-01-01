@@ -38,7 +38,7 @@ export function TaskSummary({ counts }: { counts: TaskCounts }) {
   else if (worst === 'late') title = t('home.late', { count: late })
   else if (worst) title = t('home.needAction', { count: overdue + urgent })
 
-  const progress = t('home.progress', { finished, total })
+  const progress = t('tasks.progress', { finished, total })
   return (
     <HomeCard
       position="relative"
@@ -220,7 +220,7 @@ function ProgressRing({
         inset="0"
         flexDirection="column"
         // The ring takes the edges: a long text uses more lines.
-        px="9"
+        px="7"
         textAlign="center"
       >
         <Text textStyle="4xl" fontWeight="bold" lineHeight="1.1">

@@ -13,8 +13,8 @@ test('Home and Tasks show the same numbers', async ({ page }, testInfo) => {
   // The phone and the tablet have a bar with a text, the desktop has a ring.
   const progress =
     testInfo.project.name === 'desktop'
-      ? main.getByRole('img', { name: /^.2. of .12. tasks done$/ })
-      : main.getByText(/^.2. of .12. tasks done$/)
+      ? main.getByRole('img', { name: /^.2. of .12. tasks finished$/ })
+      : main.getByText(/^.2. of .12. tasks finished$/)
   await expect(progress).toBeVisible()
   await expect(main.getByText(/^.2. tasks need action now$/)).toBeVisible()
   for (const name of ['Overdue', 'Urgent', 'Late']) {

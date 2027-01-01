@@ -383,7 +383,7 @@
         <target state="needs-review-translation">لا توجد ملاحظات جديدة.</target>
       </trans-unit>
       <trans-unit id="home.ofTotal">
-        <source>of {total, number} done</source>
+        <source>of {total, number} finished</source>
         <target state="needs-review-translation">من {total, number} مكتملة</target>
       </trans-unit>
       <trans-unit id="home.onTime">
@@ -397,10 +397,6 @@
       <trans-unit id="home.openTasks">
         <source>Open tasks</source>
         <target state="needs-review-translation">فتح المهام</target>
-      </trans-unit>
-      <trans-unit id="home.progress">
-        <source>{finished, number} of {total, number} tasks done</source>
-        <target state="needs-review-translation">اكتملت {finished, number} من {total, number} من المهام</target>
       </trans-unit>
       <trans-unit id="home.shift">
         <source>On shift with you</source>

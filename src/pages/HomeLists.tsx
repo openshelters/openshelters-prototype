@@ -181,6 +181,7 @@ const reasonStyles: Record<
   WatchedAnimal['reason'],
   { colorPalette: 'blue' | 'yellow'; Icon: LucideIcon }
 > = {
+  // Only information: its label is pale.
   new: { colorPalette: 'blue', Icon: Sparkles },
   didNotEat: { colorPalette: 'yellow', Icon: Utensils },
   drinksLittle: { colorPalette: 'yellow', Icon: GlassWater },
@@ -255,7 +256,7 @@ export function WatchedAnimals() {
                 <Badge
                   colorPalette={colorPalette}
                   size="lg"
-                  variant="solid"
+                  variant={reason === 'new' ? 'subtle' : 'solid'}
                   height="auto"
                   whiteSpace="normal"
                 >
