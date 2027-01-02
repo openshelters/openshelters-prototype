@@ -1,16 +1,13 @@
-import type { ReactNode } from 'react'
 import {
   Avatar,
   Badge,
   Box,
   Center,
   Flex,
-  Grid,
   HStack,
   Span,
   Stack,
   Text,
-  type GridProps,
 } from '@chakra-ui/react'
 import {
   GlassWater,
@@ -27,60 +24,16 @@ import type { Task, WatchedAnimal } from '@/api/types'
 import { SafetyWarnings } from '@/components/SafetyWarnings'
 import { useFormat } from '@/i18n/format'
 import { AnimalPhoto } from '@/pages/AnimalPhoto'
+import { LinkRow, Row, RowGrid } from '@/pages/CardRow'
 import { HomeListCard } from '@/pages/HomeCard'
 import { getAlert } from '@/pages/taskAlerts'
 import { TaskAlertLabel } from '@/pages/TaskAlertLabel'
 import { taskIcons } from '@/pages/taskIcons'
+import { TaskPicture } from '@/pages/TaskPicture'
 import { sections } from '@/shell/sections'
 
 // The lists of the home screen. Every row has a picture at the start and the text
 // next to it, on the same grid in every list.
-
-const rowStyle: GridProps = {
-  gridTemplateColumns: 'auto minmax(0, 1fr)',
-  columnGap: '3',
-  // In a row that is higher than its content.
-  alignContent: 'center',
-  height: 'full',
-  px: { base: '4', md: '5' },
-  py: '3',
-}
-
-/** The line above each row also separates the first row from the title. */
-function Row({ children }: { children: ReactNode }) {
-  return (
-    <Box as="li" minW="0" borderTopWidth="1px" borderColor="border.muted">
-      {children}
-    </Box>
-  )
-}
-
-/** A row that opens something. */
-function LinkRow({
-  to,
-  children,
-  ...props
-}: { to: string; children: ReactNode } & GridProps) {
-  return (
-    <Row>
-      <Grid
-        asChild
-        {...rowStyle}
-        // In the dark mode, bg.subtle is the colour of the card.
-        _hover={{ bg: { base: 'bg.subtle', _dark: 'bg.muted' } }}
-        // Inside: the card cuts everything that is outside the row.
-        _focusVisible={{
-          outline: '2px solid',
-          outlineColor: 'colorPalette.focusRing',
-          outlineOffset: '-2px',
-        }}
-        {...props}
-      >
-        <Link to={to}>{children}</Link>
-      </Grid>
-    </Row>
-  )
-}
 
 /** A text that a person typed. It keeps its direction and starts with the row. */
 function TypedText({ children }: { children: string }) {
@@ -120,23 +73,7 @@ export function NextTasks({
         const Icon = taskIcons[type]
         return (
           <LinkRow key={id} to={`${sections.tasks.path}#${id}`}>
-            {animal ? (
-              <AnimalPhoto
-                animal={animal}
-                boxSize="12"
-                css={{ '& svg': { boxSize: '6' } }}
-              />
-            ) : (
-              <Center
-                boxSize="12"
-                flexShrink="0"
-                rounded="l2"
-                bg="bg.muted"
-                color="fg.muted"
-              >
-                <Icon size="24" />
-              </Center>
-            )}
+            <TaskPicture task={task} />
             <Stack flex="1" minW="0" gap="0">
               <HStack gap="3" align="flex-start" justify="space-between">
                 <HStack gap="1.5" align="flex-start" minW="0">
@@ -326,7 +263,7 @@ export function BoardNotes({ now }: { now: Date }) {
         const Icon = note.animal ? null : taskIcons[note.taskType]
         return (
           <Row key={note.id}>
-            <Grid {...rowStyle}>
+            <RowGrid>
               {note.animal ? (
                 <AnimalPhoto
                   animal={note.animal}
@@ -360,7 +297,7 @@ export function BoardNotes({ now }: { now: Date }) {
                   })}
                 </Text>
               </Box>
-            </Grid>
+            </RowGrid>
           </Row>
         )
       }}
@@ -386,7 +323,7 @@ export function ShiftMembers() {
     >
       {({ person, role, place }) => (
         <Row key={person.id}>
-          <Grid {...rowStyle} alignItems="center">
+          <RowGrid alignItems="center">
             <Avatar.Root size="md" aria-hidden>
               <Avatar.Fallback name={person.name} />
             </Avatar.Root>
@@ -398,7 +335,7 @@ export function ShiftMembers() {
                 {t(`role.${role}`)} · <bdi>{place}</bdi>
               </Text>
             </Box>
-          </Grid>
+          </RowGrid>
         </Row>
       )}
     </HomeListCard>

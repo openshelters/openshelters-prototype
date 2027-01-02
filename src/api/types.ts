@@ -87,6 +87,8 @@ export type Task = {
   place: string
   /** What is important to know, as the staff typed it. It can be empty. */
   instructions: string
+  /** The help articles that explain how to do it, the most important first. */
+  articleIds: string[]
   animal: Animal | null
   /** Volunteers can do it too. It is always false for a medication task. */
   isForVolunteers: boolean
@@ -134,6 +136,32 @@ export type ShiftMember = {
   role: 'staff' | 'veterinarian' | 'volunteer'
   /** Where to find the person, as the staff typed it. */
   place: string
+  /** In the international format. null: the person does not share it. */
+  phone: string | null
+}
+
+/** A group of help articles. The name is as the manager typed it. */
+export type HelpCategory = {
+  id: string
+  name: string
+}
+
+/** An answer to one question about the work in the shelter. */
+export type HelpArticle = {
+  id: string
+  /** The question, as the author typed it. */
+  title: string
+  /** One or more. Only an emergency article has none. */
+  categoryIds: string[]
+  /** Markdown. The first paragraph is the short answer. */
+  body: string
+  /** What to do when something goes wrong: always the first in Help. */
+  isEmergency: boolean
+  /** Only for an emergency article. */
+  icon?: 'bite' | 'escape' | 'ill'
+  /** Date and time in the ISO format. */
+  updatedAt: string
+  author: Person
 }
 
 /** What happened to an animal. A note is the only event with a typed text. */

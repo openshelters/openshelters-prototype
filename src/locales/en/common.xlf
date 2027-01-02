@@ -298,6 +298,74 @@
         <source>Filter</source>
         <note>Button that opens the filters of a list, and the title of the panel with them. Keep it short.</note>
       </trans-unit>
+      <trans-unit id="help.allQuestions">
+        <source>All questions</source>
+        <note>Button that goes back from an answer to the list of questions. Keep it short.</note>
+      </trans-unit>
+      <trans-unit id="help.answers">
+        <source>{count, plural, one {# answer} other {# answers}}</source>
+        <note>Heading above the results of a search in "Help". {count} is the number of questions with an answer that match.</note>
+      </trans-unit>
+      <trans-unit id="help.articleNotFound">
+        <source>There is no answer at this address. Go back and find it in the list.</source>
+        <note>Text under "Page not found" when the address of an answer is wrong.</note>
+      </trans-unit>
+      <trans-unit id="help.askPerson">
+        <source>Still not sure? Ask a person</source>
+        <note>Heading under an answer. Below it is a person who works now, with a button to call.</note>
+      </trans-unit>
+      <trans-unit id="help.backToTask">
+        <source>Back to task</source>
+        <note>Button that goes back from an answer to the task. Keep it short.</note>
+      </trans-unit>
+      <trans-unit id="help.call">
+        <source>Call</source>
+        <note>Button next to the name of a person: it starts a phone call. Keep it short.</note>
+      </trans-unit>
+      <trans-unit id="help.callPerson">
+        <source>Call {name}</source>
+        <note>Main button of an answer about an emergency: it starts a phone call. {name} is a person who works now.</note>
+      </trans-unit>
+      <trans-unit id="help.emergency">
+        <source>If something goes wrong</source>
+        <note>Heading of the first block in "Help": what to do when an animal bites, runs away or is very ill.</note>
+      </trans-unit>
+      <trans-unit id="help.forTasks">
+        <source>For your tasks today</source>
+        <note>Heading in "Help": the answers that the user needs for the tasks that the user has taken.</note>
+      </trans-unit>
+      <trans-unit id="help.lastChanged">
+        <source>Last changed on {date} by {name}</source>
+        <note>Small text under an answer. {name} is the person who wrote or changed it.</note>
+      </trans-unit>
+      <trans-unit id="help.notFound">
+        <source>No answers found</source>
+        <note>Title in place of the list when no question matches the search text.</note>
+      </trans-unit>
+      <trans-unit id="help.search">
+        <source>Question or word</source>
+        <note>Text in the empty search field of "Help". Keep it short.</note>
+      </trans-unit>
+      <trans-unit id="help.select">
+        <source>Choose a question</source>
+        <note>Title of the empty panel next to the list of questions.</note>
+      </trans-unit>
+      <trans-unit id="help.selectDescription">
+        <source>The answer will be here.</source>
+        <note>Text under "Choose a question".</note>
+      </trans-unit>
+      <trans-unit id="help.similar">
+        <source>Similar questions</source>
+        <note>Heading under an answer, above a list of other questions.</note>
+      </trans-unit>
+      <trans-unit id="help.subtitle">
+        <source>Short answers for your shift</source>
+        <note>Under the title "Help". A shift: the hours when a person works in the shelter.</note>
+      </trans-unit>
+      <trans-unit id="help.tellPerson">
+        <source>Tell this person</source>
+        <note>Heading under an answer about an emergency. Below it is a person who works now.</note>
+      </trans-unit>
       <trans-unit id="history.title">
         <source>History</source>
         <note>Heading above the list of everything that happened to the animal.</note>
@@ -510,6 +578,10 @@
         <source>Clear the search text</source>
         <note>Name of the button with a cross in a search field. Only screen readers read it.</note>
       </trans-unit>
+      <trans-unit id="search.notFoundDescription">
+        <source>Check the spelling or try another word.</source>
+        <note>Text under a title such as "No answers found".</note>
+      </trans-unit>
       <trans-unit id="section.animals">
         <source>Animals</source>
         <note>A section of the app: the list of all animals. Keep it short: it is a label in the bottom bar.</note>
@@ -573,6 +645,10 @@
       <trans-unit id="task.forVolunteers">
         <source>For volunteers</source>
         <note>Label on a task that volunteers can do too. Only the staff see it. Keep it short.</note>
+      </trans-unit>
+      <trans-unit id="task.help">
+        <source>Help for this task</source>
+        <note>Heading above the questions with answers that explain how to do the task.</note>
       </trans-unit>
       <trans-unit id="task.instructions">
         <source>Instructions</source>
