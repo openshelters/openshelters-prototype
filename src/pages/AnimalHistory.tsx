@@ -47,7 +47,8 @@ export function AnimalHistory({ animalId }: { animalId: string }) {
           <Timeline.Item key={event.id}>
             <Timeline.Connector>
               <Timeline.Separator />
-              <Timeline.Indicator>
+              {/* The space around the icon has the colour of the card. */}
+              <Timeline.Indicator outlineColor="bg.panel">
                 <Icon />
               </Timeline.Indicator>
             </Timeline.Connector>

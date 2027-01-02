@@ -27,13 +27,7 @@ import { AnimalPhoto } from '@/pages/AnimalPhoto'
 import { AnimalStatusLabel } from '@/pages/AnimalStatusLabel'
 import { NestedScreen } from '@/shell/NestedScreen'
 
-/** The text is on a white card. In the dark mode, it is on the page. */
-const cardStyle = {
-  p: { base: '4', _dark: '0' },
-  bg: { base: 'bg.panel', _dark: 'transparent' },
-  borderWidth: { base: '1px', _dark: '0' },
-  rounded: 'l3',
-}
+const cardStyle = { bg: 'bg.panel', borderWidth: '1px', rounded: 'l3' }
 
 const buttonSize = { base: 'lg', md: 'md', _pointerCoarse: 'lg' } as const
 
@@ -115,12 +109,9 @@ function AnimalProfile({ animal }: { animal: Animal }) {
             width="full"
             aspectRatio="4 / 3"
             // Without a photo, the grey place is not clear on the grey page.
-            {...(!animal.photo && {
-              bg: { base: 'bg.panel', _dark: 'bg.muted' },
-              borderWidth: { base: '1px', _dark: '0' },
-            })}
+            {...(!animal.photo && cardStyle)}
           />
-          <Stack gap="5" {...cardStyle}>
+          <Stack gap="5" p="4" {...cardStyle}>
             <DataList.Root orientation="horizontal" size="lg" gap="3">
               <Fact label={t('filter.status')}>
                 <AnimalStatusLabel status={status} />
@@ -154,7 +145,7 @@ function AnimalProfile({ animal }: { animal: Animal }) {
           <Heading as="h2" size="lg">
             {t('history.title')}
           </Heading>
-          <Box {...cardStyle}>
+          <Box p="4" {...cardStyle}>
             <AnimalHistory animalId={id} />
           </Box>
         </Stack>
