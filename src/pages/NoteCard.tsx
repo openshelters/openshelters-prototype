@@ -179,6 +179,15 @@ function Fact({ icon, children }: { icon: ReactNode; children: ReactNode }) {
 
 const maxAvatars = 4
 
+// On a wide card, the button is at the end edge of the card, after the people who
+// have read the note. A screen reader reads the button first on every card.
+const rowDirection = {
+  base: 'row',
+  lg: 'row-reverse',
+  xl: 'row',
+  '2xl': 'row-reverse',
+} as const
+
 /** Whether the user has read an important note, and who else has. */
 function Confirmation({
   note,
@@ -196,8 +205,10 @@ function Confirmation({
   const { readBy } = note
   const isRead = readBy.some(({ id }) => id === user.id)
   return (
-    <HStack
+    <Flex
       wrap="wrap"
+      direction={rowDirection}
+      align="center"
       justify="space-between"
       columnGap="5"
       rowGap="2"
@@ -219,7 +230,12 @@ function Confirmation({
           {t('board.confirmed')}
         </HStack>
       )}
-      <HStack gap="2.5" ms={{ base: 'auto', lg: '0', xl: 'auto', '2xl': '0' }}>
+      <Flex
+        gap="2.5"
+        direction={rowDirection}
+        align="center"
+        ms={{ base: 'auto', lg: '0', xl: 'auto', '2xl': '0' }}
+      >
         <Text color="fg.muted" textStyle="sm">
           {t('board.readBy', { count: readBy.length })}
         </Text>
@@ -255,8 +271,8 @@ function Confirmation({
             )}
           </AvatarGroup>
         )}
-      </HStack>
-    </HStack>
+      </Flex>
+    </Flex>
   )
 }
 
