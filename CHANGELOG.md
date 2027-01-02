@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## Milestone 2: 2027-01-02
+
 - One Tasks screen for volunteers and staff, in place of the volunteer shift: take, return and release a task. Before a medication task is released, the user says whether the dose was given.
 - Search and filters for tasks: your tasks, free tasks, overdue tasks.
 - Alerts for the time of a task: overdue, urgent and late. Red is only for important tasks, for example a medicine.
@@ -9,6 +11,8 @@
 - Home screen for staff, their new start page: a summary of the tasks, the next tasks of the user, animals to watch, notes from the board and the people on shift.
 - Board: notes about animals and general notes, with a line under the new ones. People confirm that they have read an important note. Search, filters and past notes. The staff add, change and remove their own notes; volunteers read the notes for volunteers. The home screen shows the same notes.
 - Help: short answers to questions about the work, with a search, and what to do when something goes wrong. A task links to its answers, and an answer shows whom to ask; a phone can call this person.
+- A new visitor starts as Staff, not Volunteer.
+- Demo and Menu no longer close by themselves when you open them right after the start.
 - Demo panel: an example of a notification of the system. A tap on it opens the task.
 - Every page has the same light grey background, so that the white cards are clearer. The facts and the history of an animal are on white cards. The selected task has a frame, and the finished tasks are grey.
 
