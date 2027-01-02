@@ -136,7 +136,7 @@ export type ShiftMember = {
   role: 'staff' | 'veterinarian' | 'volunteer'
   /** Where to find the person, as the staff typed it. */
   place: string
-  /** In the international format, for example +1 212 555 0142. null: the person does not share it. */
+  /** In the international format. null: the person does not share it. */
   phone: string | null
 }
 

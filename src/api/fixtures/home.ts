@@ -83,13 +83,13 @@ export const shift: ShiftMember[] = [
     person: people.omar,
     role: 'staff',
     place: 'Dog wing',
-    phone: '+1 212 555 0142',
+    phone: '+12125550142',
   },
   {
     person: people.maria,
     role: 'veterinarian',
     place: 'Medical room',
-    phone: '+1 212 555 0143',
+    phone: '+12125550143',
   },
   { person: people.anna, role: 'volunteer', place: 'Dog wing', phone: null },
   {

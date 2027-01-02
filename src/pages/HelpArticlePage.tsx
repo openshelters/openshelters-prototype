@@ -22,7 +22,7 @@ import {
 } from '@/api/queries'
 import type { HelpArticle, ShiftMember, Task } from '@/api/types'
 import { SafetyWarnings } from '@/components/SafetyWarnings'
-import { isolateNumeric, useFormat } from '@/i18n/format'
+import { useFormat } from '@/i18n/format'
 import {
   getHelpPath,
   getSimilarArticles,
@@ -66,6 +66,8 @@ export function HelpArticlePage() {
   const { data: categories } = useHelpCategories()
   const { data: shift } = useShift()
   const { data: tasks } = useTasks(role)
+  // Only a phone can call.
+  const isPhone = useBreakpointValue({ base: true, md: false }, { ssr: false })
 
   if (!articles || !categories || !shift || !tasks) {
     return (
@@ -126,11 +128,11 @@ export function HelpArticlePage() {
         </Stack>
       }
       mainAction={
-        isEmergency && helper?.phone
+        isPhone && isEmergency && helper?.phone
           ? {
               label: t('help.callPerson', { name: helper.person.name }),
               icon: <Phone />,
-              href: getCallLink(helper.phone),
+              href: `tel:${helper.phone}`,
             }
           : undefined
       }
@@ -231,9 +233,10 @@ function TaskStrip({ task }: { task: Task }) {
   )
 }
 
-const getCallLink = (phone: string) => `tel:${phone.replaceAll(' ', '')}`
-
-/** A person who works now and can help. */
+/**
+ * A person who works now and can help. Only a phone has the button to call; for an
+ * emergency, it is the main action of the screen.
+ */
 function HelperCard({
   helper: { person, role, place, phone },
   isEmergency,
@@ -260,30 +263,17 @@ function HelperCard({
           <Text color="fg.muted" textStyle="sm">
             {t(`role.${role}`)} · <bdi>{place}</bdi>
           </Text>
-          {phone && (
-            // For a device that has no app for calls.
-            <Text
-              hideBelow="md"
-              color="fg.muted"
-              textStyle="sm"
-              fontVariantNumeric="tabular-nums"
-              whiteSpace="nowrap"
-            >
-              {isolateNumeric(phone)}
-            </Text>
-          )}
         </Box>
-        {phone && (
+        {phone && !isEmergency && (
           <Button
             asChild
             variant="outline"
-            size={{ base: 'lg', md: 'md', _pointerCoarse: 'lg' }}
+            size="lg"
             px="4"
             flex="1 0 auto"
-            // On a phone, the main action at the bottom is the same call.
-            hideBelow={isEmergency ? 'md' : undefined}
+            hideFrom="md"
           >
-            <a href={getCallLink(phone)}>
+            <a href={`tel:${phone}`}>
               <Phone />
               {t('help.call')}
             </a>

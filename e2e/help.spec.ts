@@ -16,17 +16,20 @@ test.beforeEach(async ({ page }) => {
 
 test('an answer opens from the list, and Back returns to the list', async ({
   page,
-}) => {
+}, testInfo) => {
   await page.goto('/help')
   await region(page, /^.?Dogs/)
     .getByRole('link', { name: pull })
     .click()
   await expect(page).toHaveURL('/help/pull')
   await expect(title(page, pull)).toBeVisible()
-  await expect(page.getByRole('link', { name: 'Call' })).toHaveAttribute(
-    'href',
-    'tel:+12125550142',
-  )
+  const call = page.getByRole('link', { name: 'Call' })
+  await expect(page.getByText('Omar Haddad', { exact: true })).toBeVisible()
+  if (testInfo.project.name === 'phone') {
+    await expect(call).toHaveAttribute('href', 'tel:+12125550142')
+  } else {
+    await expect(call).toHaveCount(0)
+  }
 
   // Another question takes the place of this one: Back still opens the list.
   await region(page, /Similar questions/)
@@ -38,14 +41,17 @@ test('an answer opens from the list, and Back returns to the list', async ({
   await expect(title(page, 'Help')).toBeVisible()
 })
 
-test('an emergency has a call as its main action', async ({ page }) => {
+test('on a phone, an emergency has a call as its main action', async ({
+  page,
+}, testInfo) => {
   await page.goto('/help')
   await page.getByRole('link', { name: 'An animal bit me' }).click()
   await expect(title(page, 'An animal bit me')).toBeVisible()
-  await expect(
-    // Invisible direction marks are around the name (src/i18n/format.ts).
-    page.getByRole('link', { name: /^Call .Omar Haddad.$/ }),
-  ).toBeVisible()
+  await expect(page.getByText('Tell this person')).toBeVisible()
+  // Invisible direction marks are around the name (src/i18n/format.ts).
+  await expect(page.getByRole('link', { name: /^Call/ })).toHaveText(
+    testInfo.project.name === 'phone' ? [/^Call .Omar Haddad.$/] : [],
+  )
 })
 
 test('the search looks in questions, answers and categories', async ({
