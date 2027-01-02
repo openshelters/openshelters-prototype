@@ -93,6 +93,8 @@ export function QueryBar({
             size={{ base: 'lg', md: 'md', _pointerCoarse: 'lg' }}
             aria-label={label}
             placeholder={label}
+            // The header can have a grey background.
+            bg="bg"
             value={search}
             onChange={(event) => {
               onSearch(event.target.value)
@@ -108,6 +110,7 @@ export function QueryBar({
         {onOpenFilters && (
           <Button
             variant={filterCount > 0 ? 'solid' : 'outline'}
+            bg={filterCount > 0 ? undefined : 'bg'}
             size={{ base: 'lg', md: 'md', _pointerCoarse: 'lg' }}
             px="4"
             hideFrom={isFilterOnPhoneOnly ? 'md' : undefined}

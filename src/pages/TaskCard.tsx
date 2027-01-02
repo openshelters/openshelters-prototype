@@ -358,15 +358,19 @@ export function TaskCard({
       aria-labelledby={titleId}
       // Under the header of a larger screen.
       scrollMarginTop={{ base: '4', md: '28' }}
-      outline={isLinked ? '2px solid' : undefined}
+      // A desktop also selects the task of a notification, so only one card has
+      // the frame. It covers the border.
+      outline={isSelected || (isLinked && !onSelect) ? '2px solid' : undefined}
       outlineColor="colorPalette.solid"
-      outlineOffset="2px"
+      outlineOffset={isSelected ? '-1px' : '2px'}
       position="relative"
       overflow="hidden"
       containerType="inline-size"
       borderWidth="1px"
       rounded="l3"
-      bg={isSelected || result ? 'bg.subtle' : 'bg.panel'}
+      // A finished task is darker than the page, so that the white cards of the
+      // open tasks are clearer.
+      bg={result ? { base: 'bg.muted', _dark: 'bg.subtle' } : 'bg.panel'}
       borderColor={alert ? borderColors[alert] : undefined}
       _hover={onSelect && !isSelected ? { bg: 'bg.subtle' } : undefined}
     >
