@@ -51,11 +51,26 @@ export const watchedAnimals: WatchedAnimal[] = [
   },
 ]
 
-/** Without the current user. */
+/** Without the current user. The phone numbers are fictional. */
 export const shift: ShiftMember[] = [
-  { person: people.omar, role: 'staff', place: 'Dog wing' },
-  { person: people.maria, role: 'veterinarian', place: 'Medical room' },
-  { person: people.anna, role: 'volunteer', place: 'Dog wing' },
-  { person: people.alexandra, role: 'volunteer', place: 'Cat room' },
-  { person: people.tom, role: 'volunteer', place: 'Kitchen' },
+  {
+    person: people.omar,
+    role: 'staff',
+    place: 'Dog wing',
+    phone: '+12125550142',
+  },
+  {
+    person: people.maria,
+    role: 'veterinarian',
+    place: 'Medical room',
+    phone: '+12125550143',
+  },
+  { person: people.anna, role: 'volunteer', place: 'Dog wing', phone: null },
+  {
+    person: people.alexandra,
+    role: 'volunteer',
+    place: 'Cat room',
+    phone: null,
+  },
+  { person: people.tom, role: 'volunteer', place: 'Kitchen', phone: null },
 ]

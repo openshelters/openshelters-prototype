@@ -510,6 +510,74 @@
         <source>Filter</source>
         <target state="needs-review-translation">تصفية</target>
       </trans-unit>
+      <trans-unit id="help.allQuestions">
+        <source>All questions</source>
+        <target state="needs-review-translation">كل الأسئلة</target>
+      </trans-unit>
+      <trans-unit id="help.answers">
+        <source>{count, plural, one {# answer} other {# answers}}</source>
+        <target state="needs-review-translation">{count, plural, zero {لا توجد إجابات} one {إجابة واحدة} two {إجابتان} few {# إجابات} many {# إجابة} other {# إجابة}}</target>
+      </trans-unit>
+      <trans-unit id="help.articleNotFound">
+        <source>There is no answer at this address. Go back and find it in the list.</source>
+        <target state="needs-review-translation">لا توجد إجابة في هذا العنوان. ارجع وابحث عنها في القائمة.</target>
+      </trans-unit>
+      <trans-unit id="help.askPerson">
+        <source>Still not sure? Ask a person</source>
+        <target state="needs-review-translation">ما زلت غير متأكد؟ اسأل شخصًا</target>
+      </trans-unit>
+      <trans-unit id="help.backToTask">
+        <source>Back to task</source>
+        <target state="needs-review-translation">العودة إلى المهمة</target>
+      </trans-unit>
+      <trans-unit id="help.call">
+        <source>Call</source>
+        <target state="needs-review-translation">اتصال</target>
+      </trans-unit>
+      <trans-unit id="help.callPerson">
+        <source>Call {name}</source>
+        <target state="needs-review-translation">اتصل بـ {name}</target>
+      </trans-unit>
+      <trans-unit id="help.emergency">
+        <source>If something goes wrong</source>
+        <target state="needs-review-translation">إذا حدث شيء خطير</target>
+      </trans-unit>
+      <trans-unit id="help.forTasks">
+        <source>For your tasks today</source>
+        <target state="needs-review-translation">لمهامك اليوم</target>
+      </trans-unit>
+      <trans-unit id="help.lastChanged">
+        <source>Last changed on {date} by {name}</source>
+        <target state="needs-review-translation">آخر تعديل في {date} بواسطة {name}</target>
+      </trans-unit>
+      <trans-unit id="help.notFound">
+        <source>No answers found</source>
+        <target state="needs-review-translation">لم يتم العثور على إجابات</target>
+      </trans-unit>
+      <trans-unit id="help.search">
+        <source>Question or word</source>
+        <target state="needs-review-translation">سؤال أو كلمة</target>
+      </trans-unit>
+      <trans-unit id="help.select">
+        <source>Choose a question</source>
+        <target state="needs-review-translation">اختر سؤالًا</target>
+      </trans-unit>
+      <trans-unit id="help.selectDescription">
+        <source>The answer will be here.</source>
+        <target state="needs-review-translation">ستظهر الإجابة هنا.</target>
+      </trans-unit>
+      <trans-unit id="help.similar">
+        <source>Similar questions</source>
+        <target state="needs-review-translation">أسئلة مشابهة</target>
+      </trans-unit>
+      <trans-unit id="help.subtitle">
+        <source>Short answers for your shift</source>
+        <target state="needs-review-translation">إجابات قصيرة لمناوبتك</target>
+      </trans-unit>
+      <trans-unit id="help.tellPerson">
+        <source>Tell this person</source>
+        <target state="needs-review-translation">أخبر هذا الشخص</target>
+      </trans-unit>
       <trans-unit id="history.title">
         <source>History</source>
         <target state="needs-review-translation">السجل</target>
@@ -722,6 +790,10 @@
         <source>Clear the search text</source>
         <target state="needs-review-translation">مسح نص البحث</target>
       </trans-unit>
+      <trans-unit id="search.notFoundDescription">
+        <source>Check the spelling or try another word.</source>
+        <target state="needs-review-translation">تحقق من الكتابة أو جرّب كلمة أخرى.</target>
+      </trans-unit>
       <trans-unit id="section.animals">
         <source>Animals</source>
         <target state="needs-review-translation">الحيوانات</target>
@@ -785,6 +857,10 @@
       <trans-unit id="task.forVolunteers">
         <source>For volunteers</source>
         <target state="needs-review-translation">للمتطوعين</target>
+      </trans-unit>
+      <trans-unit id="task.help">
+        <source>Help for this task</source>
+        <target state="needs-review-translation">مساعدة لهذه المهمة</target>
       </trans-unit>
       <trans-unit id="task.instructions">
         <source>Instructions</source>

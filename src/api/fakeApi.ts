@@ -1,6 +1,7 @@
 import { animals } from '@/api/fixtures/animals'
 import { createBoardNotes } from '@/api/fixtures/board'
 import { branches } from '@/api/fixtures/branches'
+import { helpArticles, helpCategories } from '@/api/fixtures/help'
 import { history } from '@/api/fixtures/history'
 import { shift, watchedAnimals } from '@/api/fixtures/home'
 import { chosenTaskTypes, currentUser, people } from '@/api/fixtures/people'
@@ -9,6 +10,8 @@ import type {
   Animal,
   BoardNote,
   Branch,
+  HelpArticle,
+  HelpCategory,
   HistoryEvent,
   NewBoardNote,
   NewTaskResult,
@@ -30,6 +33,8 @@ function createData() {
     animals,
     boardNotes: createBoardNotes(),
     branches,
+    helpArticles,
+    helpCategories,
     history,
     shift,
     tasks: createTasks(),
@@ -161,6 +166,14 @@ export const markBoardNotesSeen = (noteIds: string[]): Promise<void> =>
 
 /** GET /shift: the other people who work now. */
 export const getShift = (): Promise<ShiftMember[]> => respond(() => data.shift)
+
+/** GET /help/categories */
+export const getHelpCategories = (): Promise<HelpCategory[]> =>
+  respond(() => data.helpCategories)
+
+/** GET /help/articles */
+export const getHelpArticles = (): Promise<HelpArticle[]> =>
+  respond(() => data.helpArticles)
 
 /** POST /animals/{animalId}/notes */
 export const addNote = (
