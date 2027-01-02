@@ -48,7 +48,6 @@ import { useNoteActions } from '@/pages/useNoteActions'
 import { useNoteEditor } from '@/pages/useNoteEditor'
 import { useNotePlaces } from '@/pages/useNotePlaces'
 import { useRole } from '@/shell/role'
-import { pageColor } from '@/theme/pageColor'
 
 /**
  * The notes that people leave for each other. The notes that the user has to see
@@ -162,7 +161,7 @@ export function BoardPage() {
   )
 
   return (
-    <Flex as="main" flex="1" minW="0" bg={pageColor}>
+    <Flex as="main" flex="1" minW="0">
       <Flex
         flex="1"
         minW="0"
@@ -181,7 +180,7 @@ export function BoardPage() {
             px="6"
             pt="5"
             pb="4"
-            bg={pageColor}
+            bg="bg.page"
           >
             <Flex
               display={{ base: 'contents', md: 'flex' }}

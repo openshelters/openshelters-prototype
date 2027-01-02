@@ -59,9 +59,9 @@ function SystemBarColor() {
   const { resolvedTheme } = useTheme()
 
   useEffect(() => {
-    // The values of the "bg" colour role; the browser needs a real colour here.
+    // The values of the "bg.page" colour role; the browser needs a real colour here.
     const color = system.token(
-      resolvedTheme === 'dark' ? 'colors.black' : 'colors.white',
+      resolvedTheme === 'dark' ? 'colors.black' : 'colors.gray.50',
     )
     document
       .querySelector('meta[name="theme-color"]')

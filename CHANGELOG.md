@@ -10,7 +10,7 @@
 - Board: notes about animals and general notes, with a line under the new ones. People confirm that they have read an important note. Search, filters and past notes. The staff add, change and remove their own notes; volunteers read the notes for volunteers. The home screen shows the same notes.
 - Help: short answers to questions about the work, with a search, and what to do when something goes wrong. A task links to its answers, and an answer shows whom to ask; a phone can call this person.
 - Demo panel: an example of a notification of the system. A tap on it opens the task.
-- Tasks and Board have the light grey background of Home and Help, so that the white cards are clearer. The selected task has a frame, and the finished tasks are grey.
+- Every page has the same light grey background, so that the white cards are clearer. The facts and the history of an animal are on white cards. The selected task has a frame, and the finished tasks are grey.
 
 ## Milestone 1: 2026-12-30
 

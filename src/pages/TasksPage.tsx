@@ -38,7 +38,6 @@ import { getGroup, taskGroups, type TaskGroup } from '@/pages/taskGroups'
 import { TaskPanel } from '@/pages/TaskPanel'
 import { useRole } from '@/shell/role'
 import { sections } from '@/shell/sections'
-import { pageColor } from '@/theme/pageColor'
 
 /**
  * The tasks that the user can see today, in groups. In a group, they are in the
@@ -183,7 +182,7 @@ export function TasksPage() {
   }
 
   return (
-    <Flex as="main" flex="1" minW="0" bg={pageColor}>
+    <Flex as="main" flex="1" minW="0">
       {/* On a very wide screen, the list and the panel stop to grow. */}
       <Flex flex="1" minW="0" maxW={{ xl: '140rem' }}>
         {/* Hidden, not removed: the list keeps its search and filters. */}
@@ -206,7 +205,7 @@ export function TasksPage() {
             px="6"
             pt="5"
             pb="4"
-            bg={pageColor}
+            bg="bg.page"
           >
             <Box
               flexShrink="0"
@@ -355,7 +354,8 @@ export function TasksPage() {
             flexShrink="0"
             width="clamp(20rem, 25vw, 32rem)"
             borderStartWidth="1px"
-            bg="bg"
+            // An article is a page with cards.
+            bg={article ? undefined : 'bg'}
           >
             {article && (
               <Flex

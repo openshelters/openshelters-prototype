@@ -28,6 +28,13 @@ const config = defineConfig({
     tokens: { fonts: { heading: fontStack, body: fontStack } },
     semanticTokens: {
       colors: {
+        // The background of every page (globalCss): the white cards are clear on
+        // it. A bar that covers the page while it scrolls needs it too.
+        bg: {
+          page: {
+            value: { _light: '{colors.gray.50}', _dark: '{colors.black}' },
+          },
+        },
         teal: readableSolid('teal'),
         cyan: readableSolid('cyan'),
         // The default white on orange (3.6:1) and on green (3.3:1) is also hard
@@ -50,13 +57,16 @@ const config = defineConfig({
       },
     },
   },
-  // The accent is on <html>, so sheets and toasts, which are outside #root, get it too.
-  globalCss: Object.fromEntries(
-    accentColors.map((accent) => [
-      `html[data-accent=${accent}]`,
-      { colorPalette: accent },
-    ]),
-  ),
+  globalCss: {
+    html: { bg: 'bg.page' },
+    // The accent is on <html>, so sheets and toasts, which are outside #root, get it too.
+    ...Object.fromEntries(
+      accentColors.map((accent) => [
+        `html[data-accent=${accent}]`,
+        { colorPalette: accent },
+      ]),
+    ),
+  },
 })
 
 export const system = createSystem(defaultConfig, config)

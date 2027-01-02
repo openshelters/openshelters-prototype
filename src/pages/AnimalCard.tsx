@@ -25,7 +25,7 @@ export function AnimalCard({
       height="full"
       p="3"
       focusVisibleRing="outside"
-      _hover={{ bg: 'bg.subtle' }}
+      _hover={{ bg: { base: 'bg.muted', _dark: 'bg.subtle' } }}
       _currentPage={{
         bg: 'colorPalette.subtle',
         borderColor: 'colorPalette.solid',
