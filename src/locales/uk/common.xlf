@@ -158,6 +158,214 @@
         <source>Its details will be here.</source>
         <target state="needs-review-translation">Тут буде інформація про неї.</target>
       </trans-unit>
+      <trans-unit id="board.about">
+        <source>About</source>
+        <target state="needs-review-translation">Про що</target>
+      </trans-unit>
+      <trans-unit id="board.about.all">
+        <source>All</source>
+        <target state="needs-review-translation">Усі</target>
+      </trans-unit>
+      <trans-unit id="board.about.animals">
+        <source>Animals</source>
+        <target state="needs-review-translation">Тварини</target>
+      </trans-unit>
+      <trans-unit id="board.about.general">
+        <source>General</source>
+        <target state="needs-review-translation">Загальне</target>
+      </trans-unit>
+      <trans-unit id="board.added">
+        <source>Note added</source>
+        <target state="needs-review-translation">Нотатку додано</target>
+      </trans-unit>
+      <trans-unit id="board.audience.managers">
+        <source>Managers</source>
+        <target state="needs-review-translation">Менеджери</target>
+      </trans-unit>
+      <trans-unit id="board.audience.staff">
+        <source>Staff</source>
+        <target state="needs-review-translation">Працівники</target>
+      </trans-unit>
+      <trans-unit id="board.audience.veterinarians">
+        <source>Veterinarians</source>
+        <target state="needs-review-translation">Ветеринари</target>
+      </trans-unit>
+      <trans-unit id="board.audience.volunteers">
+        <source>Volunteers</source>
+        <target state="needs-review-translation">Волонтери</target>
+      </trans-unit>
+      <trans-unit id="board.confirm">
+        <source>I have read it</source>
+        <target state="needs-review-translation">Я прочитав(-ла)</target>
+      </trans-unit>
+      <trans-unit id="board.confirmSaved">
+        <source>Marked as read</source>
+        <target state="needs-review-translation">Позначено як прочитане</target>
+      </trans-unit>
+      <trans-unit id="board.confirmed">
+        <source>You have read it</source>
+        <target state="needs-review-translation">Ви це прочитали</target>
+      </trans-unit>
+      <trans-unit id="board.edit">
+        <source>Edit</source>
+        <target state="needs-review-translation">Редагувати</target>
+      </trans-unit>
+      <trans-unit id="board.editTitle">
+        <source>Edit note</source>
+        <target state="needs-review-translation">Редагувати нотатку</target>
+      </trans-unit>
+      <trans-unit id="board.empty">
+        <source>No notes on the board</source>
+        <target state="needs-review-translation">На дошці немає нотаток</target>
+      </trans-unit>
+      <trans-unit id="board.emptyDescription">
+        <source>New notes will be here.</source>
+        <target state="needs-review-translation">Тут з’являться нові нотатки.</target>
+      </trans-unit>
+      <trans-unit id="board.form.allAnimals">
+        <source>All</source>
+        <target state="needs-review-translation">Усі</target>
+      </trans-unit>
+      <trans-unit id="board.form.animal">
+        <source>Animal</source>
+        <target state="needs-review-translation">Тварина</target>
+      </trans-unit>
+      <trans-unit id="board.form.animalInfo">
+        <source>A note disappears later. Write bites, allergies and quarantine in the profile of {name}.</source>
+        <target state="needs-review-translation">Нотатка згодом зникне. Укуси, алергії та карантин записуйте в профілі: {name}.</target>
+      </trans-unit>
+      <trans-unit id="board.form.audience">
+        <source>Who sees it</source>
+        <target state="needs-review-translation">Хто це бачить</target>
+      </trans-unit>
+      <trans-unit id="board.form.audienceError">
+        <source>Choose at least one group.</source>
+        <target state="needs-review-translation">Виберіть принаймні одну групу.</target>
+      </trans-unit>
+      <trans-unit id="board.form.chooseAnimal">
+        <source>Choose an animal</source>
+        <target state="needs-review-translation">Виберіть тварину</target>
+      </trans-unit>
+      <trans-unit id="board.form.dateError">
+        <source>Choose today or a later date.</source>
+        <target state="needs-review-translation">Виберіть сьогоднішню або пізнішу дату.</target>
+      </trans-unit>
+      <trans-unit id="board.form.importantHint">
+        <source>Stays at the top until people read it.</source>
+        <target state="needs-review-translation">Залишається вгорі, доки люди не прочитають.</target>
+      </trans-unit>
+      <trans-unit id="board.form.reset">
+        <source>Form reset</source>
+        <target state="needs-review-translation">Форму очищено</target>
+      </trans-unit>
+      <trans-unit id="board.form.text">
+        <source>What do other people need to know?</source>
+        <target state="needs-review-translation">Що потрібно знати іншим?</target>
+      </trans-unit>
+      <trans-unit id="board.form.until">
+        <source>Show until</source>
+        <target state="needs-review-translation">Показувати до</target>
+      </trans-unit>
+      <trans-unit id="board.form.until.date">
+        <source>Date</source>
+        <target state="needs-review-translation">Дата</target>
+      </trans-unit>
+      <trans-unit id="board.form.until.oneWeek">
+        <source>1 week</source>
+        <target state="needs-review-translation">1 тиждень</target>
+      </trans-unit>
+      <trans-unit id="board.form.until.tomorrow">
+        <source>Tomorrow</source>
+        <target state="needs-review-translation">Завтра</target>
+      </trans-unit>
+      <trans-unit id="board.form.until.twoWeeks">
+        <source>2 weeks</source>
+        <target state="needs-review-translation">2 тижні</target>
+      </trans-unit>
+      <trans-unit id="board.important">
+        <source>Important</source>
+        <target state="needs-review-translation">Важливо</target>
+      </trans-unit>
+      <trans-unit id="board.new">
+        <source>New note</source>
+        <target state="needs-review-translation">Нова нотатка</target>
+      </trans-unit>
+      <trans-unit id="board.notFound">
+        <source>No notes found</source>
+        <target state="needs-review-translation">Нотаток не знайдено</target>
+      </trans-unit>
+      <trans-unit id="board.notSaved">
+        <source>The change was not saved. Check the internet connection.</source>
+        <target state="needs-review-translation">Зміну не збережено. Перевірте з’єднання з інтернетом.</target>
+      </trans-unit>
+      <trans-unit id="board.readBy">
+        <source>{count, plural, =0 {Nobody has read it yet} one {Read by #} other {Read by #}}</source>
+        <target state="needs-review-translation">{count, plural, =0 {Ще ніхто не прочитав} one {Прочитала # людина} few {Прочитали # людини} many {Прочитали # людей} other {Прочитали # людини}}</target>
+      </trans-unit>
+      <trans-unit id="board.remove">
+        <source>Remove from the board</source>
+        <target state="needs-review-translation">Прибрати з дошки</target>
+      </trans-unit>
+      <trans-unit id="board.removed">
+        <source>Note removed</source>
+        <target state="needs-review-translation">Нотатку прибрано</target>
+      </trans-unit>
+      <trans-unit id="board.search">
+        <source>Search</source>
+        <target state="needs-review-translation">Пошук</target>
+      </trans-unit>
+      <trans-unit id="board.seenAll">
+        <source>You have seen all notes</source>
+        <target state="needs-review-translation">Ви бачили всі нотатки</target>
+      </trans-unit>
+      <trans-unit id="board.seenBelow">
+        <source>You have seen the notes below</source>
+        <target state="needs-review-translation">Нотатки нижче ви вже бачили</target>
+      </trans-unit>
+      <trans-unit id="board.show">
+        <source>Show</source>
+        <target state="needs-review-translation">Показати</target>
+      </trans-unit>
+      <trans-unit id="board.show.important">
+        <source>Important</source>
+        <target state="needs-review-translation">Важливі</target>
+      </trans-unit>
+      <trans-unit id="board.show.mine">
+        <source>My notes</source>
+        <target state="needs-review-translation">Мої нотатки</target>
+      </trans-unit>
+      <trans-unit id="board.show.unread">
+        <source>Not read</source>
+        <target state="needs-review-translation">Непрочитані</target>
+      </trans-unit>
+      <trans-unit id="board.showNotes">
+        <source>{count, plural, one {Show # note} other {Show # notes}}</source>
+        <target state="needs-review-translation">{count, plural, one {Показати # нотатку} few {Показати # нотатки} many {Показати # нотаток} other {Показати # нотатки}}</target>
+      </trans-unit>
+      <trans-unit id="board.tellStaff">
+        <source>Did you notice something? Tell a staff member.</source>
+        <target state="needs-review-translation">Щось помітили? Скажіть працівнику притулку.</target>
+      </trans-unit>
+      <trans-unit id="board.until">
+        <source>Until {date}</source>
+        <target state="needs-review-translation">До {date}</target>
+      </trans-unit>
+      <trans-unit id="board.volunteersSee">
+        <source>Volunteers see it</source>
+        <target state="needs-review-translation">Волонтери бачать</target>
+      </trans-unit>
+      <trans-unit id="board.when">
+        <source>When</source>
+        <target state="needs-review-translation">Коли</target>
+      </trans-unit>
+      <trans-unit id="board.when.current">
+        <source>On the board now</source>
+        <target state="needs-review-translation">Зараз на дошці</target>
+      </trans-unit>
+      <trans-unit id="board.when.past">
+        <source>Past notes</source>
+        <target state="needs-review-translation">Минулі нотатки</target>
+      </trans-unit>
       <trans-unit id="colorMode.label">
         <source>Color mode</source>
         <target state="needs-review-translation">Режим кольорів</target>
@@ -177,6 +385,10 @@
       <trans-unit id="comingSoon.description">
         <source>Coming soon. This part of the app is not ready yet.</source>
         <target state="needs-review-translation">Незабаром. Ця частина застосунку ще не готова.</target>
+      </trans-unit>
+      <trans-unit id="day.today">
+        <source>Today</source>
+        <target state="needs-review-translation">Сьогодні</target>
       </trans-unit>
       <trans-unit id="demo.title">
         <source>Demo</source>

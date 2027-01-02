@@ -1,6 +1,7 @@
 import { useId } from 'react'
-import { Button, Stack, Text, Wrap } from '@chakra-ui/react'
+import { Stack, Text, Wrap } from '@chakra-ui/react'
 import { useTranslation } from 'react-i18next'
+import { Chip } from '@/components/Chip'
 
 /** One group of filters in FilterSheet, with the number of items on each chip. */
 export function FilterGroup<Value extends string>({
@@ -27,13 +28,9 @@ export function FilterGroup<Value extends string>({
         {options.map(({ value, name }) => {
           const isChosen = chosen.includes(value)
           return (
-            <Button
+            <Chip
               key={value}
-              variant={isChosen ? 'solid' : 'outline'}
-              size={{ base: 'lg', md: 'md', _pointerCoarse: 'lg' }}
-              rounded="full"
-              px="4"
-              aria-pressed={isChosen}
+              isChosen={isChosen}
               onClick={() =>
                 onChange(
                   isChosen
@@ -43,7 +40,7 @@ export function FilterGroup<Value extends string>({
               }
             >
               {t('filter.option', { name, count: count(value) })}
-            </Button>
+            </Chip>
           )
         })}
       </Wrap>

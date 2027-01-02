@@ -158,6 +158,214 @@
         <source>Its details will be here.</source>
         <target state="needs-review-translation">ستظهر تفاصيله هنا.</target>
       </trans-unit>
+      <trans-unit id="board.about">
+        <source>About</source>
+        <target state="needs-review-translation">عن ماذا</target>
+      </trans-unit>
+      <trans-unit id="board.about.all">
+        <source>All</source>
+        <target state="needs-review-translation">الكل</target>
+      </trans-unit>
+      <trans-unit id="board.about.animals">
+        <source>Animals</source>
+        <target state="needs-review-translation">الحيوانات</target>
+      </trans-unit>
+      <trans-unit id="board.about.general">
+        <source>General</source>
+        <target state="needs-review-translation">عام</target>
+      </trans-unit>
+      <trans-unit id="board.added">
+        <source>Note added</source>
+        <target state="needs-review-translation">تمت إضافة الملاحظة</target>
+      </trans-unit>
+      <trans-unit id="board.audience.managers">
+        <source>Managers</source>
+        <target state="needs-review-translation">المديرون</target>
+      </trans-unit>
+      <trans-unit id="board.audience.staff">
+        <source>Staff</source>
+        <target state="needs-review-translation">الموظفون</target>
+      </trans-unit>
+      <trans-unit id="board.audience.veterinarians">
+        <source>Veterinarians</source>
+        <target state="needs-review-translation">الأطباء البيطريون</target>
+      </trans-unit>
+      <trans-unit id="board.audience.volunteers">
+        <source>Volunteers</source>
+        <target state="needs-review-translation">المتطوعون</target>
+      </trans-unit>
+      <trans-unit id="board.confirm">
+        <source>I have read it</source>
+        <target state="needs-review-translation">لقد قرأتها</target>
+      </trans-unit>
+      <trans-unit id="board.confirmSaved">
+        <source>Marked as read</source>
+        <target state="needs-review-translation">تم وضع علامة مقروءة</target>
+      </trans-unit>
+      <trans-unit id="board.confirmed">
+        <source>You have read it</source>
+        <target state="needs-review-translation">لقد قرأت هذه الملاحظة</target>
+      </trans-unit>
+      <trans-unit id="board.edit">
+        <source>Edit</source>
+        <target state="needs-review-translation">تعديل</target>
+      </trans-unit>
+      <trans-unit id="board.editTitle">
+        <source>Edit note</source>
+        <target state="needs-review-translation">تعديل الملاحظة</target>
+      </trans-unit>
+      <trans-unit id="board.empty">
+        <source>No notes on the board</source>
+        <target state="needs-review-translation">لا توجد ملاحظات على اللوحة</target>
+      </trans-unit>
+      <trans-unit id="board.emptyDescription">
+        <source>New notes will be here.</source>
+        <target state="needs-review-translation">ستظهر الملاحظات الجديدة هنا.</target>
+      </trans-unit>
+      <trans-unit id="board.form.allAnimals">
+        <source>All</source>
+        <target state="needs-review-translation">الكل</target>
+      </trans-unit>
+      <trans-unit id="board.form.animal">
+        <source>Animal</source>
+        <target state="needs-review-translation">حيوان</target>
+      </trans-unit>
+      <trans-unit id="board.form.animalInfo">
+        <source>A note disappears later. Write bites, allergies and quarantine in the profile of {name}.</source>
+        <target state="needs-review-translation">ستختفي الملاحظة لاحقًا. اكتب العض والحساسية والحجر الصحي في ملف {name}.</target>
+      </trans-unit>
+      <trans-unit id="board.form.audience">
+        <source>Who sees it</source>
+        <target state="needs-review-translation">من يراها</target>
+      </trans-unit>
+      <trans-unit id="board.form.audienceError">
+        <source>Choose at least one group.</source>
+        <target state="needs-review-translation">اختر مجموعة واحدة على الأقل.</target>
+      </trans-unit>
+      <trans-unit id="board.form.chooseAnimal">
+        <source>Choose an animal</source>
+        <target state="needs-review-translation">اختر حيوانًا</target>
+      </trans-unit>
+      <trans-unit id="board.form.dateError">
+        <source>Choose today or a later date.</source>
+        <target state="needs-review-translation">اختر تاريخ اليوم أو تاريخًا لاحقًا.</target>
+      </trans-unit>
+      <trans-unit id="board.form.importantHint">
+        <source>Stays at the top until people read it.</source>
+        <target state="needs-review-translation">تبقى في الأعلى حتى يقرأها الناس.</target>
+      </trans-unit>
+      <trans-unit id="board.form.reset">
+        <source>Form reset</source>
+        <target state="needs-review-translation">تمت إعادة ضبط النموذج</target>
+      </trans-unit>
+      <trans-unit id="board.form.text">
+        <source>What do other people need to know?</source>
+        <target state="needs-review-translation">ما الذي يحتاج الآخرون إلى معرفته؟</target>
+      </trans-unit>
+      <trans-unit id="board.form.until">
+        <source>Show until</source>
+        <target state="needs-review-translation">العرض حتى</target>
+      </trans-unit>
+      <trans-unit id="board.form.until.date">
+        <source>Date</source>
+        <target state="needs-review-translation">تاريخ</target>
+      </trans-unit>
+      <trans-unit id="board.form.until.oneWeek">
+        <source>1 week</source>
+        <target state="needs-review-translation">أسبوع واحد</target>
+      </trans-unit>
+      <trans-unit id="board.form.until.tomorrow">
+        <source>Tomorrow</source>
+        <target state="needs-review-translation">غدًا</target>
+      </trans-unit>
+      <trans-unit id="board.form.until.twoWeeks">
+        <source>2 weeks</source>
+        <target state="needs-review-translation">أسبوعان</target>
+      </trans-unit>
+      <trans-unit id="board.important">
+        <source>Important</source>
+        <target state="needs-review-translation">مهم</target>
+      </trans-unit>
+      <trans-unit id="board.new">
+        <source>New note</source>
+        <target state="needs-review-translation">ملاحظة جديدة</target>
+      </trans-unit>
+      <trans-unit id="board.notFound">
+        <source>No notes found</source>
+        <target state="needs-review-translation">لم يتم العثور على ملاحظات</target>
+      </trans-unit>
+      <trans-unit id="board.notSaved">
+        <source>The change was not saved. Check the internet connection.</source>
+        <target state="needs-review-translation">لم يتم حفظ التغيير. تحقق من الاتصال بالإنترنت.</target>
+      </trans-unit>
+      <trans-unit id="board.readBy">
+        <source>{count, plural, =0 {Nobody has read it yet} one {Read by #} other {Read by #}}</source>
+        <target state="needs-review-translation">{count, plural, =0 {لم يقرأها أحد بعد} zero {لم يقرأها أحد بعد} one {قرأها شخص واحد} two {قرأها شخصان} few {قرأها # أشخاص} many {قرأها # شخصًا} other {قرأها # شخص}}</target>
+      </trans-unit>
+      <trans-unit id="board.remove">
+        <source>Remove from the board</source>
+        <target state="needs-review-translation">إزالة من اللوحة</target>
+      </trans-unit>
+      <trans-unit id="board.removed">
+        <source>Note removed</source>
+        <target state="needs-review-translation">تمت إزالة الملاحظة</target>
+      </trans-unit>
+      <trans-unit id="board.search">
+        <source>Search</source>
+        <target state="needs-review-translation">بحث</target>
+      </trans-unit>
+      <trans-unit id="board.seenAll">
+        <source>You have seen all notes</source>
+        <target state="needs-review-translation">لقد رأيت كل الملاحظات</target>
+      </trans-unit>
+      <trans-unit id="board.seenBelow">
+        <source>You have seen the notes below</source>
+        <target state="needs-review-translation">لقد رأيت الملاحظات أدناه</target>
+      </trans-unit>
+      <trans-unit id="board.show">
+        <source>Show</source>
+        <target state="needs-review-translation">عرض</target>
+      </trans-unit>
+      <trans-unit id="board.show.important">
+        <source>Important</source>
+        <target state="needs-review-translation">مهمة</target>
+      </trans-unit>
+      <trans-unit id="board.show.mine">
+        <source>My notes</source>
+        <target state="needs-review-translation">ملاحظاتي</target>
+      </trans-unit>
+      <trans-unit id="board.show.unread">
+        <source>Not read</source>
+        <target state="needs-review-translation">غير مقروءة</target>
+      </trans-unit>
+      <trans-unit id="board.showNotes">
+        <source>{count, plural, one {Show # note} other {Show # notes}}</source>
+        <target state="needs-review-translation">{count, plural, zero {عرض الملاحظات} one {عرض ملاحظة واحدة} two {عرض ملاحظتين} few {عرض # ملاحظات} many {عرض # ملاحظة} other {عرض # ملاحظة}}</target>
+      </trans-unit>
+      <trans-unit id="board.tellStaff">
+        <source>Did you notice something? Tell a staff member.</source>
+        <target state="needs-review-translation">هل لاحظت شيئًا؟ أخبر أحد الموظفين.</target>
+      </trans-unit>
+      <trans-unit id="board.until">
+        <source>Until {date}</source>
+        <target state="needs-review-translation">حتى {date}</target>
+      </trans-unit>
+      <trans-unit id="board.volunteersSee">
+        <source>Volunteers see it</source>
+        <target state="needs-review-translation">يراها المتطوعون</target>
+      </trans-unit>
+      <trans-unit id="board.when">
+        <source>When</source>
+        <target state="needs-review-translation">متى</target>
+      </trans-unit>
+      <trans-unit id="board.when.current">
+        <source>On the board now</source>
+        <target state="needs-review-translation">على اللوحة الآن</target>
+      </trans-unit>
+      <trans-unit id="board.when.past">
+        <source>Past notes</source>
+        <target state="needs-review-translation">ملاحظات سابقة</target>
+      </trans-unit>
       <trans-unit id="colorMode.label">
         <source>Color mode</source>
         <target state="needs-review-translation">وضع الألوان</target>
@@ -177,6 +385,10 @@
       <trans-unit id="comingSoon.description">
         <source>Coming soon. This part of the app is not ready yet.</source>
         <target state="needs-review-translation">قريبًا. هذا الجزء من التطبيق ليس جاهزًا بعد.</target>
+      </trans-unit>
+      <trans-unit id="day.today">
+        <source>Today</source>
+        <target state="needs-review-translation">اليوم</target>
       </trans-unit>
       <trans-unit id="demo.title">
         <source>Demo</source>

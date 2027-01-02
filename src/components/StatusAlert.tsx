@@ -27,9 +27,12 @@ export type Status = keyof typeof statuses
 /** A message in the page: a bright block with an icon and a calm text area. */
 export function StatusAlert({
   status,
+  isCompact = false,
   children,
 }: {
   status: Status
+  /** A smaller block for a hint inside a form. */
+  isCompact?: boolean
   children: ReactNode
 }) {
   const { colorPalette, Icon } = statuses[status]
@@ -42,16 +45,21 @@ export function StatusAlert({
       overflow="hidden"
     >
       <Alert.Indicator
-        width="12"
+        width={isCompact ? '9' : '12'}
         height="auto"
         bg="colorPalette.solid"
         color="colorPalette.contrast"
-        _icon={{ boxSize: '5' }}
+        _icon={{ boxSize: isCompact ? '4' : '5' }}
       >
         <Icon />
       </Alert.Indicator>
-      <Alert.Content p="4" justifyContent="center">
-        <Alert.Title>{children}</Alert.Title>
+      <Alert.Content p={isCompact ? '2.5' : '4'} justifyContent="center">
+        <Alert.Title
+          textStyle={isCompact ? 'sm' : undefined}
+          fontWeight={isCompact ? 'normal' : undefined}
+        >
+          {children}
+        </Alert.Title>
       </Alert.Content>
     </Alert.Root>
   )

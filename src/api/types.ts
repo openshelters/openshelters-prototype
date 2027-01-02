@@ -115,18 +115,41 @@ export type WatchedAnimal = {
     }
 )
 
-/** A note from the board. It is about an animal or about a place. */
+/** The groups of people who can see a note: the text `board.audience.<name>`. */
+export const noteAudiences = [
+  'staff',
+  'managers',
+  'veterinarians',
+  'volunteers',
+] as const
+export type NoteAudience = (typeof noteAudiences)[number]
+
+/** A note on the board. */
 export type BoardNote = {
   id: string
+  /** As a person typed it. */
   text: string
+  /** null: a general note. */
+  animal: Animal | null
+  /** People confirm that they have read it. */
+  isImportant: boolean
+  /** Date and time in the ISO format. Later, it is one of the past notes. */
+  showUntil: string
+  audience: NoteAudience[]
   /** Date and time in the ISO format. */
   createdAt: string
   author: Person
-} & (
-  | { animal: Animal }
-  /** The type of work in this place gives the note its icon. */
-  | { animal: null; place: string; taskType: TaskType }
-)
+  /** The people who confirmed that they have read it. Only for an important note. */
+  readBy: Person[]
+  /** Other people added it after the last visit of the user to the board. */
+  isNew: boolean
+}
+
+/** What a person types and chooses. The server adds the rest. */
+export type NewBoardNote = Pick<
+  BoardNote,
+  'text' | 'isImportant' | 'showUntil' | 'audience'
+> & { animalId: string | null }
 
 /** A person who works in the shelter now. */
 export type ShiftMember = {

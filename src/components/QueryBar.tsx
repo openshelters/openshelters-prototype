@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useRef, type ReactNode } from 'react'
 import {
   Box,
   Button,
@@ -23,6 +23,8 @@ export function QueryBar({
   filterCount,
   onOpenFilters,
   isInHeader = false,
+  isFilterOnPhoneOnly = false,
+  action,
 }: {
   /** What the search looks for, for example "Name or cage". */
   label: string
@@ -33,6 +35,10 @@ export function QueryBar({
   onOpenFilters: () => void
   /** On a larger screen, it is next to the title: the header sets its place. */
   isInHeader?: boolean
+  /** On a larger screen, the page shows its filters above the list. */
+  isFilterOnPhoneOnly?: boolean
+  /** The main button of the list, for example "New note". */
+  action?: ReactNode
 }) {
   const { t } = useTranslation()
   const inputRef = useRef<HTMLInputElement>(null)
@@ -53,9 +59,11 @@ export function QueryBar({
       {/* As high as the bar on a phone, and 0 on a larger screen, where the bar
           is at the top: the toasts need this height. */}
       <Box ref={queryBarRef} hideFrom="md" position="absolute" insetY="0" />
-      <Flex gap="2">
+      {/* With long words, `action` is in its own line and as wide as the bar. */}
+      <Flex gap="2" wrap={action ? 'wrap' : undefined}>
         <InputGroup
-          flex="1"
+          flex={action ? '100 1 7rem' : '1'}
+          width="auto"
           maxW={{ md: isInHeader ? 'none' : 'md' }}
           startElement={<Search size="18" />}
           endElementProps={{ px: '0' }}
@@ -99,6 +107,7 @@ export function QueryBar({
           variant={filterCount > 0 ? 'solid' : 'outline'}
           size={{ base: 'lg', md: 'md', _pointerCoarse: 'lg' }}
           px="4"
+          hideFrom={isFilterOnPhoneOnly ? 'md' : undefined}
           // A long word uses two lines and leaves half of the bar for the text.
           maxW="50%"
           height="auto"
@@ -111,6 +120,7 @@ export function QueryBar({
             ? t('filter.active', { count: filterCount })
             : t('filter.title')}
         </Button>
+        {action}
       </Flex>
     </Box>
   )

@@ -1,7 +1,7 @@
 import { animals } from '@/api/fixtures/animals'
 import { daysAgo } from '@/api/fixtures/history'
 import { people } from '@/api/fixtures/people'
-import type { Animal, BoardNote, ShiftMember, WatchedAnimal } from '@/api/types'
+import type { Animal, ShiftMember, WatchedAnimal } from '@/api/types'
 
 // The data of the home screen of the staff.
 
@@ -48,32 +48,6 @@ export const watchedAnimals: WatchedAnimal[] = [
     animal: animal('kiwi'),
     reason: 'new',
     text: `Arrived on ${weekday(daysAgo(2, '14:45'))}. Needs a quiet place.`,
-  },
-]
-
-export const boardNotes: BoardNote[] = [
-  {
-    id: 'note-max',
-    animal: animal('max'),
-    text: 'He pulls hard on the leash. Walk him with two people.',
-    createdAt: daysAgo(1, '20:40'),
-    author: people.olha,
-  },
-  {
-    id: 'note-laundry',
-    animal: null,
-    place: 'Laundry room',
-    taskType: 'laundry',
-    text: 'The washing machine does not work. The repair is on Monday.',
-    createdAt: daysAgo(1, '21:05'),
-    author: people.daniel,
-  },
-  {
-    id: 'note-milo',
-    animal: animal('milo'),
-    text: 'He stayed in his box all evening. Please check his water.',
-    createdAt: daysAgo(1, '21:30'),
-    author: people.olha,
   },
 ]
 
