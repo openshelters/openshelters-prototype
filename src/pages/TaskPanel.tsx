@@ -11,13 +11,14 @@ import {
   Stack,
   Text,
 } from '@chakra-ui/react'
-import { Check, HandHeart } from 'lucide-react'
+import { Check, HandHeart, LifeBuoy } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
-import type { Animal, Person, Task } from '@/api/types'
+import type { Animal, HelpArticle, Person, Task } from '@/api/types'
 import { SafetyWarnings } from '@/components/SafetyWarnings'
 import { useFormat } from '@/i18n/format'
 import { AnimalPhoto } from '@/pages/AnimalPhoto'
+import { getShortAnswer, getTaskHelpPath } from '@/pages/helpArticles'
 import { TaskAlertLabel } from '@/pages/TaskAlertLabel'
 import { TaskResultLabel } from '@/pages/TaskResultLabel'
 import { taskButtonStyle } from '@/pages/taskButtonStyle'
@@ -35,6 +36,7 @@ export function TaskPanel({
   tasks,
   user,
   now,
+  articles,
   onSelect,
 }: {
   task: Task
@@ -42,6 +44,8 @@ export function TaskPanel({
   tasks: Task[]
   user: Person
   now: Date
+  /** The help for this task. */
+  articles: HelpArticle[]
   onSelect: (taskId: string) => void
 }) {
   const { t } = useTranslation()
@@ -176,6 +180,9 @@ export function TaskPanel({
             </Text>
           </Section>
         )}
+        {articles.length > 0 && (
+          <TaskHelp articles={articles} taskId={task.id} />
+        )}
         {result?.comment && (
           <Text
             dir="auto"
@@ -274,6 +281,61 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
       </Heading>
       {children}
     </Stack>
+  )
+}
+
+/** The questions about this kind of work, each with its short answer. */
+function TaskHelp({
+  articles,
+  taskId,
+}: {
+  articles: HelpArticle[]
+  taskId: string
+}) {
+  const { t } = useTranslation()
+  return (
+    <Box
+      as="section"
+      // A box that cuts its content would become low when the panel is full.
+      flexShrink="0"
+      borderWidth="1px"
+      rounded="l3"
+      overflow="hidden"
+    >
+      <HStack gap="2" px="4" py="3">
+        <Box asChild flexShrink="0">
+          <LifeBuoy size="18" />
+        </Box>
+        <Heading as="h3" size="md">
+          {t('task.help')}
+        </Heading>
+      </HStack>
+      <Box as="ul" listStyleType="none">
+        {articles.map((article) => (
+          <Box as="li" key={article.id} borderTopWidth="1px">
+            <Box
+              asChild
+              display="block"
+              px="4"
+              py="3"
+              overflowWrap="anywhere"
+              _hover={{ bg: 'bg.subtle' }}
+              focusVisibleRing="inside"
+            >
+              {/* The article opens in this panel: the list does not move. */}
+              <Link to={getTaskHelpPath(article.id, taskId)} preventScrollReset>
+                <Text fontWeight="medium" textDecoration="underline">
+                  <bdi>{article.title}</bdi>
+                </Text>
+                <Text color="fg.muted" textStyle="sm" mt="0.5">
+                  <bdi>{getShortAnswer(article)}</bdi>
+                </Text>
+              </Link>
+            </Box>
+          </Box>
+        ))}
+      </Box>
+    </Box>
   )
 }
 

@@ -1,5 +1,14 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { Box, Button, Flex, Heading, HStack, Span } from '@chakra-ui/react'
+import {
+  Box,
+  Button,
+  Flex,
+  Heading,
+  HStack,
+  Span,
+  type BoxProps,
+  type ButtonProps,
+} from '@chakra-ui/react'
 import { ArrowLeft, Ellipsis } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { actionBarRef } from '@/components/barHeight'
@@ -8,7 +17,13 @@ import { useGoBack } from '@/shell/useGoBack'
 
 type Actions = {
   onBack: () => void
-  mainAction?: { label: string; onClick: () => void }
+  /** The name of Back, when it is important to know where it leads. */
+  backLabel?: string
+  /** `href`: for an address outside the app, for example a phone number. */
+  mainAction?: { label: string; icon?: ReactNode } & (
+    | { onClick: () => void; href?: undefined }
+    | { href: string; onClick?: undefined }
+  )
   onOpenMore?: () => void
 }
 
@@ -22,8 +37,10 @@ export function NestedScreen({
   facts,
   warningIcons,
   parentPath,
+  backLabel,
   mainAction,
   onOpenMore,
+  maxW = '3xl',
   children,
 }: Omit<Actions, 'onBack'> & {
   title: string
@@ -33,9 +50,16 @@ export function NestedScreen({
   warningIcons?: ReactNode
   /** The section that Back opens after a direct link. */
   parentPath: string
+  /** The width of the content. */
+  maxW?: BoxProps['maxW']
   children: ReactNode
 }) {
-  const actions = { onBack: useGoBack(parentPath), mainAction, onOpenMore }
+  const actions = {
+    onBack: useGoBack(parentPath),
+    backLabel,
+    mainAction,
+    onOpenMore,
+  }
   const { endOfTitleRef, isTitleHidden } = useIsTitleHidden()
   return (
     <Flex direction="column" flex="1" minW="0">
@@ -55,7 +79,7 @@ export function NestedScreen({
       <Box
         flex="1"
         width="full"
-        maxW="3xl"
+        maxW={maxW}
         px="4"
         pt={{ base: '4', md: '2' }}
         pb="6"
@@ -63,7 +87,7 @@ export function NestedScreen({
         <Box as="header" mb="6">
           <Box position="relative">
             <Heading as="h1" size="2xl" overflowWrap="anywhere">
-              {title}
+              <bdi>{title}</bdi>
             </Heading>
             {/* On a larger screen, the bar covers the title a little earlier. */}
             <Box
@@ -102,11 +126,12 @@ function useIsTitleHidden() {
 /**
  * The line at the top. On a phone it has no controls, so it exists only after a
  * scroll (`children`), above the content: the content does not move. The panel of a
- * desktop is narrow, so Back and More have no text there: the title and the
- * warnings must stay visible.
+ * desktop is narrow, so Back and More have no text there, except `backLabel`: the
+ * title and the warnings must stay visible.
  */
 function HeaderBar({
   onBack,
+  backLabel,
   mainAction,
   onOpenMore,
   children,
@@ -134,28 +159,25 @@ function HeaderBar({
           variant="ghost"
           size={size}
           hideBelow="md"
-          aria-label={t('action.back')}
-          title={t('action.back')}
+          aria-label={backLabel ?? t('action.back')}
+          title={backLabel ?? t('action.back')}
           onClick={onBack}
         >
           <BackIcon />
-          <Span hideFrom="xl">{t('action.back')}</Span>
+          <Span hideFrom={backLabel ? undefined : 'xl'}>
+            {backLabel ?? t('action.back')}
+          </Span>
         </Button>
         {children}
         <HStack ms="auto" minW="0" hideBelow="md">
           {mainAction && (
-            <Button
+            <MainButton
+              action={mainAction}
               size={size}
-              minW="0"
               flexShrink="1"
-              height="auto"
               minH={{ base: '10', _pointerCoarse: '11' }}
               py="1"
-              whiteSpace="normal"
-              onClick={mainAction.onClick}
-            >
-              {mainAction.label}
-            </Button>
+            />
           )}
           {onOpenMore && (
             <Button
@@ -180,8 +202,10 @@ function HeaderBar({
  * Phone: the bar that takes the place of the bottom bar (AppShell.tsx). All
  * buttons have the same height, and the main button uses the free width.
  */
-function ActionBar({ onBack, mainAction, onOpenMore }: Actions) {
+function ActionBar({ onBack, backLabel, mainAction, onOpenMore }: Actions) {
   const { t } = useTranslation()
+  // A small Back alone would look lost in the bar.
+  const isBackWide = backLabel && !mainAction && !onOpenMore
   return (
     <Flex
       ref={actionBarRef}
@@ -197,22 +221,33 @@ function ActionBar({ onBack, mainAction, onOpenMore }: Actions) {
       bg="bg"
       borderTopWidth="1px"
     >
-      <NavItemButton {...sideButton} aria-haspopup={undefined} onClick={onBack}>
-        <BackIcon />
-        {t('action.back')}
-      </NavItemButton>
-      {mainAction && (
+      {isBackWide ? (
         <Button
+          variant="outline"
           flex="1"
           minW="0"
           height="auto"
+          minH="12"
           py="2"
           textStyle="md"
           whiteSpace="normal"
-          onClick={mainAction.onClick}
+          onClick={onBack}
         >
-          {mainAction.label}
+          <BackIcon />
+          {backLabel}
         </Button>
+      ) : (
+        <NavItemButton
+          {...sideButton}
+          aria-haspopup={undefined}
+          onClick={onBack}
+        >
+          <BackIcon />
+          {t('action.back')}
+        </NavItemButton>
+      )}
+      {mainAction && (
+        <MainButton action={mainAction} flex="1" py="2" textStyle="md" />
       )}
       {onOpenMore && (
         <NavItemButton {...sideButton} ms="auto" onClick={onOpenMore}>
@@ -221,6 +256,30 @@ function ActionBar({ onBack, mainAction, onOpenMore }: Actions) {
         </NavItemButton>
       )}
     </Flex>
+  )
+}
+
+function MainButton({
+  action: { label, icon, href, onClick },
+  ...props
+}: { action: NonNullable<Actions['mainAction']> } & ButtonProps) {
+  const content = (
+    <>
+      {icon}
+      {label}
+    </>
+  )
+  return (
+    <Button
+      minW="0"
+      height="auto"
+      whiteSpace="normal"
+      onClick={onClick}
+      asChild={href !== undefined}
+      {...props}
+    >
+      {href === undefined ? content : <a href={href}>{content}</a>}
+    </Button>
   )
 }
 

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Flex } from '@chakra-ui/react'
+import { Flex, type FlexProps } from '@chakra-ui/react'
 import { useLocation, useOutlet } from 'react-router'
 
 /**
@@ -10,6 +10,7 @@ import { useLocation, useOutlet } from 'react-router'
 export function ListDetail({
   children,
   emptyDetail,
+  listWidth,
 }: {
   children: ReactNode
   /**
@@ -17,6 +18,11 @@ export function ListDetail({
    * list does not change its width when the user selects an item.
    */
   emptyDetail?: ReactNode
+  /**
+   * For a desktop, when the nested screen needs more space than the list. Without
+   * it, both have the same width.
+   */
+  listWidth?: FlexProps['width']
 }) {
   const detail = useOutlet()
   const { pathname } = useLocation()
@@ -25,7 +31,8 @@ export function ListDetail({
       {/* Hidden, not removed: the list keeps its search and filters. */}
       <Flex
         direction="column"
-        flex="1"
+        flex={{ base: '1', xl: listWidth ? 'none' : '1' }}
+        width={listWidth}
         minW="0"
         hideBelow={detail ? 'xl' : undefined}
         // It scrolls on its own: it stays where it is when an item opens.

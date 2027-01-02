@@ -11,7 +11,7 @@ import {
 } from '@chakra-ui/react'
 import { useTranslation } from 'react-i18next'
 
-/** A block of the home screen. */
+/** A block of the home screen and of Help. */
 export function HomeCard(props: FlexProps) {
   return (
     <Flex
@@ -28,8 +28,12 @@ export function HomeCard(props: FlexProps) {
   )
 }
 
-/** A block with a title and rows. Without rows, it says so in one sentence. */
+/**
+ * A block with a title and rows (CardRow.tsx). Without rows, it says so in one
+ * sentence.
+ */
 export function HomeListCard<Item>({
+  icon,
   title,
   count,
   items,
@@ -38,12 +42,15 @@ export function HomeListCard<Item>({
   columns,
   children,
 }: {
+  /** At the start of the title. */
+  icon?: ReactNode
   title: string
-  /** When it is not the number of the rows. */
-  count?: number
+  /** When it is not the number of the rows. null: the title has no number. */
+  count?: number | null
   /** undefined while the data loads. */
   items: Item[] | undefined
-  emptyText: string
+  /** Not needed for a block that is hidden when it is empty. */
+  emptyText?: string
   /** A link at the end of the title. */
   action?: ReactNode
   /** The number of columns on each size of the screen. */
@@ -64,11 +71,17 @@ export function HomeListCard<Item>({
         px={{ base: '4', md: '5' }}
         py="1"
       >
-        <Heading as="h2" id={titleId} size="md" py="2">
-          {items
-            ? t('filter.option', { name: title, count: count ?? items.length })
-            : title}
-        </Heading>
+        <HStack gap="3" minW="0">
+          {icon}
+          <Heading as="h2" id={titleId} size="md" py="2">
+            {items && count !== null
+              ? t('filter.option', {
+                  name: title,
+                  count: count ?? items.length,
+                })
+              : title}
+          </Heading>
+        </HStack>
         {action}
       </HStack>
       {!items && (

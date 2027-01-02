@@ -12,7 +12,7 @@ import { useTranslation } from 'react-i18next'
 import { queryBarRef } from '@/components/barHeight'
 
 /**
- * The search field and the Filter button of a list, for a child of ListDetail.
+ * The search field of a list and its Filter button, for a child of ListDetail.
  * On a phone it is above the bottom bar, near the thumb; on a larger screen it
  * is above the list. docs/ui_rules.md → Phone ergonomics.
  */
@@ -20,7 +20,7 @@ export function QueryBar({
   label,
   search,
   onSearch,
-  filterCount,
+  filterCount = 0,
   onOpenFilters,
   isInHeader = false,
 }: {
@@ -29,8 +29,9 @@ export function QueryBar({
   search: string
   onSearch: (search: string) => void
   /** The number of active filters. */
-  filterCount: number
-  onOpenFilters: () => void
+  filterCount?: number
+  /** Without it, the list has no filters and no button. */
+  onOpenFilters?: () => void
   /** On a larger screen, it is next to the title: the header sets its place. */
   isInHeader?: boolean
 }) {
@@ -47,7 +48,8 @@ export function QueryBar({
       zIndex="docked"
       px={{ base: '4', md: isInHeader ? '0' : '4' }}
       py={{ base: '2', md: isInHeader ? '0' : '3' }}
-      bg="bg"
+      // The header has its own colour.
+      bg={{ base: 'bg', md: isInHeader ? 'transparent' : 'bg' }}
       borderTopWidth={{ base: '1px', md: '0' }}
     >
       {/* As high as the bar on a phone, and 0 on a larger screen, where the bar
@@ -95,22 +97,24 @@ export function QueryBar({
             }}
           />
         </InputGroup>
-        <Button
-          variant={filterCount > 0 ? 'solid' : 'outline'}
-          size={{ base: 'lg', md: 'md', _pointerCoarse: 'lg' }}
-          px="4"
-          // A long word uses two lines and leaves half of the bar for the text.
-          maxW="50%"
-          height="auto"
-          whiteSpace="normal"
-          aria-haspopup="dialog"
-          onClick={onOpenFilters}
-        >
-          <ListFilter />
-          {filterCount > 0
-            ? t('filter.active', { count: filterCount })
-            : t('filter.title')}
-        </Button>
+        {onOpenFilters && (
+          <Button
+            variant={filterCount > 0 ? 'solid' : 'outline'}
+            size={{ base: 'lg', md: 'md', _pointerCoarse: 'lg' }}
+            px="4"
+            // A long word uses two lines and leaves half of the bar for the text.
+            maxW="50%"
+            height="auto"
+            whiteSpace="normal"
+            aria-haspopup="dialog"
+            onClick={onOpenFilters}
+          >
+            <ListFilter />
+            {filterCount > 0
+              ? t('filter.active', { count: filterCount })
+              : t('filter.title')}
+          </Button>
+        )}
       </Flex>
     </Box>
   )

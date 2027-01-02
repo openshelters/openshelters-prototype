@@ -12,13 +12,21 @@ import {
   Text,
   type SystemStyleObject,
 } from '@chakra-ui/react'
-import { Check, HandHeart, IdCard, MapPin, UserRound } from 'lucide-react'
+import {
+  Check,
+  HandHeart,
+  IdCard,
+  LifeBuoy,
+  MapPin,
+  UserRound,
+} from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
-import type { Animal, Person, Task } from '@/api/types'
+import type { Animal, HelpArticle, Person, Task } from '@/api/types'
 import { SafetyWarnings } from '@/components/SafetyWarnings'
 import { useFormat } from '@/i18n/format'
 import { AnimalPhoto } from '@/pages/AnimalPhoto'
+import { getTaskHelpPath } from '@/pages/helpArticles'
 import { TaskAlertLabel } from '@/pages/TaskAlertLabel'
 import { TaskResultLabel } from '@/pages/TaskResultLabel'
 import { taskButtonStyle } from '@/pages/taskButtonStyle'
@@ -127,6 +135,7 @@ export function TaskCard({
   isSelected = false,
   onSelect,
   hasSheets = true,
+  articles,
 }: {
   task: Task
   user: Person
@@ -138,6 +147,8 @@ export function TaskCard({
   onSelect?: () => void
   /** false: another component on the page has the sheets of this task. */
   hasSheets?: boolean
+  /** The help for the task: a link to each article under the instructions. */
+  articles: HelpArticle[]
 }) {
   const { t } = useTranslation()
   const { formatTime } = useFormat()
@@ -394,13 +405,27 @@ export function TaskCard({
         <Box data-main gridArea="main" minW="0">
           {main}
         </Box>
-        {text && (
+        {(text || articles.length > 0) && (
           // The text can have another direction than the card, so the space
           // around it belongs to the box.
           <Box data-text gridArea="text" minW="0">
-            <Text dir="auto" whiteSpace="pre-wrap" overflowWrap="anywhere">
-              {text}
-            </Text>
+            {text && (
+              <Text dir="auto" whiteSpace="pre-wrap" overflowWrap="anywhere">
+                {text}
+              </Text>
+            )}
+            {articles.length > 0 && (
+              // The links are high for a finger. The empty part above and below
+              // their text is also the space around them.
+              <Box
+                mt={text ? { md: '1', _pointerCoarse: '0' } : linkMargin}
+                mb={linkMargin}
+              >
+                {articles.map((article) => (
+                  <ArticleLink key={article.id} article={article} taskId={id} />
+                ))}
+              </Box>
+            )}
           </Box>
         )}
         <Box data-foot gridArea="foot">
@@ -436,6 +461,36 @@ function AnimalLink({ animal: { id, name } }: { animal: Animal }) {
         <bdi>{name}</bdi>
       </Link>
     </Span>
+  )
+}
+
+const linkMargin = { base: '-2.5', md: '-1', _pointerCoarse: '-2.5' }
+
+function ArticleLink({
+  article: { id, title },
+  taskId,
+}: {
+  article: HelpArticle
+  taskId: string
+}) {
+  return (
+    <HStack
+      asChild
+      gap="2"
+      width="fit-content"
+      minH={{ base: '11', md: '8', _pointerCoarse: '11' }}
+      rounded="l2"
+      focusVisibleRing="outside"
+    >
+      <Link to={getTaskHelpPath(id, taskId)}>
+        <Box asChild flexShrink="0" color="fg.muted">
+          <LifeBuoy size="18" />
+        </Box>
+        <Span textDecoration="underline" overflowWrap="anywhere">
+          <bdi>{title}</bdi>
+        </Span>
+      </Link>
+    </HStack>
   )
 }
 

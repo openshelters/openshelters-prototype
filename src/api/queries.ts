@@ -6,6 +6,8 @@ import {
   getBoardNotes,
   getBranches,
   getCurrentUser,
+  getHelpArticles,
+  getHelpCategories,
   getHistory,
   getShift,
   getTasks,
@@ -51,6 +53,12 @@ export const useBoardNotes = () =>
 
 export const useShift = () =>
   useQuery({ queryKey: ['shift'], queryFn: getShift })
+
+export const useHelpCategories = () =>
+  useQuery({ queryKey: ['helpCategories'], queryFn: getHelpCategories })
+
+export const useHelpArticles = () =>
+  useQuery({ queryKey: ['helpArticles'], queryFn: getHelpArticles })
 
 const historyKey = (animalId: string) => ['animals', animalId, 'history']
 

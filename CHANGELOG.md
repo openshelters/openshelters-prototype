@@ -7,6 +7,7 @@
 - Alerts for the time of a task: overdue, urgent and late. Red is only for important tasks, for example a medicine.
 - The tasks are in groups: urgent, yours, free, taken by others and finished. A new card for each task uses the space better, on a tablet and a desktop with a large photo. A desktop also shows the selected task in a side panel.
 - Home screen for staff, their new start page: a summary of the tasks, the next tasks of the user, animals to watch, notes from the board and the people on shift.
+- Help: short answers to questions about the work, with a search, and what to do when something goes wrong. A task links to its answers, and an answer shows whom to call.
 - Demo panel: an example of a notification of the system. A tap on it opens the task.
 
 ## Milestone 1: 2026-12-30

@@ -12,6 +12,8 @@ const routes = [
   { name: 'intake', path: '/intake' },
   { name: 'board', path: '/board' },
   { name: 'help', path: '/help' },
+  { name: 'help-article', path: '/help/pull' },
+  { name: 'task-help-article', path: '/tasks/walk-max/help/pull' },
   { name: 'not-found', path: '/no-such-page' },
 ]
 

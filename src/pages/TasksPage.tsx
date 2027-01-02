@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { Fragment, useEffect, useState, type ReactNode } from 'react'
 import {
   Box,
   Collapsible,
@@ -13,9 +13,9 @@ import {
 } from '@chakra-ui/react'
 import { ChevronDown } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { useLocation } from 'react-router'
-import { useCurrentUser, useTasks } from '@/api/queries'
-import type { Task } from '@/api/types'
+import { useLocation, useNavigate, useOutlet, useParams } from 'react-router'
+import { useCurrentUser, useHelpArticles, useTasks } from '@/api/queries'
+import type { HelpArticle, Task } from '@/api/types'
 import { FilterGroup } from '@/components/FilterGroup'
 import { FilterSheet } from '@/components/FilterSheet'
 import { NothingFound } from '@/components/NothingFound'
@@ -37,10 +37,13 @@ import { countTasks, type TaskCounts } from '@/pages/taskCounts'
 import { getGroup, taskGroups, type TaskGroup } from '@/pages/taskGroups'
 import { TaskPanel } from '@/pages/TaskPanel'
 import { useRole } from '@/shell/role'
+import { sections } from '@/shell/sections'
 
 /**
  * The tasks that the user can see today, in groups. In a group, they are in the
- * order of their time. A desktop also has a panel with the selected task.
+ * order of their time. A desktop also has a panel with the selected task. A help
+ * article of a task (a child route) takes the place of the panel; on a smaller
+ * screen, it takes the place of the list.
  */
 export function TasksPage() {
   const { t } = useTranslation()
@@ -48,18 +51,22 @@ export function TasksPage() {
   const { role } = useRole()
   const { data: user } = useCurrentUser()
   const { data: tasks } = useTasks(role)
+  const { data: articles } = useHelpArticles()
   const now = useNow()
+  const navigate = useNavigate()
+  const article = useOutlet()
+  const { taskId: articleTaskId } = useParams()
   const sheet = useSheet('filter')
   const [search, setSearch] = useHistoryState('taskSearch', '')
   const [filters, setFilters] = useHistoryState('taskFilters', noFilters)
   const [selectedId, setSelectedId] = useHistoryState<string | null>(
     'selectedTask',
-    null,
+    articleTaskId ?? null,
   )
   const isDesktop =
     useBreakpointValue({ base: false, xl: true }, { ssr: false }) === true
   // The name of an open sheet of a task ends with the id of the task (TaskCard).
-  const { state, hash, key } = useLocation()
+  const { state, hash, key, pathname } = useLocation()
   const openTaskId = String(state?.sheet).split(':')[1]
   // A notification opens /tasks#<id of the task>.
   const linkedTaskId = hash.slice(1)
@@ -72,6 +79,22 @@ export function TasksPage() {
     setSearch('')
     setFilters(noFilters)
     setSelectedId(linkedTaskId)
+  }
+  // The task of an open article is the selected one, also after Forward.
+  const [lastArticleTaskId, setLastArticleTaskId] = useState(articleTaskId)
+  if (articleTaskId !== lastArticleTaskId) {
+    setLastArticleTaskId(articleTaskId)
+    if (articleTaskId) setSelectedId(articleTaskId)
+  }
+  const selectTask = (taskId: string) => {
+    setSelectedId(taskId)
+    // The panel shows the task in place of the article. The list does not move.
+    if (article) {
+      void navigate(sections.tasks.path, {
+        replace: true,
+        preventScrollReset: true,
+      })
+    }
   }
 
   const find = (chosen: TaskFilters) =>
@@ -135,7 +158,7 @@ export function TasksPage() {
 
   // <ScrollRestoration> scrolls to the task of a notification, but only when the
   // tasks are already loaded.
-  const isLoaded = Boolean(tasks && user)
+  const isLoaded = Boolean(tasks && user && articles)
   const [wasLoadedAtStart] = useState(isLoaded)
   useEffect(() => {
     if (!isLoaded || wasLoadedAtStart || !linkedTaskId) return
@@ -161,7 +184,13 @@ export function TasksPage() {
   return (
     // On a very wide screen, the list and the panel stop to grow.
     <Flex as="main" flex="1" minW="0" maxW={{ xl: '140rem' }}>
-      <Flex direction="column" flex="1" minW="0">
+      {/* Hidden, not removed: the list keeps its search and filters. */}
+      <Flex
+        direction="column"
+        flex="1"
+        minW="0"
+        hideBelow={article ? 'xl' : undefined}
+      >
         {/* On a phone, the search is at the bottom of the page (QueryBar), so the
             title and the search have no common box. */}
         <Flex
@@ -263,6 +292,7 @@ export function TasksPage() {
             </CardList>
           )}
           {user &&
+            articles &&
             groups
               .filter(({ tasks }) => tasks.length > 0)
               .map(({ group, tasks }) => (
@@ -294,10 +324,16 @@ export function TasksPage() {
                           isLinked={task.id === linkedTaskId}
                           isSelected={isSelected}
                           onSelect={
-                            isDesktop ? () => setSelectedId(task.id) : undefined
+                            isDesktop ? () => selectTask(task.id) : undefined
                           }
-                          // The panel has the sheets of its task.
-                          hasSheets={!isSelected}
+                          // The panel has the sheets of its task and the
+                          // links to the articles.
+                          hasSheets={!isSelected || article !== null}
+                          articles={
+                            isDesktop || task.result
+                              ? []
+                              : getArticles(task, articles).slice(0, 2)
+                          }
                         />
                       )
                     })}
@@ -316,7 +352,19 @@ export function TasksPage() {
           width="clamp(20rem, 25vw, 32rem)"
           borderStartWidth="1px"
         >
-          {tasks && user && selected && (
+          {article && (
+            <Flex
+              // A new article starts at its top.
+              key={pathname}
+              flex="1"
+              minW="0"
+              alignItems="flex-start"
+              overflowY="auto"
+            >
+              {article}
+            </Flex>
+          )}
+          {!article && tasks && user && articles && selected && (
             <TaskPanel
               // The panel of another task starts at its top.
               key={selected.id}
@@ -324,11 +372,13 @@ export function TasksPage() {
               tasks={tasks}
               user={user}
               now={now}
+              articles={getArticles(selected, articles)}
               onSelect={setSelectedId}
             />
           )}
         </Flex>
       )}
+      {!isDesktop && article && <Fragment key={pathname}>{article}</Fragment>}
       <FilterSheet
         isOpen={sheet.isOpen}
         onClose={sheet.close}
@@ -362,6 +412,12 @@ export function TasksPage() {
     </Flex>
   )
 }
+
+/** The articles of a task, in the order of the task. */
+const getArticles = ({ articleIds }: Task, articles: HelpArticle[]) =>
+  articleIds.flatMap(
+    (id) => articles.find((article) => article.id === id) ?? [],
+  )
 
 function CardList({ children }: { children: ReactNode }) {
   return (
