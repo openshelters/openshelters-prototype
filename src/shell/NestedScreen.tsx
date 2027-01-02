@@ -41,6 +41,7 @@ export function NestedScreen({
   mainAction,
   onOpenMore,
   maxW = '3xl',
+  bg,
   children,
 }: Omit<Actions, 'onBack'> & {
   title: string
@@ -52,6 +53,8 @@ export function NestedScreen({
   parentPath: string
   /** The width of the content. */
   maxW?: BoxProps['maxW']
+  /** The background of the page, when it is not the usual one. */
+  bg?: BoxProps['bg']
   children: ReactNode
 }) {
   const actions = {
@@ -62,8 +65,15 @@ export function NestedScreen({
   }
   const { endOfTitleRef, isTitleHidden } = useIsTitleHidden()
   return (
-    <Flex direction="column" flex="1" minW="0">
-      <HeaderBar {...actions}>
+    <Flex
+      direction="column"
+      flex="1"
+      minW="0"
+      bg={bg}
+      // On a desktop, the panel is often higher than the content.
+      minH={bg ? { xl: '100dvh' } : undefined}
+    >
+      <HeaderBar {...actions} bg={bg}>
         {isTitleHidden && (
           // A copy of the title for the eyes only.
           <HStack aria-hidden flex="1" minW="0" animationName="fade-in">
@@ -134,8 +144,9 @@ function HeaderBar({
   backLabel,
   mainAction,
   onOpenMore,
+  bg = 'bg',
   children,
-}: Actions & { children: ReactNode }) {
+}: Actions & { bg?: BoxProps['bg']; children: ReactNode }) {
   const { t } = useTranslation()
   const size = { base: 'md', _pointerCoarse: 'lg' } as const
   return (
@@ -151,7 +162,7 @@ function HeaderBar({
         gap="2"
         minH={{ base: '12', md: '14' }}
         px={{ base: '4', md: '2' }}
-        bg="bg"
+        bg={bg}
         borderBottomWidth="1px"
         borderColor={children ? 'border' : 'transparent'}
       >

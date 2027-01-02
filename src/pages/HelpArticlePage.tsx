@@ -22,13 +22,14 @@ import {
 } from '@/api/queries'
 import type { HelpArticle, ShiftMember, Task } from '@/api/types'
 import { SafetyWarnings } from '@/components/SafetyWarnings'
-import { useFormat } from '@/i18n/format'
+import { isolateNumeric, useFormat } from '@/i18n/format'
 import {
   getHelpPath,
   getSimilarArticles,
   getTaskHelpPath,
 } from '@/pages/helpArticles'
 import { HelpMarkdown } from '@/pages/HelpMarkdown'
+import { helpPageColor } from '@/pages/helpPageColor'
 import { HelpQuestionCard } from '@/pages/HelpQuestionCard'
 import { HomeCard } from '@/pages/HomeCard'
 import { TaskPicture } from '@/pages/TaskPicture'
@@ -68,7 +69,12 @@ export function HelpArticlePage() {
 
   if (!articles || !categories || !shift || !tasks) {
     return (
-      <Center flex="1" minH="70dvh" aria-busy>
+      <Center
+        flex="1"
+        minH={{ base: '70dvh', xl: '100dvh' }}
+        bg={helpPageColor}
+        aria-busy
+      >
         <Spinner />
       </Center>
     )
@@ -80,7 +86,7 @@ export function HelpArticlePage() {
   const article = articles.find(({ id }) => id === articleId)
   if (!article) {
     return (
-      <NestedScreen title={t('notFound.title')} {...back}>
+      <NestedScreen title={t('notFound.title')} {...back} bg={helpPageColor}>
         <Text color="fg.muted">{t('help.articleNotFound')}</Text>
       </NestedScreen>
     )
@@ -99,6 +105,7 @@ export function HelpArticlePage() {
       {...back}
       // The text has its largest width, and the side column is next to it.
       maxW="68rem"
+      bg={helpPageColor}
       facts={
         <Stack gap="4" mt="1">
           {isEmergency ? (
@@ -123,7 +130,7 @@ export function HelpArticlePage() {
           ? {
               label: t('help.callPerson', { name: helper.person.name }),
               icon: <Phone />,
-              href: `tel:${helper.phone}`,
+              href: getCallLink(helper.phone),
             }
           : undefined
       }
@@ -224,6 +231,8 @@ function TaskStrip({ task }: { task: Task }) {
   )
 }
 
+const getCallLink = (phone: string) => `tel:${phone.replaceAll(' ', '')}`
+
 /** A person who works now and can help. */
 function HelperCard({
   helper: { person, role, place, phone },
@@ -238,17 +247,31 @@ function HelperCard({
       <Heading as="h2" size="md">
         {t(isEmergency ? 'help.tellPerson' : 'help.askPerson')}
       </Heading>
+      {/* In a narrow card, the button goes to the next line and fills it. In one
+          line, the name takes all the free space. */}
       <Flex wrap="wrap" align="center" gap="3">
         <Avatar.Root size="md" aria-hidden>
           <Avatar.Fallback name={person.name} />
         </Avatar.Root>
-        <Box flex="1" minW="28" overflowWrap="anywhere">
+        <Box flex="999 0 9rem" minW="0" overflowWrap="anywhere">
           <Text fontWeight="semibold">
             <bdi>{person.name}</bdi>
           </Text>
           <Text color="fg.muted" textStyle="sm">
             {t(`role.${role}`)} · <bdi>{place}</bdi>
           </Text>
+          {phone && (
+            // For a device that has no app for calls.
+            <Text
+              hideBelow="md"
+              color="fg.muted"
+              textStyle="sm"
+              fontVariantNumeric="tabular-nums"
+              whiteSpace="nowrap"
+            >
+              {isolateNumeric(phone)}
+            </Text>
+          )}
         </Box>
         {phone && (
           <Button
@@ -256,10 +279,11 @@ function HelperCard({
             variant="outline"
             size={{ base: 'lg', md: 'md', _pointerCoarse: 'lg' }}
             px="4"
+            flex="1 0 auto"
             // On a phone, the main action at the bottom is the same call.
             hideBelow={isEmergency ? 'md' : undefined}
           >
-            <a href={`tel:${phone}`}>
+            <a href={getCallLink(phone)}>
               <Phone />
               {t('help.call')}
             </a>

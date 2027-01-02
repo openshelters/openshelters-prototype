@@ -28,6 +28,7 @@ import { useFormat } from '@/i18n/format'
 import { LinkRow } from '@/pages/CardRow'
 import { findArticles, getHelpPath } from '@/pages/helpArticles'
 import { emergencyIcons, getCategoryIcon } from '@/pages/helpIcons'
+import { helpPageColor } from '@/pages/helpPageColor'
 import { HelpQuestionCard } from '@/pages/HelpQuestionCard'
 import { HomeCard, HomeListCard } from '@/pages/HomeCard'
 import { taskIcons } from '@/pages/taskIcons'
@@ -36,8 +37,6 @@ import { ListDetail } from '@/shell/ListDetail'
 import { useRole } from '@/shell/role'
 
 const gap = { base: '4', md: '5', xl: '4' }
-// In the dark mode, bg.subtle is the colour of the cards.
-const pageColor = { base: 'bg.subtle', _dark: 'bg' }
 
 /** The questions about the work in the shelter, with a search. */
 export function HelpPage() {
@@ -73,14 +72,16 @@ export function HelpPage() {
     <ListDetail
       listWidth={{ xl: '400px', '2xl': '480px' }}
       emptyDetail={
-        <ListMessage
-          Icon={LifeBuoy}
-          title={t('help.select')}
-          description={t('help.selectDescription')}
-        />
+        <Box flex="1" minH="100dvh" bg={helpPageColor}>
+          <ListMessage
+            Icon={LifeBuoy}
+            title={t('help.select')}
+            description={t('help.selectDescription')}
+          />
+        </Box>
       }
     >
-      <Flex direction="column" flex="1" bg={pageColor}>
+      <Flex direction="column" flex="1" bg={helpPageColor}>
         {/* On a phone, the search is at the bottom of the page (QueryBar), so the
             title and the search have no common box. */}
         <Flex
@@ -96,7 +97,7 @@ export function HelpPage() {
           px={{ md: '6', xl: '4' }}
           pt={{ md: '5', xl: '4' }}
           pb="4"
-          bg={pageColor}
+          bg={helpPageColor}
           css={{ md: { '& input': { bg: 'bg.panel' } } }}
         >
           <Box px={{ base: '4', md: '0' }} pt={{ base: '4', md: '0' }}>

@@ -25,7 +25,7 @@ test('an answer opens from the list, and Back returns to the list', async ({
   await expect(title(page, pull)).toBeVisible()
   await expect(page.getByRole('link', { name: 'Call' })).toHaveAttribute(
     'href',
-    /^tel:/,
+    'tel:+12125550142',
   )
 
   // Another question takes the place of this one: Back still opens the list.
