@@ -371,16 +371,25 @@ test('the author can change and remove a note', async ({ page, context }) => {
   await expect(notes(page).last()).toContainText('A school group')
 })
 
-test('Home shows the important notes, then the new ones', async ({ page }) => {
+test('Home shows the important notes, then the newest, also after a visit to the board', async ({
+  page,
+}) => {
   await page.addInitScript(() => localStorage.setItem('role', 'staff'))
   await page.goto('/home')
   const card = page.getByRole('region', { name: /Notes from the board/ })
-  await expect(card.getByRole('listitem')).toHaveText([
+  const expected = [
     /^General.*No water today/,
     /^.?Max.*He pulls hard/,
     /^.?Milo.*He stayed in his box/,
-  ])
+  ]
+  await expect(card.getByRole('listitem')).toHaveText(expected)
   await card.getByRole('link', { name: 'Open board' }).click()
   await expect(page).toHaveURL('/board')
   await expect(notes(page)).toHaveCount(10)
+
+  // The request that saves the visit.
+  await page.waitForTimeout(600)
+  await page.goBack()
+  await expect(page).toHaveURL('/home')
+  await expect(card.getByRole('listitem')).toHaveText(expected)
 })

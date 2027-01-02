@@ -292,8 +292,8 @@ export function WatchedAnimals() {
 }
 
 /**
- * Notes of the board: the important ones, then those that the user has not seen.
- * Only to read.
+ * Notes of the board: the important ones, then the newest. They do not depend on
+ * what the user has seen on the board. Only to read.
  */
 export function BoardNotes({ now }: { now: Date }) {
   const { t } = useTranslation()
@@ -309,7 +309,7 @@ export function BoardNotes({ now }: { now: Date }) {
         current &&
         [
           ...current.filter(({ isImportant }) => isImportant),
-          ...current.filter(({ isImportant, isNew }) => !isImportant && isNew),
+          ...current.filter(({ isImportant }) => !isImportant),
         ].slice(0, 3)
       }
       emptyText={t('home.notesEmpty')}
