@@ -69,6 +69,7 @@ People hold the phone in one hand and tap with the thumb. The thumb reaches the 
 - Labels for danger, urgent and attention are filled (variant "solid"). The theme sets their shades for the light and dark mode.
 - Every status has its own icon, so that the colour is never the only difference.
 - Components use colour roles (`colorPalette.*`, `bg`, `fg`, `border`), never raw colour values.
+- **One page background on every screen:** light grey (`bg.subtle`) in the light mode, `bg` in the dark mode. Content stands on it in cards (`bg.panel`).
 - **Colour mode:** three options: Auto (follows the device; the default), Light and Dark.
 
 ## i18n
