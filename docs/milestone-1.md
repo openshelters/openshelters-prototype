@@ -34,7 +34,7 @@ First read `CLAUDE.md` and `docs/ui_rules.md`. This file lists only the tasks; f
    - Done when: every section in the table opens a page, and Menu closes with its button and with a tap outside.
 3. **Demo panel**
    - Goal: one place for everything that belongs to the demo.
-   - In: role, language, colour mode and accent colour, all saved on the device. A new visitor starts as Volunteer. The entry point is the last item of Menu, separate from the sections; on a desktop, the last item of the sidebar.
+   - In: role, language, colour mode and accent colour, all saved on the device. A new visitor starts as Staff. The entry point is the last item of Menu, separate from the sections; on a desktop, the last item of the sidebar.
    - Out: feedback forms. Reset of the data comes with task 11.
    - Done when: a change of the role changes the navigation at once and opens the start page of that role, and all choices are still there after a reload.
 4. **Error page**

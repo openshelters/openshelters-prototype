@@ -1,7 +1,7 @@
 import { createContext, useContext } from 'react'
 
 // The roles of milestone 1; the default is first.
-export const roles = ['volunteer', 'staff'] as const
+export const roles = ['staff', 'volunteer'] as const
 export type Role = (typeof roles)[number]
 
 type RoleContextValue = {
