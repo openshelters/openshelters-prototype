@@ -29,13 +29,13 @@ import {
   getTaskHelpPath,
 } from '@/pages/helpArticles'
 import { HelpMarkdown } from '@/pages/HelpMarkdown'
-import { helpPageColor } from '@/pages/helpPageColor'
 import { HelpQuestionCard } from '@/pages/HelpQuestionCard'
 import { HomeCard } from '@/pages/HomeCard'
 import { TaskPicture } from '@/pages/TaskPicture'
 import { NestedScreen } from '@/shell/NestedScreen'
 import { useRole } from '@/shell/role'
 import { sections } from '@/shell/sections'
+import { pageColor } from '@/theme/pageColor'
 
 // The width of the place decides the layout, not the width of the screen: the
 // article is also in the side panel of Tasks.
@@ -74,7 +74,7 @@ export function HelpArticlePage() {
       <Center
         flex="1"
         minH={{ base: '70dvh', xl: '100dvh' }}
-        bg={helpPageColor}
+        bg={pageColor}
         aria-busy
       >
         <Spinner />
@@ -88,7 +88,7 @@ export function HelpArticlePage() {
   const article = articles.find(({ id }) => id === articleId)
   if (!article) {
     return (
-      <NestedScreen title={t('notFound.title')} {...back} bg={helpPageColor}>
+      <NestedScreen title={t('notFound.title')} {...back} bg={pageColor}>
         <Text color="fg.muted">{t('help.articleNotFound')}</Text>
       </NestedScreen>
     )
@@ -107,7 +107,7 @@ export function HelpArticlePage() {
       {...back}
       // The text has its largest width, and the side column is next to it.
       maxW="68rem"
-      bg={helpPageColor}
+      bg={pageColor}
       facts={
         <Stack gap="4" mt="1">
           {isEmergency ? (
