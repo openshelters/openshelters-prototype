@@ -65,6 +65,7 @@ export function NavigationRail({ onOpenMenu }: { onOpenMenu: () => void }) {
       overflowY="auto"
       p="2"
       pb="calc(env(safe-area-inset-bottom) + {spacing.2})"
+      bg="bg"
       borderEndWidth="1px"
     >
       <Stack gap="2" my="auto">
@@ -95,6 +96,7 @@ export function Sidebar({ onOpenDemo }: { onOpenDemo: () => void }) {
       height="100dvh"
       overflowY="auto"
       p="3"
+      bg="bg"
       borderEndWidth="1px"
     >
       <HStack px="3" pt="2" pb="5">

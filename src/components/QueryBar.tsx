@@ -54,8 +54,7 @@ export function QueryBar({
       zIndex="docked"
       px={{ base: '4', md: isInHeader ? '0' : '4' }}
       py={{ base: '2', md: isInHeader ? '0' : '3' }}
-      // The header has its own colour.
-      bg={{ base: 'bg', md: isInHeader ? 'transparent' : 'bg' }}
+      bg={{ base: 'bg', md: 'bg.page' }}
       borderTopWidth={{ base: '1px', md: '0' }}
     >
       {/* As high as the bar on a phone, and 0 on a larger screen, where the bar
@@ -93,7 +92,7 @@ export function QueryBar({
             size={{ base: 'lg', md: 'md', _pointerCoarse: 'lg' }}
             aria-label={label}
             placeholder={label}
-            // The header can have a grey background.
+            // White on the grey page.
             bg="bg"
             value={search}
             onChange={(event) => {

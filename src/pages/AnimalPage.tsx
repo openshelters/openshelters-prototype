@@ -27,6 +27,8 @@ import { AnimalPhoto } from '@/pages/AnimalPhoto'
 import { AnimalStatusLabel } from '@/pages/AnimalStatusLabel'
 import { NestedScreen } from '@/shell/NestedScreen'
 
+const cardStyle = { bg: 'bg.panel', borderWidth: '1px', rounded: 'l3' }
+
 const buttonSize = { base: 'lg', md: 'md', _pointerCoarse: 'lg' } as const
 
 /** The address of one animal: its profile, or a message when there is none. */
@@ -102,8 +104,14 @@ function AnimalProfile({ animal }: { animal: Animal }) {
       <Stack gap="6">
         {/* The facts are next to the photo when there is space for both. */}
         <SimpleGrid minChildWidth="min(100%, 18rem)" gap="6">
-          <AnimalPhoto animal={animal} width="full" aspectRatio="4 / 3" />
-          <Stack gap="5">
+          <AnimalPhoto
+            animal={animal}
+            width="full"
+            aspectRatio="4 / 3"
+            // Without a photo, the grey place is not clear on the grey page.
+            {...(!animal.photo && cardStyle)}
+          />
+          <Stack gap="5" p="4" {...cardStyle}>
             <DataList.Root orientation="horizontal" size="lg" gap="3">
               <Fact label={t('filter.status')}>
                 <AnimalStatusLabel status={status} />
@@ -137,7 +145,9 @@ function AnimalProfile({ animal }: { animal: Animal }) {
           <Heading as="h2" size="lg">
             {t('history.title')}
           </Heading>
-          <AnimalHistory animalId={id} />
+          <Box p="4" {...cardStyle}>
+            <AnimalHistory animalId={id} />
+          </Box>
         </Stack>
       </Stack>
 

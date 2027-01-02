@@ -12,7 +12,6 @@ import {
 import { countTasks } from '@/pages/taskCounts'
 import { TaskSummary } from '@/pages/TaskSummary'
 import { useRole } from '@/shell/role'
-import { pageColor } from '@/theme/pageColor'
 
 const gap = { base: '4', md: '5', xl: '6' }
 
@@ -31,7 +30,7 @@ export function HomePage() {
   if (hour >= 12 && hour < 18) greeting = 'afternoon'
 
   return (
-    <Box as="main" flex="1" minW="0" bg={pageColor}>
+    <Box as="main" flex="1" minW="0">
       <Flex
         direction="column"
         gap={gap}
