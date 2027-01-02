@@ -3,7 +3,7 @@ import { expect, test } from 'vitest'
 import { App } from '@/App'
 import { AppThemeProvider } from '@/theme/AppThemeProvider'
 
-test('opens the start page of a new visitor: the tasks of a volunteer', async () => {
+test('opens the start page of a new visitor: the home screen of the staff', async () => {
   render(
     <AppThemeProvider>
       <App />
@@ -11,6 +11,6 @@ test('opens the start page of a new visitor: the tasks of a volunteer', async ()
   )
 
   expect(
-    await screen.findByRole('heading', { name: 'Tasks' }),
+    await screen.findByRole('heading', { name: /^Good .+James/ }),
   ).toBeInTheDocument()
 })

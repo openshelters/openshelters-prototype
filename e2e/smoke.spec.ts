@@ -90,9 +90,9 @@ for (const { name, start, bar, all } of roles) {
 
     await page.goto('/')
     await openDemoPanel(page, project)
-    // A new visitor is a volunteer; the other role has to be chosen.
-    await expect(panel.getByLabel('Role')).toHaveValue('volunteer')
-    if (name !== 'Volunteer') {
+    // A new visitor is staff; the other role has to be chosen.
+    await expect(panel.getByLabel('Role')).toHaveValue('staff')
+    if (name !== 'Staff') {
       await panel.getByLabel('Role').selectOption(name)
     } else {
       await panel.getByRole('button', { name: 'Close' }).click()
@@ -181,7 +181,7 @@ for (const { code } of languages) {
     await page.goto('/')
     await page.evaluate((language) => {
       localStorage.setItem('language', language)
-      localStorage.setItem('role', 'staff')
+      localStorage.setItem('role', 'volunteer')
       localStorage.setItem('colorMode', 'dark')
       localStorage.setItem('accentColor', 'teal')
       localStorage.setItem('draft:test', 'My text')
@@ -205,7 +205,7 @@ for (const { code } of languages) {
     await reset.click()
 
     await expect(page.getByRole('dialog')).toBeHidden()
-    await expect(page).toHaveURL('/tasks')
+    await expect(page).toHaveURL('/home')
     await expect(page.getByText('Settings reset')).toBeVisible()
     await expect(html).toHaveAttribute('lang', 'en')
     await expect(html).toHaveAttribute('dir', 'ltr')
@@ -220,7 +220,7 @@ for (const { code } of languages) {
     await expect(html).toHaveClass(/dark/)
     await expect(html).toHaveAttribute('data-accent', 'teal')
     expect(await page.evaluate(() => localStorage.getItem('role'))).toBe(
-      'staff',
+      'volunteer',
     )
   })
 }
@@ -232,7 +232,7 @@ test('the reset of the demo data removes notes and typed text', async ({
   const panel = page.getByRole('dialog')
   const addNote = page.getByRole('button', { name: 'Add note' })
   await page.goto('/animals')
-  await page.evaluate(() => localStorage.setItem('role', 'staff'))
+  await page.evaluate(() => localStorage.setItem('role', 'volunteer'))
   await page.reload()
   await page.getByRole('link', { name: 'Max' }).click()
   await addNote.click()
@@ -264,7 +264,9 @@ test('the reset of the demo data removes notes and typed text', async ({
   await expect(page.getByText('Saved note')).toHaveCount(0)
   await addNote.click()
   await expect(panel.getByLabel('Note')).toHaveValue('')
-  expect(await page.evaluate(() => localStorage.getItem('role'))).toBe('staff')
+  expect(await page.evaluate(() => localStorage.getItem('role'))).toBe(
+    'volunteer',
+  )
 })
 
 test('a wrong address leads back to the start page', async ({ page }) => {
@@ -273,5 +275,5 @@ test('a wrong address leads back to the start page', async ({ page }) => {
     'Page not found',
   )
   await page.getByRole('link', { name: 'Open the start page' }).click()
-  await expect(page).toHaveURL('/tasks')
+  await expect(page).toHaveURL('/home')
 })

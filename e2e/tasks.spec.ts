@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 
-// The tasks of volunteers and staff. A new visitor is a volunteer. A dot next to a value is
-// an invisible direction mark (src/i18n/format.ts).
+// The tasks of volunteers and staff. A dot next to a value is an invisible
+// direction mark (src/i18n/format.ts).
 
 const panel = (page: Page) => page.getByRole('dialog')
 const task = (page: Page, name: string, text = '') =>
@@ -18,8 +18,16 @@ const answer = (page: Page, name: string) =>
 const openFinished = (page: Page) =>
   page.getByRole('button', { name: /Finished tasks/ }).click()
 
-test('each result can be set, changed and undone', async ({ page }) => {
+const openAs = async (page: Page, role: 'staff' | 'volunteer') => {
+  await page.addInitScript((value) => localStorage.setItem('role', value), role)
   await page.goto('/tasks')
+  await expect(walk(page)).toBeVisible()
+}
+const openAsStaff = (page: Page) => openAs(page, 'staff')
+const openAsVolunteer = (page: Page) => openAs(page, 'volunteer')
+
+test('each result can be set, changed and undone', async ({ page }) => {
+  await openAsVolunteer(page)
   await expect(page.getByText(/^.2. of .6. tasks finished$/)).toBeVisible()
   await expect(page.getByText(/^Late: .1. · Not needed: .1.$/)).toBeVisible()
 
@@ -67,7 +75,7 @@ test('each result can be set, changed and undone', async ({ page }) => {
 })
 
 test('a task shows the safety warnings of its animal', async ({ page }) => {
-  await page.goto('/tasks')
+  await openAsVolunteer(page)
   await expect(walk(page).getByText(/^Allergy: .chicken.$/)).toBeVisible()
   await expect(
     page
@@ -82,8 +90,7 @@ test('without a network no result is saved and the text is kept', async ({
 }) => {
   const save = button(panel(page), 'Save')
   const notSaved = page.getByText('The result was not saved')
-  await page.goto('/tasks')
-  await expect(walk(page)).toBeVisible()
+  await openAsVolunteer(page)
   await context.setOffline(true)
 
   await button(walk(page), 'Done').click()
@@ -128,7 +135,7 @@ test('without a network no result is saved and the text is kept', async ({
 test('the reset of the demo data restores the tasks', async ({
   page,
 }, testInfo) => {
-  await page.goto('/tasks')
+  await openAsVolunteer(page)
   await button(walk(page), 'Done').click()
   await expect(page.getByText(/^.3. of .6. tasks finished$/)).toBeVisible()
   if (testInfo.project.name !== 'desktop') await button(page, 'Menu').click()
@@ -140,15 +147,8 @@ test('the reset of the demo data restores the tasks', async ({
   await expect(button(walk(page), 'Done')).toBeVisible()
 })
 
-const openAsStaff = async (page: Page) => {
-  await page.addInitScript(() => localStorage.setItem('role', 'staff'))
-  await page.goto('/tasks')
-  await expect(walk(page)).toBeVisible()
-}
-
 test('a volunteer sees only the allowed and chosen tasks', async ({ page }) => {
-  await page.goto('/tasks')
-  await expect(walk(page)).toBeVisible()
+  await openAsVolunteer(page)
   await expect(task(page, 'Give medicine')).toHaveCount(0)
   await expect(task(page, 'Do the laundry')).toHaveCount(0)
   await expect(page.getByText('For volunteers')).toHaveCount(0)
@@ -173,7 +173,7 @@ test('the staff see all tasks and which ones are for volunteers', async ({
 })
 
 test('a free task can be taken and returned', async ({ page, context }) => {
-  await page.goto('/tasks')
+  await openAsVolunteer(page)
   const play = task(page, 'Play')
   await expect(button(play, 'Done')).toHaveCount(0)
   await button(play, 'Take task').click()
