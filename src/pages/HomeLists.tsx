@@ -2,7 +2,6 @@ import {
   Avatar,
   Badge,
   Box,
-  Center,
   Flex,
   HStack,
   Span,
@@ -24,12 +23,16 @@ import type { Task, WatchedAnimal } from '@/api/types'
 import { SafetyWarnings } from '@/components/SafetyWarnings'
 import { useFormat } from '@/i18n/format'
 import { AnimalPhoto } from '@/pages/AnimalPhoto'
+import { isPast } from '@/pages/boardFilters'
 import { LinkRow, Row, RowGrid } from '@/pages/CardRow'
 import { HomeListCard } from '@/pages/HomeCard'
+import { NotePicture } from '@/pages/NotePicture'
 import { getAlert } from '@/pages/taskAlerts'
 import { TaskAlertLabel } from '@/pages/TaskAlertLabel'
 import { taskIcons } from '@/pages/taskIcons'
 import { TaskPicture } from '@/pages/TaskPicture'
+import { useFormatNote } from '@/pages/useFormatNote'
+import { useRole } from '@/shell/role'
 import { sections } from '@/shell/sections'
 
 // The lists of the home screen. Every row has a picture at the start and the text
@@ -224,24 +227,27 @@ export function WatchedAnimals() {
   )
 }
 
-/** What the people of the last shift want to say. Only to read. */
+/**
+ * Notes of the board: the important ones, then the newest. They do not depend on
+ * what the user has seen on the board. Only to read.
+ */
 export function BoardNotes({ now }: { now: Date }) {
   const { t } = useTranslation()
-  const { formatDate, formatTime } = useFormat()
-  const { data: notes } = useBoardNotes()
-
-  const formatDay = (date: Date) => {
-    const yesterday = new Date(now)
-    yesterday.setDate(now.getDate() - 1)
-    return date.toDateString() === yesterday.toDateString()
-      ? t('home.yesterday')
-      : formatDate(date)
-  }
+  const { formatInfo } = useFormatNote(now)
+  const { role } = useRole()
+  const { data: notes } = useBoardNotes(role)
+  const current = notes?.filter((note) => !isPast(note, now))
 
   return (
     <HomeListCard
       title={t('home.notes')}
-      items={notes}
+      items={
+        current &&
+        [
+          ...current.filter(({ isImportant }) => isImportant),
+          ...current.filter(({ isImportant }) => !isImportant),
+        ].slice(0, 3)
+      }
       emptyText={t('home.notesEmpty')}
       action={
         <Flex
@@ -258,49 +264,26 @@ export function BoardNotes({ now }: { now: Date }) {
         </Flex>
       }
     >
-      {(note) => {
-        const createdAt = new Date(note.createdAt)
-        const Icon = note.animal ? null : taskIcons[note.taskType]
-        return (
-          <Row key={note.id}>
-            <RowGrid>
-              {note.animal ? (
-                <AnimalPhoto
-                  animal={note.animal}
-                  boxSize="10"
-                  flexShrink="0"
-                  rounded="full"
-                  css={{ '& svg': { boxSize: '5' } }}
-                />
-              ) : (
-                <Center
-                  boxSize="10"
-                  flexShrink="0"
-                  rounded="full"
-                  bg="bg.muted"
-                  color="fg.muted"
-                >
-                  {Icon && <Icon size="20" />}
-                </Center>
-              )}
-              <Box flex="1" minW="0">
-                <Text fontWeight="semibold" overflowWrap="anywhere">
-                  <bdi>{note.animal ? note.animal.name : note.place}</bdi>
-                </Text>
-                <TypedText>{note.text}</TypedText>
-                <Text color="fg.muted" textStyle="sm" mt="0.5">
-                  {t('home.noteInfo', {
-                    name: note.author.name,
-                    day: formatDay(createdAt),
-                    // The time stays in one line with its AM or PM.
-                    time: formatTime(createdAt).replace(/\s/g, ' '),
-                  })}
-                </Text>
-              </Box>
-            </RowGrid>
-          </Row>
-        )
-      }}
+      {(note) => (
+        <Row key={note.id}>
+          <RowGrid>
+            <NotePicture animal={note.animal} boxSize="10" />
+            <Box flex="1" minW="0">
+              <Text fontWeight="semibold" overflowWrap="anywhere">
+                {note.animal ? (
+                  <bdi>{note.animal.name}</bdi>
+                ) : (
+                  t('board.about.general')
+                )}
+              </Text>
+              <TypedText>{note.text}</TypedText>
+              <Text color="fg.muted" textStyle="sm" mt="0.5">
+                {formatInfo(note)}
+              </Text>
+            </Box>
+          </RowGrid>
+        </Row>
+      )}
     </HomeListCard>
   )
 }

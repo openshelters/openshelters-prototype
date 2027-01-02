@@ -158,6 +158,214 @@
         <source>Its details will be here.</source>
         <note>Text under "Select an animal".</note>
       </trans-unit>
+      <trans-unit id="board.about">
+        <source>About</source>
+        <note>A group of filters for the notes on the board, and a question in the form for a new note: is the note about an animal or about everyone.</note>
+      </trans-unit>
+      <trans-unit id="board.about.all">
+        <source>All</source>
+        <note>A filter: notes about animals and general notes.</note>
+      </trans-unit>
+      <trans-unit id="board.about.animals">
+        <source>Animals</source>
+        <note>A filter: notes about animals. Keep it short.</note>
+      </trans-unit>
+      <trans-unit id="board.about.general">
+        <source>General</source>
+        <note>A note that is not about one animal: the title of the note, a filter and an answer in the form. Keep it short.</note>
+      </trans-unit>
+      <trans-unit id="board.added">
+        <source>Note added</source>
+        <note>Short message after the user added a note to the board. The button "Undo" is next to it.</note>
+      </trans-unit>
+      <trans-unit id="board.audience.managers">
+        <source>Managers</source>
+        <note>In the list "Who sees it": people who manage the shelter.</note>
+      </trans-unit>
+      <trans-unit id="board.audience.staff">
+        <source>Staff</source>
+        <note>In the list "Who sees it": people who work at the shelter.</note>
+      </trans-unit>
+      <trans-unit id="board.audience.veterinarians">
+        <source>Veterinarians</source>
+        <note>In the list "Who sees it": doctors for animals.</note>
+      </trans-unit>
+      <trans-unit id="board.audience.volunteers">
+        <source>Volunteers</source>
+        <note>In the list "Who sees it": people who help the shelter without pay.</note>
+      </trans-unit>
+      <trans-unit id="board.confirm">
+        <source>I have read it</source>
+        <note>Button on an important note: the user confirms that they have read the note.</note>
+      </trans-unit>
+      <trans-unit id="board.confirmSaved">
+        <source>Marked as read</source>
+        <note>Short message after the user pressed "I have read it". The button "Undo" is next to it.</note>
+      </trans-unit>
+      <trans-unit id="board.confirmed">
+        <source>You have read it</source>
+        <note>On an important note, in place of the button "I have read it".</note>
+      </trans-unit>
+      <trans-unit id="board.edit">
+        <source>Edit</source>
+        <note>Action in the menu of a note that the user wrote.</note>
+      </trans-unit>
+      <trans-unit id="board.editTitle">
+        <source>Edit note</source>
+        <note>Title of the form where the user changes a note.</note>
+      </trans-unit>
+      <trans-unit id="board.empty">
+        <source>No notes on the board</source>
+        <note>Title in place of the list when the board has no notes.</note>
+      </trans-unit>
+      <trans-unit id="board.emptyDescription">
+        <source>New notes will be here.</source>
+        <note>Text under "No notes on the board".</note>
+      </trans-unit>
+      <trans-unit id="board.form.allAnimals">
+        <source>All</source>
+        <note>Under a button with a search sign, next to the photos of four animals: opens the list of all animals. Keep it short.</note>
+      </trans-unit>
+      <trans-unit id="board.form.animal">
+        <source>Animal</source>
+        <note>Answer to "About" in the form for a note: the note is about one animal. Keep it short.</note>
+      </trans-unit>
+      <trans-unit id="board.form.animalInfo">
+        <source>A note disappears later. Write bites, allergies and quarantine in the profile of {name}.</source>
+        <note>Blue hint in the form for a note about an animal. {name} is the name of the animal.</note>
+      </trans-unit>
+      <trans-unit id="board.form.audience">
+        <source>Who sees it</source>
+        <note>Label above the list of groups of people who can see the note.</note>
+      </trans-unit>
+      <trans-unit id="board.form.audienceError">
+        <source>Choose at least one group.</source>
+        <note>Error under the list "Who sees it", when nothing is chosen.</note>
+      </trans-unit>
+      <trans-unit id="board.form.chooseAnimal">
+        <source>Choose an animal</source>
+        <note>Title of the list of all animals in the form for a note.</note>
+      </trans-unit>
+      <trans-unit id="board.form.dateError">
+        <source>Choose today or a later date.</source>
+        <note>Error under the date field "Show until".</note>
+      </trans-unit>
+      <trans-unit id="board.form.importantHint">
+        <source>Stays at the top until people read it.</source>
+        <note>Explains the switch "Important" in the form for a note.</note>
+      </trans-unit>
+      <trans-unit id="board.form.reset">
+        <source>Form reset</source>
+        <note>Short message after the user removed everything that they typed and chose in the form. The button "Undo" is next to it.</note>
+      </trans-unit>
+      <trans-unit id="board.form.text">
+        <source>What do other people need to know?</source>
+        <note>Label of the text field for a note. It is the only field that must not be empty.</note>
+      </trans-unit>
+      <trans-unit id="board.form.until">
+        <source>Show until</source>
+        <note>Label above the answers: how long the note stays on the board.</note>
+      </trans-unit>
+      <trans-unit id="board.form.until.date">
+        <source>Date</source>
+        <note>Answer to "Show until": the user chooses a date. Keep it short.</note>
+      </trans-unit>
+      <trans-unit id="board.form.until.oneWeek">
+        <source>1 week</source>
+        <note>Answer to "Show until". Keep it short.</note>
+      </trans-unit>
+      <trans-unit id="board.form.until.tomorrow">
+        <source>Tomorrow</source>
+        <note>Answer to "Show until": until the end of the next day. Keep it short.</note>
+      </trans-unit>
+      <trans-unit id="board.form.until.twoWeeks">
+        <source>2 weeks</source>
+        <note>Answer to "Show until". Keep it short.</note>
+      </trans-unit>
+      <trans-unit id="board.important">
+        <source>Important</source>
+        <note>Yellow label on a note that everyone has to read, and the switch for it in the form. Keep it short.</note>
+      </trans-unit>
+      <trans-unit id="board.new">
+        <source>New note</source>
+        <note>Button that opens the form for a note on the board, and the title of the form. Keep it short.</note>
+      </trans-unit>
+      <trans-unit id="board.notFound">
+        <source>No notes found</source>
+        <note>Title in place of the list when no note matches the search text and the filters.</note>
+      </trans-unit>
+      <trans-unit id="board.notSaved">
+        <source>The change was not saved. Check the internet connection.</source>
+        <note>Message after the user changed something on the board. Nothing has changed.</note>
+      </trans-unit>
+      <trans-unit id="board.readBy">
+        <source>{count, plural, =0 {Nobody has read it yet} one {Read by #} other {Read by #}}</source>
+        <note>On an important note: how many people have confirmed that they read it.</note>
+      </trans-unit>
+      <trans-unit id="board.remove">
+        <source>Remove from the board</source>
+        <note>Action in the menu of a note that the user wrote.</note>
+      </trans-unit>
+      <trans-unit id="board.removed">
+        <source>Note removed</source>
+        <note>Short message after the user removed a note from the board. The button "Undo" is next to it.</note>
+      </trans-unit>
+      <trans-unit id="board.search">
+        <source>Search</source>
+        <note>Text in the empty search field of the board: the user can search by the text of a note, by the animal or by the author. Keep it short.</note>
+      </trans-unit>
+      <trans-unit id="board.seenAll">
+        <source>You have seen all notes</source>
+        <note>Line above the notes of the board, when there is nothing new.</note>
+      </trans-unit>
+      <trans-unit id="board.seenBelow">
+        <source>You have seen the notes below</source>
+        <note>Line between the new notes of the board and the other notes.</note>
+      </trans-unit>
+      <trans-unit id="board.show">
+        <source>Show</source>
+        <note>A group of filters for the notes on the board: important, not read, my notes.</note>
+      </trans-unit>
+      <trans-unit id="board.show.important">
+        <source>Important</source>
+        <note>A filter: notes that everyone has to read.</note>
+      </trans-unit>
+      <trans-unit id="board.show.mine">
+        <source>My notes</source>
+        <note>A filter: notes that the user wrote.</note>
+      </trans-unit>
+      <trans-unit id="board.show.unread">
+        <source>Not read</source>
+        <note>A filter: notes that the user has not seen or has not confirmed yet.</note>
+      </trans-unit>
+      <trans-unit id="board.showNotes">
+        <source>{count, plural, one {Show # note} other {Show # notes}}</source>
+        <note>Main button of the filter panel: closes it and shows the list.</note>
+      </trans-unit>
+      <trans-unit id="board.tellStaff">
+        <source>Did you notice something? Tell a staff member.</source>
+        <note>Under the title of the board. Only volunteers see it, because they cannot write notes.</note>
+      </trans-unit>
+      <trans-unit id="board.until">
+        <source>Until {date}</source>
+        <note>On a note: the last day when it is on the board. {date} is short, for example "Jan 8".</note>
+      </trans-unit>
+      <trans-unit id="board.volunteersSee">
+        <source>Volunteers see it</source>
+        <note>On a note that volunteers can see too. Only the staff see this text. Keep it short.</note>
+      </trans-unit>
+      <trans-unit id="board.when">
+        <source>When</source>
+        <note>A group of filters: notes that are on the board now, or past notes.</note>
+      </trans-unit>
+      <trans-unit id="board.when.current">
+        <source>On the board now</source>
+        <note>A filter: notes whose date has not passed.</note>
+      </trans-unit>
+      <trans-unit id="board.when.past">
+        <source>Past notes</source>
+        <note>A filter: notes whose date has passed, so they are not on the board any more.</note>
+      </trans-unit>
       <trans-unit id="colorMode.label">
         <source>Color mode</source>
         <note>Label of the field where the user chooses light or dark colors for the app.</note>
@@ -177,6 +385,10 @@
       <trans-unit id="comingSoon.description">
         <source>Coming soon. This part of the app is not ready yet.</source>
         <note>Text on the page of a section that is planned but not built yet. The title of the page is the name of the section.</note>
+      </trans-unit>
+      <trans-unit id="day.today">
+        <source>Today</source>
+        <note>Day when a note was written, before the time.</note>
       </trans-unit>
       <trans-unit id="demo.title">
         <source>Demo</source>

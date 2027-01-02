@@ -15,6 +15,7 @@ export function FilterSheet({
   filterCount,
   onReset,
   foundCount,
+  showLabel,
   children,
 }: {
   isOpen: boolean
@@ -24,6 +25,8 @@ export function FilterSheet({
   onReset: () => void
   /** The number of items that the list shows. */
   foundCount: number
+  /** The text of the main button, when it is not only "Show 4". */
+  showLabel?: string
   children: ReactNode
 }) {
   const { t } = useTranslation()
@@ -48,8 +51,18 @@ export function FilterSheet({
         </Button>
       }
       action={
-        <Button flex="1" size={buttonSize} onClick={onClose}>
-          {t('filter.show', { count: foundCount })}
+        <Button
+          flex="1"
+          size={buttonSize}
+          // A long text uses two lines.
+          minW="0"
+          height="auto"
+          minH={{ base: '11', md: '10', _pointerCoarse: '11' }}
+          py="1"
+          whiteSpace="normal"
+          onClick={onClose}
+        >
+          {showLabel ?? t('filter.show', { count: foundCount })}
         </Button>
       }
     >

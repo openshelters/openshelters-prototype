@@ -36,6 +36,7 @@ export function Sheet({
   headerAction,
   isFull = false,
   isPanel = false,
+  dialogWidth = 'lg',
   children,
 }: {
   isOpen: boolean
@@ -49,6 +50,8 @@ export function Sheet({
   isFull?: boolean
   /** On a larger screen, a panel at the start side, not a dialog. */
   isPanel?: boolean
+  /** The width of the dialog on a larger screen. */
+  dialogWidth?: 'lg' | 'xl'
   children: ReactNode
 }) {
   const { t } = useTranslation()
@@ -100,7 +103,7 @@ export function Sheet({
                 ? '100dvh'
                 : 'calc(100dvh - var(--keyboard-height, 0px) - {spacing.8})',
             }}
-            maxW={{ base: 'full', md: isPanel ? 'sm' : 'lg' }}
+            maxW={{ base: 'full', md: isPanel ? 'sm' : dialogWidth }}
             roundedTop={{ base: isFull ? 'none' : 'l3', md: 'none' }}
             rounded={isPanel ? undefined : { md: 'l3' }}
             ps={isPanel ? { md: 'env(safe-area-inset-left)' } : undefined}

@@ -1,8 +1,9 @@
 import { animals } from '@/api/fixtures/animals'
+import { createBoardNotes } from '@/api/fixtures/board'
 import { branches } from '@/api/fixtures/branches'
 import { helpArticles, helpCategories } from '@/api/fixtures/help'
 import { history } from '@/api/fixtures/history'
-import { boardNotes, shift, watchedAnimals } from '@/api/fixtures/home'
+import { shift, watchedAnimals } from '@/api/fixtures/home'
 import { chosenTaskTypes, currentUser, people } from '@/api/fixtures/people'
 import { createTasks } from '@/api/fixtures/tasks'
 import type {
@@ -12,6 +13,7 @@ import type {
   HelpArticle,
   HelpCategory,
   HistoryEvent,
+  NewBoardNote,
   NewTaskResult,
   Person,
   ShiftMember,
@@ -29,7 +31,7 @@ let data = createData()
 function createData() {
   return structuredClone({
     animals,
-    boardNotes,
+    boardNotes: createBoardNotes(),
     branches,
     helpArticles,
     helpCategories,
@@ -75,9 +77,92 @@ export const getHistory = (animalId: string): Promise<HistoryEvent[]> =>
 export const getWatchedAnimals = (): Promise<WatchedAnimal[]> =>
   respond(() => data.watchedAnimals)
 
-/** GET /notes: the notes that are still important. */
-export const getBoardNotes = (): Promise<BoardNote[]> =>
-  respond(() => data.boardNotes)
+/**
+ * GET /notes: also the past notes. The newest note is first.
+ *
+ * The real API knows the role of the user; here it comes from the demo panel. The
+ * staff also see all their own notes, so that they can change them.
+ */
+export const getBoardNotes = (role: Role): Promise<BoardNote[]> =>
+  respond(() =>
+    data.boardNotes.filter(({ audience, author }) =>
+      role === 'volunteer'
+        ? audience.includes('volunteers')
+        : audience.includes('staff') || author.id === currentUser.id,
+    ),
+  )
+
+const changeBoardNote = (
+  noteId: string,
+  change: (note: BoardNote) => Partial<BoardNote>,
+) => {
+  data.boardNotes = data.boardNotes.map((note) =>
+    note.id === noteId ? { ...note, ...change(note) } : note,
+  )
+}
+
+const withAnimal = ({ animalId, ...note }: NewBoardNote) => ({
+  ...note,
+  animal: data.animals.find(({ id }) => id === animalId) ?? null,
+})
+
+/** POST /notes */
+export const addBoardNote = (note: NewBoardNote): Promise<BoardNote> =>
+  send(() => {
+    const added: BoardNote = {
+      ...withAnimal(note),
+      id: crypto.randomUUID(),
+      createdAt: new Date().toISOString(),
+      author: currentUser,
+      readBy: [],
+      isNew: false,
+    }
+    data.boardNotes = [added, ...data.boardNotes]
+    return added
+  })
+
+/** PUT /notes/{noteId} */
+export const updateBoardNote = (
+  noteId: string,
+  note: NewBoardNote,
+): Promise<BoardNote> =>
+  send(() => {
+    changeBoardNote(noteId, () => withAnimal(note))
+    return data.boardNotes.find(({ id }) => id === noteId)!
+  })
+
+/** DELETE /notes/{noteId} */
+export const removeBoardNote = (noteId: string): Promise<void> =>
+  send(() => {
+    data.boardNotes = data.boardNotes.filter(({ id }) => id !== noteId)
+  })
+
+/** POST /notes/{noteId}/restore: puts a removed note back. */
+export const restoreBoardNote = (note: BoardNote): Promise<void> =>
+  send(() => {
+    data.boardNotes = [...data.boardNotes, note].sort(
+      (a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt),
+    )
+  })
+
+/** PUT /notes/{noteId}/read, or DELETE when `isRead` is false */
+export const setBoardNoteRead = (
+  noteId: string,
+  isRead: boolean,
+): Promise<void> =>
+  send(() =>
+    changeBoardNote(noteId, ({ readBy }) => {
+      const others = readBy.filter(({ id }) => id !== currentUser.id)
+      return { readBy: isRead ? [...others, currentUser] : others }
+    }),
+  )
+
+/** PUT /notes/seen: the user has opened the board with these notes. */
+export const markBoardNotesSeen = (noteIds: string[]): Promise<void> =>
+  send(() => {
+    for (const noteId of noteIds)
+      changeBoardNote(noteId, () => ({ isNew: false }))
+  })
 
 /** GET /shift: the other people who work now. */
 export const getShift = (): Promise<ShiftMember[]> => respond(() => data.shift)
